@@ -6,7 +6,7 @@ import { login } from "./helpers";
  * On saisit une requête contenant un marqueur unique, on attend la recherche hybride (modèle local
  * chargé), puis on vérifie qu'aucune requête réseau (URL, en-têtes, corps) ne contient ce marqueur.
  */
-test("la requête de recherche ne quitte jamais le navigateur", async ({ page }) => {
+test("la requête de recherche ne quitte jamais le navigateur", async ({ page, baseURL }) => {
   test.setTimeout(240_000);
   const probe = "zqxprobe";
   const query = `${probe} commandes reçues par mail à ressaisir`;
@@ -28,7 +28,8 @@ test("la requête de recherche ne quitte jamais le navigateur", async ({ page })
 
   expect(leaks, `Requêtes contenant la saisie : ${leaks.join(", ")}`).toEqual([]);
   expect(page.url()).not.toContain(probe);
-  const allowed = [/^localhost:\d+$/, /huggingface\.co$/, /\.hf\.co$/];
+  const self = new URL(baseURL!).host;
+  const allowed = [new RegExp(`^${self.replace(/[.]/g, "\\.")}$`), /huggingface\.co$/, /\.hf\.co$/];
   for (const h of hosts) expect(allowed.some((re) => re.test(h)), `hôte inattendu : ${h}`).toBe(true);
   // Pas de stockage de la requête.
   const stored = await page.evaluate(() => JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }));

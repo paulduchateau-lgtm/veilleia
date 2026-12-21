@@ -6,7 +6,9 @@ import { rateLimit } from "@/lib/rate-limit";
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
   if (!rateLimit(`login:${ip}`, 10, 60_000)) {
-    return NextResponse.json({ error: "Trop de tentatives, réessayez dans une minute." }, { status: 429 });
+    const url = new URL("/login", req.url);
+    url.searchParams.set("error", "rate");
+    return NextResponse.redirect(url, 303);
   }
   const form = await req.formData().catch(() => null);
   const password = String(form?.get("password") ?? "");

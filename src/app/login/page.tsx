@@ -4,7 +4,8 @@ export const metadata: Metadata = { title: "Connexion" };
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const sp = await searchParams;
-  const error = sp.error === "1";
+  const error = sp.error === "1" || sp.error === "rate";
+  const message = sp.error === "rate" ? "Trop de tentatives. Réessayez dans une minute." : "Mot de passe incorrect.";
   const next = typeof sp.next === "string" && /^\/[a-z0-9/_-]*$/i.test(sp.next) ? sp.next : "/";
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-sm flex-col justify-center px-5">
@@ -32,7 +33,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         />
         {error && (
           <p id="err" role="alert" className="text-[13px] text-danger">
-            Mot de passe incorrect.
+            {message}
           </p>
         )}
         <button type="submit" className="btn btn-primary h-10 w-full justify-center">
