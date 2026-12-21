@@ -2,7 +2,7 @@
 
 ## Périmètre
 
-L'application traite **uniquement** des connaissances publiques et des données synthétiques.
+L'application traite uniquement des connaissances publiques et des données synthétiques.
 Sont exclus et doivent être développés dans l'environnement Microsoft sécurisé : diagnostic de maturité client,
 boussole IA contextualisée, collecte de données clients, collections nominatives associées à des clients, suivi
 d'opportunités, business cases sur données réelles, références internes, CRM, documents de mission.
@@ -24,7 +24,7 @@ Contrôles qui matérialisent ce périmètre :
 | Veille → `/api/ingest` | JSON de références publiques, secret Bearer | données client, références internes |
 | `/api/ingest` → Google Sheets | lignes `to_review` | publication automatique |
 | Google Sheets → serveur | lecture par compte de service | accès depuis le navigateur |
-| Serveur → navigateur | pages, index des fiches **publiées** | brouillons, fiches à vérifier, secrets |
+| Serveur → navigateur | pages, index des fiches publiées | brouillons, fiches à vérifier, secrets |
 | Hôte du modèle → navigateur | fichiers du modèle (≈135 Mo, une fois, mis en cache) | la requête |
 | Navigateur | recherche calculée dans un Web Worker | envoi, journalisation, stockage de la requête |
 | Bibliothèque → SharePoint | exports JSON/CSV, sens unique | connexion au tenant, synchronisation retour |
@@ -33,7 +33,7 @@ Contrôles qui matérialisent ce périmètre :
 
 - La requête n'est ni dans l'URL (seuls les filtres y sont), ni dans `localStorage`/`sessionStorage`, ni dans une
   requête réseau. Elle passe de l'accueil au catalogue par une variable en mémoire.
-- Le cache des vecteurs (IndexedDB) ne contient que des vecteurs de **fiches**, jamais de requêtes ; le cache des
+- Le cache des vecteurs (IndexedDB) ne contient que des vecteurs de fiches, jamais de requêtes ; le cache des
   vecteurs de requêtes est en mémoire et disparaît à la fermeture de l'onglet.
 - La CSP limite `connect-src` à l'origine du site et à l'hôte du modèle : le code de la page ne peut pas
   envoyer de données ailleurs.
@@ -53,7 +53,7 @@ modèle sur un hôte maîtrisé et définir `NEXT_PUBLIC_MODEL_HOST` ; la CSP n'
 - Endpoints machine : secrets Bearer distincts (`INGEST_SECRET`, `SYNC_SECRET`, `CRON_SECRET`), comparés en temps
   constant, refusés s'ils font moins de 16 caractères.
 - Compte de service Google sans rôle de projet, avec accès Éditeur au seul classeur ; classeur jamais partagé publiquement.
-- Évolution vers **Microsoft Entra ID** : remplacer `src/proxy.ts` (vérification du cookie) par une session OIDC
+- Évolution vers Microsoft Entra ID : remplacer `src/proxy.ts` (vérification du cookie) par une session OIDC
   (Auth.js, fournisseur `microsoft-entra-id`), restreinte au tenant et éventuellement à un groupe. Le reste de
   l'application ne dépend que de « l'utilisateur est authentifié » et ne change pas.
 

@@ -3,8 +3,11 @@
 Moteur de recherche de retours d'expérience documentés sur les usages de l'IA dans les processus métier.
 Destiné aux consultants Data & IA pour préparer un rendez-vous, qualifier une opportunité ou repérer un démonstrateur.
 
-Le catalogue ne contient que des **références publiques** et des **données synthétiques**. La recherche s'exécute
-**dans le navigateur** : la requête saisie n'est jamais envoyée à un serveur ni à un fournisseur d'IA.
+Le catalogue ne contient que des références publiques et des données synthétiques. La recherche s'exécute
+dans le navigateur : la requête saisie n'est jamais envoyée à un serveur ni à un fournisseur d'IA.
+
+Déploiement : https://ai-use-case-library.vercel.app (accès par mot de passe, jeu synthétique tant que Google Sheets
+n'est pas branché).
 
 ## Ce que fait l'application
 
@@ -42,12 +45,12 @@ Vercel Cron (quotidien) / POST /api/sync ─────────────
                                       Navigateur : Web Worker (MiniSearch + modèle local + RRF)
 ```
 
-- **Source de vérité** : Google Sheets, lu côté serveur par un compte de service. Adaptateur interchangeable
+- Source de vérité : Google Sheets, lu côté serveur par un compte de service. Adaptateur interchangeable
   (`src/lib/data/sheets-source.ts`, `synthetic.ts`) : un adaptateur PostgreSQL produirait les mêmes `RawTables`.
-- **Recherche** : texte (MiniSearch, synonymes métier FR/EN, tolérance aux fautes) et sens
+- Recherche : texte (MiniSearch, synonymes métier FR/EN, tolérance aux fautes) et sens
   (`Xenova/multilingual-e5-small`, Transformers.js, WASM), fusionnés par Reciprocal Rank Fusion.
   Sans modèle (proxy, poste lent, refus), la recherche textuelle prend le relais.
-- **Pas de base de données supplémentaire** : les embeddings sont stockés dans un onglet technique du Sheet.
+- Pas de base de données supplémentaire : les embeddings sont stockés dans un onglet technique du Sheet.
 
 ## Commandes
 

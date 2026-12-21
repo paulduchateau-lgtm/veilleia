@@ -9,8 +9,8 @@ La veille produit chaque lundi un JSON conforme à `docs/ingestion.schema.json`
 3. calcule un identifiant stable si la veille n'en fournit pas (entreprise + source + titre) : renvoyer le même JSON
    ne crée rien de nouveau (`unchanged`) ;
 4. détecte les doublons : même source pour la même entreprise, ou même entreprise + même processus + contenu proche.
-   Un doublon probable est **rejeté et signalé**, jamais fusionné. Deux projets distincts d'une même entreprise sont acceptés ;
-5. écrit les fiches au statut `to_review`, l'édition au statut `draft`. **Rien n'est publié sans validation humaine.**
+   Un doublon probable est rejeté et signalé, jamais fusionné. Deux projets distincts d'une même entreprise sont acceptés ;
+5. écrit les fiches au statut `to_review`, l'édition au statut `draft`. Rien n'est publié sans validation humaine.
    Une fiche déjà publiée ou archivée n'est jamais modifiée par l'ingestion.
 
 Réponse : listes `inserted`, `updated`, `unchanged`, `rejected` (avec motifs), `warnings`.
@@ -38,7 +38,7 @@ N'inclus ni "id" ni "status" : la bibliothèque les attribue.
 
 Joindre à la consigne la liste des codes de taxonomie (`src/lib/taxonomy.ts` ou onglet `Taxonomie`).
 
-## Mode 1 — Import manuel (5 minutes par semaine)
+## Mode 1 : Import manuel (5 minutes par semaine)
 
 La tâche envoie le JSON par e-mail (ou il est copié depuis ChatGPT). Un administrateur l'enregistre puis :
 
@@ -53,7 +53,7 @@ Ou via l'API du site déployé (même contrôle que l'automatisation) :
 INGEST_SECRET=... npm run import -- veille.json --remote https://<site>
 ```
 
-## Mode 2 — Gmail + Google Apps Script (automatique, sans serveur supplémentaire)
+## Mode 2 : Gmail + Google Apps Script (automatique, sans serveur supplémentaire)
 
 La tâche ChatGPT envoie déjà la newsletter par Gmail. Elle peut envoyer en plus le JSON à votre propre adresse,
 avec un objet fixe (ex. `[AUCL-INGEST]`). Un script Apps Script, attaché au classeur, relève ces messages chaque
@@ -66,7 +66,7 @@ heure et les poste à `/api/ingest`.
 
 Seuls les messages venant de l'adresse configurée (`ALLOWED_SENDER`) sont pris en compte.
 
-## Mode 3 — GPT personnalisé avec action
+## Mode 3 : GPT personnalisé avec action
 
 Si la veille tourne dans un GPT personnalisé qui accepte des actions, déclarer l'action avec
 `docs/openapi-ingest.yaml` et une authentification *API Key* de type *Bearer* contenant `INGEST_SECRET`.

@@ -21,8 +21,8 @@ Sans identifiants Google, l'application utilise le jeu synthétique. Avec `SITE_
 ## 3. Créer le compte de service Google
 
 1. Console Google Cloud → créer un projet (ex. `ai-use-case-library`).
-2. *API et services* → *Bibliothèque* → activer **Google Sheets API**.
-3. *IAM et administration* → *Comptes de service* → créer un compte, **sans rôle de projet** (droits minimaux).
+2. *API et services* → *Bibliothèque* → activer Google Sheets API.
+3. *IAM et administration* → *Comptes de service* → créer un compte, sans rôle de projet (droits minimaux).
 4. Onglet *Clés* → *Ajouter une clé* → JSON. Conserver le fichier hors du dépôt.
 5. Encoder la clé pour une variable d'environnement :
 
@@ -37,10 +37,10 @@ Sans identifiants Google, l'application utilise le jeu synthétique. Avec `SITE_
 
 Deux options.
 
-**Option A — script (recommandé).**
+Option A : script (recommandé).
 
 1. Créer un classeur vide dans Google Drive. Ne pas le partager publiquement.
-2. *Partager* → ajouter l'adresse du compte de service (`...@...iam.gserviceaccount.com`) en **Éditeur**.
+2. *Partager* → ajouter l'adresse du compte de service (`...@...iam.gserviceaccount.com`) en Éditeur.
    C'est le seul partage nécessaire.
 3. Renseigner `GOOGLE_SHEETS_ID` (l'identifiant dans l'URL du classeur) dans `.env.local`.
 4. Exécuter :
@@ -51,7 +51,7 @@ Deux options.
    npm run embed           # calcule l'index sémantique dans l'onglet _embeddings
    ```
 
-**Option B — modèle à importer.** `templates/ai-use-case-library.xlsx` (vide) ou `-demo.xlsx` (jeu synthétique) :
+Option B : modèle à importer. `templates/ai-use-case-library.xlsx` (vide) ou `-demo.xlsx` (jeu synthétique) :
 dans Google Sheets, *Fichier → Importer → Importer* le fichier en « Remplacer la feuille de calcul ». Partager
 ensuite avec le compte de service comme ci-dessus, puis lancer `npm run sheets:setup` (idempotent) pour poser les
 formats texte et `npm run embed`.

@@ -2,13 +2,19 @@
 
 ## À connecter par l'administrateur
 
-- **Google Sheets réel** : le code, les scripts et les tests sont prêts, mais aucun classeur n'a été branché (il faut
+- Google Sheets réel : le code, les scripts et les tests sont prêts, mais aucun classeur n'a été branché (il faut
   un compte de service et un classeur ; voir `installation.md`). Le déploiement tourne sur le jeu synthétique
   (`/admin` l'indique). L'écriture effective via l'API Google n'a donc pas été testée contre un vrai classeur ;
   la planification d'ingestion (idempotence, doublons, statuts) est testée en mémoire.
-- **Veille ChatGPT** : modes Gmail + Apps Script et GPT avec action documentés mais non testés (comptes requis).
-- **Références réelles** : aucune. Le catalogue ne contient que des fiches synthétiques ; les références publiques
+- Veille ChatGPT : modes Gmail + Apps Script et GPT avec action documentés mais non testés (comptes requis).
+- Références réelles : aucune. Le catalogue ne contient que des fiches synthétiques ; les références publiques
   doivent être ajoutées après vérification effective de leurs sources.
+
+## État des vérifications (21 décembre 2026)
+
+- 39 tests unitaires, 22/22 requêtes de pertinence (MRR 0,92), 15 tests Playwright réussis en local et contre la
+  production, dont le contrôle réseau de confidentialité.
+- Test de charge à 1 000 fiches : recherche en 2,3 ms (médiane), 4,2 ms (p95), hors encodage de la requête (≈ 30 ms).
 
 ## Limites fonctionnelles
 

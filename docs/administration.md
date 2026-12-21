@@ -1,6 +1,6 @@
 # Administration éditoriale
 
-L'onglet **Instructions** du classeur reprend ces règles pour les éditeurs.
+L'onglet Instructions du classeur reprend ces règles pour les éditeurs.
 
 ## Cycle de vie d'une fiche
 

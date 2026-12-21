@@ -31,8 +31,8 @@ La date de dernière synchronisation est affichée en pied de page et dans `/adm
 
 ## Index sémantique incrémental
 
-Chaque fiche a un **texte canonique** (problématique, fonction, processus, solution, secteur, technologies,
-bénéfices, données, questions, tags ; `src/lib/canonical.ts`) et un **hash** de ce texte.
+Chaque fiche a un texte canonique (problématique, fonction, processus, solution, secteur, technologies,
+bénéfices, données, questions, tags ; `src/lib/canonical.ts`) et un hash de ce texte.
 
 - `npm run embed` n'encode que les fiches dont le hash a changé et écrit les vecteurs dans l'onglet `_embeddings`.
   Une modification de fiche n'entraîne donc jamais de recalcul complet.
