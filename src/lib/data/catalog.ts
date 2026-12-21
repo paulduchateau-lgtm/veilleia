@@ -1,4 +1,5 @@
 import "server-only";
+import { unstable_cache } from "next/cache";
 import { env } from "../env";
 import { buildCatalog, isPublic, type RawTables } from "./build";
 import { loadSheetTables } from "./sheets-source";
@@ -22,22 +23,45 @@ export async function loadFreshCatalog(): Promise<Catalog> {
 /**
  * Cache mémoire par instance (TTL court) avec conservation du dernier catalogue valide :
  * si Google Sheets est indisponible ou renvoie des données invalides, on continue de servir
- * la dernière version chargée. Les pages sont en outre régénérées en ISR (revalidate) et
- * /api/sync force leur régénération après une synchronisation réussie.
+ * la dernière version chargée. Les pages sont en outre régénérées en ISR (revalidate).
  *
- * On n'utilise pas le cache de données Next (unstable_cache) : il refuse les entrées de plus
- * de 2 Mo, taille atteinte dès quelques centaines de fiches avec leurs embeddings.
+ * Chaque instance serverless a sa propre mémoire. Pour qu'une synchronisation soit vue partout
+ * sans attendre le TTL, on partage un « tampon de génération » minuscule dans le cache de données
+ * Next (commun à toutes les instances) : /api/sync l'invalide (revalidateTag, expire: 0) et toute
+ * instance dont le catalogue porte un autre tampon recharge Google Sheets.
+ *
+ * Le catalogue lui-même n'est pas placé dans ce cache : il refuse les entrées de plus de 2 Mo,
+ * taille atteinte dès quelques centaines de fiches avec leurs embeddings.
  */
 const TTL_MS = Number(process.env.CATALOG_TTL_SECONDS || 300) * 1000;
-let memo: { at: number; catalog: Catalog } | null = null;
+export const CATALOG_GENERATION_TAG = "catalog-generation";
+let memo: { at: number; gen: string | null | undefined; catalog: Catalog } | null = null;
 let inflight: Promise<Catalog> | null = null;
 
+const readGeneration = unstable_cache(async () => new Date().toISOString(), ["catalog-generation-v1"], {
+  tags: [CATALOG_GENERATION_TAG],
+  revalidate: false,
+});
+
+async function currentGeneration(): Promise<string | null> {
+  try {
+    return await readGeneration();
+  } catch {
+    return null; // hors contexte Next (scripts) ou cache indisponible : on s'en tient au TTL
+  }
+}
+
 export async function getCatalog(): Promise<Catalog> {
-  if (memo && Date.now() - memo.at < TTL_MS) return memo.catalog;
+  const gen = await currentGeneration();
+  if (memo) {
+    // Catalogue posé par /api/sync sur cette instance : il adopte le nouveau tampon sans relecture.
+    if (memo.gen === undefined) memo.gen = gen;
+    if (Date.now() - memo.at < TTL_MS && memo.gen === gen) return memo.catalog;
+  }
   if (!inflight) {
     inflight = loadFreshCatalog()
       .then((catalog) => {
-        memo = { at: Date.now(), catalog };
+        memo = { at: Date.now(), gen, catalog };
         return catalog;
       })
       .catch((err) => {
@@ -54,7 +78,7 @@ export async function getCatalog(): Promise<Catalog> {
 
 /** Remplace le catalogue en mémoire (après une synchronisation validée). */
 export function primeCatalog(catalog: Catalog) {
-  memo = { at: Date.now(), catalog };
+  memo = { at: Date.now(), gen: undefined, catalog };
 }
 
 export interface PublicCatalog extends Catalog {

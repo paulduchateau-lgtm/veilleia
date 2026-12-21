@@ -33,7 +33,8 @@ async function accessToken(c: GoogleCredentials): Promise<string> {
       grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
       assertion: `${header}.${claims}.${signature}`,
     }),
-    cache: "no-store",
+    // Pas d'option `cache` : un `no-store` explicite rendrait dynamiques les pages pré-rendues (ISR).
+    // Sans option, Next 16 ne met pas le fetch en cache ; la fraîcheur est gérée par src/lib/data/catalog.ts.
   });
   if (!res.ok) throw new SheetsError(`Authentification Google refusée (${res.status})`);
   const data = (await res.json()) as { access_token: string; expires_in: number };
@@ -51,7 +52,6 @@ export class SheetsClient {
     const res = await fetch(`${API}/${this.creds.spreadsheetId}${path}`, {
       ...init,
       headers: { authorization: `Bearer ${token}`, "content-type": "application/json", ...init.headers },
-      cache: "no-store",
     });
     if (!res.ok) {
       // On ne relaie pas le corps de la réponse (peut contenir des extraits du classeur).

@@ -1,7 +1,7 @@
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { env } from "@/lib/env";
 import { bearerMatches } from "@/lib/auth/session";
-import { getCatalog, loadFreshCatalog, primeCatalog } from "@/lib/data/catalog";
+import { CATALOG_GENERATION_TAG, getCatalog, loadFreshCatalog, primeCatalog } from "@/lib/data/catalog";
 import { isPublic, planEmbeddings } from "@/lib/data/build";
 
 /**
@@ -46,6 +46,8 @@ async function handle(req: Request) {
       for (const id of before.keys()) if (!fresh.useCases.some((u) => u.id === id)) changed.add(id);
     }
     primeCatalog(fresh);
+    // Invalide le tampon partagé : toutes les instances rechargeront Sheets à leur prochaine requête.
+    revalidateTag(CATALOG_GENERATION_TAG, { expire: 0 });
     revalidatePath("/", "layout");
     const plan = planEmbeddings(fresh);
     const body = {
