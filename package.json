@@ -6,21 +6,51 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint src tests scripts",
+    "test": "vitest run",
+    "test:relevance": "tsx tests/relevance/run.ts",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "embed": "tsx scripts/embed.ts",
+    "schema:export": "tsx scripts/export-schema.ts",
+    "postinstall": "node scripts/copy-ort.mjs",
+    "sheets:setup": "tsx scripts/sheets-setup.ts",
+    "sheets:seed": "tsx scripts/sheets-demo-data.ts seed",
+    "sheets:purge": "tsx scripts/sheets-demo-data.ts purge",
+    "sheets:template": "tsx scripts/sheets-template.ts",
+    "import": "tsx scripts/import-json.ts"
   },
   "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.94.0",
+    "minisearch": "^7.2.0",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "exceljs": "^4.4.0",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "onnxruntime-node": false,
+    "protobufjs": false
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

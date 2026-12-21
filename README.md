@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Use Case Library
 
-## Getting Started
+Moteur de recherche de retours d'expérience documentés sur les usages de l'IA dans les processus métier.
+Destiné aux consultants Data & IA pour préparer un rendez-vous, qualifier une opportunité ou repérer un démonstrateur.
 
-First, run the development server:
+Le catalogue ne contient que des **références publiques** et des **données synthétiques**. La recherche s'exécute
+**dans le navigateur** : la requête saisie n'est jamais envoyée à un serveur ni à un fournisseur d'IA.
+
+## Ce que fait l'application
+
+| Page | Rôle |
+|---|---|
+| `/` Explorer | Recherche en langage naturel, indicateurs réels du catalogue, accès par fonction et secteur, dernière veille, démonstrateurs prioritaires |
+| `/use-cases` Catalogue | Recherche hybride, 8 filtres combinables (dans l'URL), tri, vue cartes ou liste, sélection multiple, export |
+| `/use-cases/[slug]` Fiche | Sections A à J (synthèse, avant/après, solution, valeur, faisabilité, transposition, démonstrateur, opportunités, sources, cas similaires), impression, synthèse avant-vente copiable |
+| `/demos` | Démonstrateurs, effort estimé, statut |
+| `/editions` | Historique de la veille hebdomadaire, export HTML de la newsletter |
+| `/collections` | Sélections locales au navigateur pour préparer un rendez-vous |
+| `/methodologie` | Niveaux de preuve, nature des informations, flux de données |
+| `/admin` | État de la synchronisation et lignes rejetées |
+
+## Démarrage rapide
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install          # copie aussi les binaires WASM d'ONNX Runtime dans public/ort/
+npm run dev          # http://localhost:3000, jeu de données synthétique
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sans configuration Google, l'application tourne sur le jeu synthétique de `data/synthetic/` (32 fiches fictives).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+Veille ChatGPT (lundi) ──JSON──▶ POST /api/ingest ──▶ Google Sheets (statut to_review)
+                                                         │  validation éditoriale (published)
+                                                         ▼
+GitHub Action (lundi) ── npm run embed ──▶ onglet _embeddings (index sémantique incrémental)
+                                                         │
+Vercel Cron (quotidien) / POST /api/sync ─────────────▶ Serveur Next.js (validation Zod, cache)
+                                                         │  /api/search-index (fiches publiées + vecteurs)
+                                                         ▼
+                                      Navigateur : Web Worker (MiniSearch + modèle local + RRF)
+```
 
-## Learn More
+- **Source de vérité** : Google Sheets, lu côté serveur par un compte de service. Adaptateur interchangeable
+  (`src/lib/data/sheets-source.ts`, `synthetic.ts`) : un adaptateur PostgreSQL produirait les mêmes `RawTables`.
+- **Recherche** : texte (MiniSearch, synonymes métier FR/EN, tolérance aux fautes) et sens
+  (`Xenova/multilingual-e5-small`, Transformers.js, WASM), fusionnés par Reciprocal Rank Fusion.
+  Sans modèle (proxy, poste lent, refus), la recherche textuelle prend le relais.
+- **Pas de base de données supplémentaire** : les embeddings sont stockés dans un onglet technique du Sheet.
 
-To learn more about Next.js, take a look at the following resources:
+## Commandes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Commande | Effet |
+|---|---|
+| `npm run dev` / `build` / `start` | Next.js |
+| `npm test` | Tests unitaires (Vitest) |
+| `npm run test:relevance` | 22 requêtes métier et leurs résultats attendus |
+| `npm run test:e2e` | Parcours Playwright, dont le contrôle réseau de confidentialité |
+| `npm run embed` | Encode les fiches nouvelles ou modifiées (hash du contenu) |
+| `npm run sheets:setup` | Crée la structure du Google Sheets (onglets, listes, instructions) |
+| `npm run sheets:seed` / `sheets:purge -- --yes` | Charge / supprime les données de démonstration dans le Sheet |
+| `npm run sheets:template` | Génère `templates/ai-use-case-library.xlsx` (modèle à importer) |
+| `npm run import -- fichier.json [--dry-run]` | Importe un JSON de veille |
+| `npm run schema:export` | Régénère `docs/ingestion.schema.json` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Documentation
 
-## Deploy on Vercel
+- [Installation](docs/installation.md) : Google Cloud, Google Sheets, Vercel, variables d'environnement
+- [Administration](docs/administration.md) : cycle éditorial, publication, taxonomie, données de démonstration
+- [Synchronisation](docs/synchronisation.md) : cron, déclenchement manuel, index incrémental
+- [Brancher la veille ChatGPT](docs/veille-chatgpt.md) : schéma JSON, exemple, trois modes d'intégration
+- [Sécurité et flux de données](docs/securite.md) : frontières, CSP, secrets, évolution vers Entra ID
+- [Décisions techniques](docs/decisions.md) : choix d'architecture et évaluation du modèle local
+- [Services et coûts](docs/services-et-couts.md)
+- [Limites connues](docs/limites.md)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Avertissements
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Prototype indépendant. Il n'est approuvé par aucun cabinet ni éditeur et n'utilise aucun branding officiel.
+Les fiches synthétiques sont marquées « Synthétique » et suffixées « (fictif) » : elles ne sont pas citables.

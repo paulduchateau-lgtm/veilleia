@@ -1,0 +1,2763 @@
+[
+  {
+    "id": "SYN-UC-001",
+    "slug": "rapprochement-automatique-factures-commandes-et-receptions-three-way-match",
+    "title": "Rapprochement automatique factures, commandes et réceptions (three-way match)",
+    "short_description": "Une fonderie automatise le contrôle à trois voies entre factures fournisseurs, bons de commande et bons de réception ; seuls les écarts remontent aux comptables. [Données synthétiques]",
+    "company": "Fonderies du Ried (fictif)",
+    "country": "France",
+    "company_size": "eti",
+    "employee_count": 1450,
+    "industry": "manufacturing",
+    "business_function": "finance",
+    "business_process": "procure_to_pay",
+    "business_problem": "Le service comptabilité fournisseurs reçoit environ 9 000 factures par mois, en PDF et papier numérisé. Chaque facture doit être rapprochée de la commande d'achat et de la réception magasin avant mise en paiement. Les écarts de quantités ou de prix sont découverts tard, ce qui génère des retards de paiement et des pénalités.",
+    "previous_process": "Six comptables ouvraient chaque facture, recherchaient la commande dans l'ERP, vérifiaient la réception ligne par ligne puis saisissaient la facture. Les litiges étaient suivis dans un tableur partagé.",
+    "solution": "Un moteur d'IDP extrait en-têtes et lignes de facture, puis un module de rapprochement compare chaque ligne avec la commande et la réception de l'ERP selon des tolérances paramétrées par famille d'achat. Les factures conformes sont comptabilisées automatiquement. Les écarts sont classés par cause probable (prix, quantité, réception manquante) et routés vers l'acheteur concerné. Un tableau de bord suit le stock de factures en anomalie.",
+    "ai_role": "L'IA lit les factures non structurées (extraction des lignes, des références article et des montants) et apprend les correspondances entre libellés fournisseurs et références internes. Un modèle de détection d'anomalies signale les écarts de prix inhabituels. Les tolérances et règles de blocage restent des règles métier explicites.",
+    "ai_technologies": [
+      "idp",
+      "anomaly_detection"
+    ],
+    "vendors": [
+      "Éditeur IDP (générique)",
+      "Intégrateur ERP (générique)"
+    ],
+    "data_requirements": "Factures fournisseurs (PDF, images), commandes d'achat et réceptions issues de l'ERP, référentiel fournisseurs et articles, historique de 18 mois de factures validées pour l'apprentissage.",
+    "data_quality_requirements": "Numéros de commande présents sur au moins 85 % des factures ; référentiel articles dédoublonné ; réceptions saisies au fil de l'eau et non en fin de mois.",
+    "integration_requirements": "Lecture des commandes et réceptions par API ERP, écriture des factures validées dans le module comptabilité fournisseurs, intégration au circuit de validation existant.",
+    "maturity": "production_industrialized",
+    "deployment_scope": "Trois usines françaises, 1 200 fournisseurs actifs, achats de production et frais généraux.",
+    "deployment_date": "2025-03",
+    "complexity": "medium",
+    "risks": [
+      "Faux rapprochements si les tolérances sont trop larges",
+      "Dépendance à la qualité de saisie des réceptions en magasin",
+      "Résistance des acheteurs à traiter les écarts dans un nouvel outil"
+    ],
+    "success_factors": [
+      "Nettoyage préalable du référentiel fournisseurs",
+      "Tolérances définies avec la direction des achats et revues trimestriellement",
+      "Pilotage hebdomadaire du stock d'anomalies"
+    ],
+    "primary_kpi_label": "Part des factures rapprochées et comptabilisées sans intervention manuelle",
+    "primary_kpi_value": "78 %",
+    "primary_kpi_type": "productivity",
+    "primary_kpi_claim": "documented",
+    "baseline": "Avant projet : 0 % de traitement sans intervention, délai moyen de traitement de 11 jours.",
+    "measurement_period": "12 mois après mise en production",
+    "measurement_scope": "Factures de production des trois usines, hors avoirs et factures de frais généraux sans commande",
+    "documented_benefits": [
+      "Part de factures traitées sans intervention passée de 0 à 78 % sur la période mesurée",
+      "Délai moyen de traitement ramené de 11 à 4 jours selon le rapport annuel publié",
+      "Deux postes réaffectés à l'analyse des litiges fournisseurs"
+    ],
+    "documented_costs": "Coût de licence et d'intégration publié : environ 380 k€ sur trois ans.",
+    "documented_roi": "Retour sur investissement annoncé à 20 mois, calculé sur les escomptes obtenus et les pénalités évitées.",
+    "evidence_level": "A",
+    "evidence_limitations": "Chiffres issus d'un rapport de l'entreprise audité par un tiers, mais le périmètre exclut les factures sans commande, qui sont les plus difficiles. Le gain de délai mêle l'effet de l'outil et la réorganisation du service.",
+    "demo_potential": "high",
+    "commercial_potential": "high",
+    "qualification_questions": [
+      "Combien de factures fournisseurs recevez-vous par mois, et sous quels formats (PDF, papier, EDI) ?",
+      "Quelle part de vos factures porte un numéro de commande exploitable ?",
+      "Les réceptions sont-elles saisies dans l'ERP au moment de la livraison ?",
+      "Quelles tolérances de prix et de quantité appliquez-vous aujourd'hui ?",
+      "Combien de temps faut-il pour résoudre un litige facture en moyenne ?"
+    ],
+    "consulting_opportunities": [
+      "Diagnostic du processus Procure-to-Pay (livrable : cartographie des flux et volumétrie, 5 jours)",
+      "Cadrage d'une solution de rapprochement automatique (livrable : cahier des charges et short-list d'éditeurs, 10 jours)",
+      "Accompagnement au déploiement et conduite du changement des comptables (livrable : plan de déploiement par site)",
+      "Mise en place d'un pilotage des anomalies fournisseurs (livrable : tableau de bord et rituels)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-002",
+      "SYN-UC-026"
+    ],
+    "tags": [
+      "rapprochement",
+      "three-way match",
+      "facture fournisseur",
+      "comptabilité fournisseurs",
+      "bon de réception",
+      "rapprochement à trois voies",
+      "dématérialisation"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-47",
+    "published_at": "2026-11-20",
+    "updated_at": "2026-11-20",
+    "last_verified_at": "2026-11-18",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-002",
+    "slug": "lecture-et-pre-rapprochement-des-factures-d-achat-chez-un-negociant-en-materiaux",
+    "title": "Lecture et pré-rapprochement des factures d'achat chez un négociant en matériaux",
+    "short_description": "Un négociant belge en matériaux de construction fait lire ses factures d'achat par un outil d'OCR intelligent et pré-rapprocher avec les commandes, avant validation humaine. [Données synthétiques]",
+    "company": "Négoce Valmont Matériaux (fictif)",
+    "country": "Belgique",
+    "company_size": "pme",
+    "employee_count": 180,
+    "industry": "wholesale",
+    "business_function": "finance",
+    "business_process": "procure_to_pay",
+    "business_problem": "Le négociant achète auprès de plus de 400 fournisseurs aux formats de facture très hétérogènes. Deux assistantes comptables saisissaient l'intégralité des factures, avec des retards en période de forte activité. Les remises de fin d'année et les frais de transport rendaient les comparaisons avec les commandes difficiles.",
+    "previous_process": "Saisie manuelle des factures dans le logiciel comptable, contrôle visuel de la commande imprimée, classement papier des justificatifs.",
+    "solution": "Les factures arrivent dans une boîte mail dédiée. Un service d'OCR intelligent extrait fournisseur, références, quantités et montants, puis propose un pré-rapprochement avec la commande correspondante. L'assistante valide ou corrige en un écran, et la facture est transmise au logiciel comptable. Les corrections alimentent les modèles d'extraction par fournisseur.",
+    "ai_role": "Extraction des champs et des lignes sur des mises en page non standard ; suggestion du rapprochement le plus probable lorsque le numéro de commande est absent. La validation finale reste humaine.",
+    "ai_technologies": [
+      "smart_ocr",
+      "idp"
+    ],
+    "vendors": [
+      "Éditeur IDP (générique)"
+    ],
+    "data_requirements": "Factures PDF reçues par e-mail, export des commandes d'achat du logiciel de gestion, liste des fournisseurs.",
+    "data_quality_requirements": "Factures numériques natives de préférence ; les scans de mauvaise qualité dégradent fortement l'extraction.",
+    "integration_requirements": "Connecteur standard vers le logiciel comptable, import quotidien des commandes par fichier CSV.",
+    "maturity": "production_limited",
+    "deployment_scope": "Siège et deux dépôts, factures de marchandises uniquement.",
+    "deployment_date": null,
+    "complexity": "low",
+    "risks": [
+      "Qualité variable des factures scannées",
+      "Remises et frais annexes mal interprétés",
+      "Volume trop faible pour certains fournisseurs pour que l'outil apprenne leur format"
+    ],
+    "success_factors": [
+      "Adresse mail unique de réception des factures",
+      "Validation systématique en un écran plutôt qu'automatisation totale",
+      "Accompagnement de l'éditeur sur les 50 premiers fournisseurs"
+    ],
+    "primary_kpi_label": "Volume de factures traitées par l'outil (volume, pas un gain)",
+    "primary_kpi_value": "12 000 / mois",
+    "primary_kpi_type": "volume_processed",
+    "primary_kpi_claim": "declared",
+    "baseline": null,
+    "measurement_period": "Moyenne déclarée sur le dernier trimestre",
+    "measurement_scope": "Factures de marchandises, tous fournisseurs",
+    "documented_benefits": [
+      "Volume de 12 000 factures mensuelles absorbé sans recrutement supplémentaire, selon l'entreprise",
+      "Retards de saisie en période de pointe déclarés comme résorbés",
+      "Archivage numérique des justificatifs"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "B",
+    "evidence_limitations": "Témoignage de la direction financière dans une étude de cas éditeur. Le chiffre clé est un volume traité, pas un gain de temps mesuré. Aucune donnée sur le taux d'erreur résiduel.",
+    "demo_potential": "high",
+    "commercial_potential": "medium",
+    "qualification_questions": [
+      "Combien de fournisseurs différents vous facturent chaque mois ?",
+      "Quelle proportion de vos factures arrive au format PDF natif ?",
+      "Qui saisit les factures aujourd'hui et combien de temps cela prend-il ?",
+      "Comment traitez-vous les remises de fin d'année et les frais de port ?"
+    ],
+    "consulting_opportunities": [
+      "Audit express de la chaîne de traitement des factures (livrable : volumétrie et pertes de temps, 3 jours)",
+      "Sélection d'un outil de dématérialisation adapté à une PME (livrable : grille comparative, 5 jours)",
+      "Paramétrage et formation des équipes comptables (livrable : guide utilisateur)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-001",
+      "SYN-UC-004"
+    ],
+    "tags": [
+      "facture d'achat",
+      "OCR",
+      "saisie comptable",
+      "dématérialisation des factures",
+      "négoce",
+      "invoice processing"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-47",
+    "published_at": "2026-11-19",
+    "updated_at": "2026-11-19",
+    "last_verified_at": "2026-11-16",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-003",
+    "slug": "integration-automatique-des-commandes-clients-recues-par-e-mail-dans-l-erp",
+    "title": "Intégration automatique des commandes clients reçues par e-mail dans l'ERP",
+    "short_description": "Une laiterie transforme les bons de commande reçus par e-mail (PDF, Excel, texte libre) en commandes ERP, ce qui réduit la ressaisie manuelle de l'administration des ventes. [Données synthétiques]",
+    "company": "Laiterie des Combes (fictif)",
+    "country": "France",
+    "company_size": "eti",
+    "employee_count": 820,
+    "industry": "agrifood",
+    "business_function": "sales_admin",
+    "business_process": "order_to_cash",
+    "business_problem": "L'administration des ventes reçoit chaque jour plusieurs centaines de commandes de la grande distribution et de grossistes, dont un tiers seulement arrive par EDI. Le reste arrive par e-mail, en PDF, en fichiers Excel ou en texte libre. Les assistantes ADV ressaisissent chaque ligne dans l'ERP sous forte contrainte horaire, car les commandes doivent être préparées dans la nuit.",
+    "previous_process": "Ressaisie manuelle de chaque commande dans l'ERP par huit assistantes ADV, contrôle des codes articles à partir de tables de correspondance tenues dans des fichiers Excel, appels aux clients en cas de doute.",
+    "solution": "Une solution d'IDP surveille la boîte de réception ADV, identifie les e-mails contenant une commande, extrait client, date de livraison, articles et quantités, puis convertit les références client en codes articles internes. La commande est créée dans l'ERP en statut à valider. Les commandes complètes et cohérentes sont validées automatiquement ; les autres sont présentées à l'assistante avec les champs douteux surlignés. Les nouvelles correspondances validées enrichissent la table de conversion.",
+    "ai_role": "Un modèle de langage interprète les commandes en texte libre et les tableaux hétérogènes ; un modèle d'extraction traite les PDF. L'IA propose la correspondance entre libellé client et article interne. Les contrôles de crédit, de franco et de date de livraison restent des règles ERP.",
+    "ai_technologies": [
+      "idp",
+      "genai"
+    ],
+    "vendors": [
+      "Éditeur IDP (générique)",
+      "Intégrateur ERP (générique)"
+    ],
+    "data_requirements": "Historique de 12 mois de commandes reçues par e-mail avec la commande ERP correspondante, référentiel articles, tables de correspondance articles client / interne.",
+    "data_quality_requirements": "Référentiel articles à jour, avec désignations commerciales ; tables de correspondance par client consolidées.",
+    "integration_requirements": "Création de commandes par API dans l'ERP, lecture de la boîte mail partagée ADV, remontée des statuts dans l'outil de suivi des commandes.",
+    "maturity": "production_industrialized",
+    "deployment_scope": "Deux sites de production, environ 600 clients commandant hors EDI.",
+    "deployment_date": "2025-09",
+    "complexity": "medium",
+    "risks": [
+      "Erreurs de conversion d'unités (colis, palettes, unités consommateur)",
+      "Commandes modificatives envoyées en réponse au mail initial",
+      "Perte de la relation téléphonique avec les petits clients"
+    ],
+    "success_factors": [
+      "Implication des assistantes ADV dans la définition des contrôles",
+      "Démarrage sur les 50 clients les plus volumineux",
+      "Mesure quotidienne du taux de commandes validées sans retouche"
+    ],
+    "primary_kpi_label": "Temps moyen de saisie d'une commande reçue par e-mail",
+    "primary_kpi_value": "11 min → 2 min",
+    "primary_kpi_type": "time_saving",
+    "primary_kpi_claim": "documented",
+    "baseline": "11 minutes en moyenne par commande, mesurées par chronométrage sur 400 commandes avant projet.",
+    "measurement_period": "6 mois après généralisation",
+    "measurement_scope": "Commandes reçues par e-mail sur les deux sites, hors EDI",
+    "documented_benefits": [
+      "Temps moyen de traitement d'une commande ramené de 11 à 2 minutes sur l'échantillon mesuré",
+      "Erreurs de saisie signalées par les clients en baisse sur la période",
+      "Assistantes ADV redéployées vers le suivi des litiges et la relation client"
+    ],
+    "documented_costs": "Projet annoncé à environ 250 k€ (licences et intégration la première année).",
+    "documented_roi": "Retour sur investissement estimé par l'entreprise à 14 mois.",
+    "evidence_level": "A",
+    "evidence_limitations": "Mesure avant / après publiée avec méthode de chronométrage, mais réalisée par l'entreprise elle-même. Le temps de traitement des exceptions n'est pas inclus dans la moyenne.",
+    "demo_potential": "high",
+    "commercial_potential": "high",
+    "qualification_questions": [
+      "Combien de commandes recevez-vous par jour hors EDI, et sous quels formats ?",
+      "Combien de personnes ressaisissent les commandes dans l'ERP ?",
+      "Disposez-vous de tables de correspondance entre références clients et articles internes ?",
+      "Quelle est l'heure limite de prise de commande pour une livraison le lendemain ?",
+      "Quel est le coût d'une erreur de commande (avoir, reprise, pénalité) ?"
+    ],
+    "consulting_opportunities": [
+      "Diagnostic des flux de commandes entrantes (livrable : cartographie et volumétrie par canal, 5 jours)",
+      "Preuve de concept sur un échantillon de commandes réelles anonymisées (livrable : taux d'extraction mesuré, 15 jours)",
+      "Cadrage de l'intégration ERP (livrable : spécifications d'interface, 8 jours)",
+      "Accompagnement du changement ADV (livrable : nouveau mode opératoire et plan de formation)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-004",
+      "SYN-UC-005",
+      "SYN-UC-022"
+    ],
+    "tags": [
+      "saisie de commandes",
+      "ADV",
+      "order entry",
+      "bon de commande",
+      "e-mail",
+      "PDF",
+      "ressaisie ERP",
+      "sales order automation"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-47",
+    "published_at": "2026-11-18",
+    "updated_at": "2026-11-27",
+    "last_verified_at": "2026-11-17",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-004",
+    "slug": "pilote-de-prise-de-commande-automatisee-pour-un-distributeur-de-fournitures",
+    "title": "Pilote de prise de commande automatisée pour un distributeur de fournitures professionnelles",
+    "short_description": "Un distributeur B2B teste un agent qui lit les bons de commande PDF et les e-mails de ses clients artisans, puis prépare les commandes dans l'ERP pour validation par l'ADV. [Données synthétiques]",
+    "company": "Distrib'Équipement Pro (fictif)",
+    "country": "France",
+    "company_size": "pme",
+    "employee_count": 140,
+    "industry": "wholesale",
+    "business_function": "sales_admin",
+    "business_process": "order_to_cash",
+    "business_problem": "Les clients artisans et collectivités commandent par e-mail, par fax numérisé ou en photographiant des listes manuscrites. Aucun client n'est relié en EDI. L'équipe ADV de cinq personnes passe l'essentiel de sa journée à ressaisir, et les pics du lundi matin génèrent des retards de livraison.",
+    "previous_process": "Saisie manuelle dans l'ERP à partir des e-mails, recherche des articles par mots-clés dans le catalogue, rappel des clients en cas de référence ambiguë.",
+    "solution": "Dans le cadre d'un pilote de trois mois, un agent IA lit chaque message entrant, identifie le client, extrait les lignes de commande et recherche les articles correspondants dans le catalogue. Il prépare un brouillon de commande dans l'ERP et rédige, si besoin, une question de clarification au client que l'assistante relit avant envoi. Le pilote porte sur deux commerciaux sédentaires et leur portefeuille.",
+    "ai_role": "L'agent combine extraction de documents et recherche dans le catalogue pour proposer l'article le plus probable. Il ne valide jamais une commande seul : chaque brouillon passe par une assistante ADV.",
+    "ai_technologies": [
+      "idp",
+      "ai_agents"
+    ],
+    "vendors": [
+      "Startup spécialisée ADV (générique)"
+    ],
+    "data_requirements": "E-mails et pièces jointes de commandes, catalogue articles avec désignations et synonymes, historique d'achats par client.",
+    "data_quality_requirements": "Désignations articles compréhensibles par un humain ; historique client suffisant pour lever les ambiguïtés.",
+    "integration_requirements": "Création de brouillons de commande via l'API de l'ERP ; aucune écriture définitive par l'agent pendant le pilote.",
+    "maturity": "pilot",
+    "deployment_scope": "Pilote de trois mois sur deux portefeuilles clients, environ 15 % des commandes.",
+    "deployment_date": null,
+    "complexity": "medium",
+    "risks": [
+      "Photos de listes manuscrites illisibles",
+      "Confusion entre articles proches (dimensions, coloris)",
+      "Généralisation non budgétée à l'issue du pilote"
+    ],
+    "success_factors": [
+      "Périmètre de pilote réduit et mesuré",
+      "Brouillons systématiquement relus",
+      "Critères de sortie de pilote définis à l'avance"
+    ],
+    "primary_kpi_label": "Volume de commandes traitées pendant le pilote (volume, pas un gain)",
+    "primary_kpi_value": "350 / jour",
+    "primary_kpi_type": "volume_processed",
+    "primary_kpi_claim": "declared",
+    "baseline": null,
+    "measurement_period": "Trois mois de pilote",
+    "measurement_scope": "Deux portefeuilles clients",
+    "documented_benefits": [
+      "Environ 350 commandes par jour passées dans l'outil en fin de pilote, selon l'entreprise",
+      "Retour qualitatif positif des assistantes ADV sur les commandes simples",
+      "Les commandes manuscrites restent majoritairement traitées à la main"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "B",
+    "evidence_limitations": "Résultats de pilote présentés lors d'un salon professionnel fictif ; pas de mesure de temps avant / après. Le volume cité inclut des commandes ensuite corrigées manuellement. Décision de généralisation non connue.",
+    "demo_potential": "high",
+    "commercial_potential": "high",
+    "qualification_questions": [
+      "Vos clients ont-ils des formats de commande récurrents ou chacun le sien ?",
+      "Quelle part des commandes contient des références articles exactes ?",
+      "Comment gérez-vous les pics de commandes en début de semaine ?",
+      "Votre ERP expose-t-il une API pour créer des commandes ?",
+      "Qui validerait les commandes préparées par l'outil ?"
+    ],
+    "consulting_opportunities": [
+      "Analyse d'un échantillon de 200 commandes (livrable : typologie et taux d'automatisation atteignable, 4 jours)",
+      "Conception et suivi d'un pilote mesuré (livrable : protocole de mesure et bilan de pilote, 15 jours)",
+      "Étude d'opportunité EDI vs IA pour les clients récurrents (livrable : note de recommandation, 3 jours)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-003",
+      "SYN-UC-005"
+    ],
+    "tags": [
+      "prise de commande",
+      "bons de commande PDF",
+      "saisie manuelle",
+      "ADV",
+      "agent IA",
+      "distribution B2B",
+      "order intake"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-48",
+    "published_at": "2026-11-28",
+    "updated_at": "2026-11-28",
+    "last_verified_at": "2026-11-26",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-005",
+    "slug": "traitement-des-commandes-et-appels-de-livraison-clients-pour-un-equipementier",
+    "title": "Traitement des commandes et appels de livraison clients pour un équipementier",
+    "short_description": "Un équipementier allemand traite automatiquement les appels de livraison et commandes non EDI de ses clients constructeurs et de la rechange, avec contrôle humain des écarts. [Données synthétiques]",
+    "company": "Hydrotec Composants (fictif)",
+    "country": "Allemagne",
+    "company_size": "grand_compte",
+    "employee_count": 6800,
+    "industry": "automotive",
+    "business_function": "sales_admin",
+    "business_process": "order_to_cash",
+    "business_problem": "Les gros constructeurs envoient leurs appels de livraison en EDI, mais la rechange, les petits constructeurs et les clients export transmettent encore des commandes PDF, des fichiers Excel ou des portails à consulter. Le service client de chaque usine maintenait ses propres procédures de saisie, avec des délais d'intégration très variables.",
+    "previous_process": "Équipes service client dans cinq usines ressaisissant les commandes et les modifications de programme dans l'ERP, avec double contrôle sur les commandes urgentes.",
+    "solution": "Un centre de services partagé a déployé une chaîne d'OCR intelligent et de modèle de langage qui lit les documents de commande, normalise les références et les dates, compare avec le programme de livraison existant et crée ou modifie les lignes dans l'ERP. Les écarts significatifs par rapport au prévisionnel client sont signalés au planificateur. La solution est déployée sur l'ensemble des usines européennes.",
+    "ai_role": "Extraction et normalisation de documents de commande hétérogènes, interprétation des modifications de programme rédigées en langage naturel. Les seuils d'alerte sur les écarts de volume sont des règles.",
+    "ai_technologies": [
+      "smart_ocr",
+      "genai"
+    ],
+    "vendors": [
+      "Intégrateur ERP (générique)",
+      "Fournisseur de modèles de langage (générique)"
+    ],
+    "data_requirements": "Documents de commande et de modification, programmes de livraison, référentiel articles clients, historique des commandes.",
+    "data_quality_requirements": "Références articles clients maintenues par usine ; dates exprimées dans des formats variables à normaliser.",
+    "integration_requirements": "Intégration avec l'ERP groupe et l'outil de planification ; journalisation de chaque création pour audit.",
+    "maturity": "scaled",
+    "deployment_scope": "Cinq usines européennes, flux non EDI de la rechange et des clients export.",
+    "deployment_date": "2024-11",
+    "complexity": "high",
+    "risks": [
+      "Erreur sur une date de livraison entraînant un arrêt de ligne client",
+      "Multiplicité des langues des documents",
+      "Gouvernance du référentiel article entre usines"
+    ],
+    "success_factors": [
+      "Centralisation préalable dans un centre de services partagé",
+      "Journal d'audit de chaque création de commande",
+      "Alerte systématique sur les écarts au prévisionnel"
+    ],
+    "primary_kpi_label": "Temps de traitement des commandes non EDI par le service client",
+    "primary_kpi_value": "-55 %",
+    "primary_kpi_type": "time_saving",
+    "primary_kpi_claim": "declared",
+    "baseline": "Temps de traitement estimé par l'entreprise avant centralisation, méthode non publiée.",
+    "measurement_period": "Année suivant le déploiement complet",
+    "measurement_scope": "Commandes non EDI des cinq usines",
+    "documented_benefits": [
+      "Réduction déclarée de 55 % du temps de traitement des commandes non EDI",
+      "Harmonisation des pratiques entre usines",
+      "Délai d'intégration des commandes urgentes réduit selon l'entreprise"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "B",
+    "evidence_limitations": "Chiffre issu d'une interview du directeur supply chain dans la presse spécialisée fictive. Le gain mêle l'effet de la centralisation et celui de l'automatisation.",
+    "demo_potential": "medium",
+    "commercial_potential": "high",
+    "qualification_questions": [
+      "Quelle part de vos commandes et appels de livraison n'arrive pas en EDI ?",
+      "Les procédures de saisie sont-elles homogènes entre vos sites ?",
+      "Comment les modifications de programme sont-elles transmises et contrôlées ?",
+      "Quel est l'impact d'une erreur de date pour vos clients ?"
+    ],
+    "consulting_opportunities": [
+      "Cartographie multi-sites des flux de commandes (livrable : volumétrie par site et par canal, 8 jours)",
+      "Étude de mutualisation en centre de services partagé (livrable : scénario cible et business case, 15 jours)",
+      "Cadrage de l'automatisation des flux non EDI (livrable : architecture cible, 10 jours)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-003",
+      "SYN-UC-004"
+    ],
+    "tags": [
+      "commandes clients",
+      "appel de livraison",
+      "EDI",
+      "intégration EDI",
+      "service client",
+      "centre de services partagé",
+      "automobile"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-48",
+    "published_at": "2026-11-27",
+    "updated_at": "2026-11-27",
+    "last_verified_at": "2026-11-24",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-006",
+    "slug": "controle-qualite-visuel-des-flacons-en-verre-par-vision-industrielle",
+    "title": "Contrôle qualité visuel des flacons en verre par vision industrielle",
+    "short_description": "Une verrerie détecte les défauts de surface et de forme de ses flacons par caméras et modèle de vision, en complément du contrôle humain. [Données synthétiques]",
+    "company": "Verrerie Haute-Loire (fictif)",
+    "country": "France",
+    "company_size": "eti",
+    "employee_count": 950,
+    "industry": "manufacturing",
+    "business_function": "quality",
+    "business_process": "plan_to_produce",
+    "business_problem": "La verrerie produit des flacons pour la cosmétique, avec des exigences d'aspect très strictes. Le contrôle visuel humain en bout de ligne laissait passer des bulles, rayures et défauts de bague, ce qui générait des réclamations et des retours de lots entiers. Les machines de contrôle à règles fixes produisaient trop de faux rejets.",
+    "previous_process": "Contrôle visuel par des opérateurs sur table lumineuse, complété par des machines de contrôle par seuils de contraste.",
+    "solution": "Des caméras haute résolution sont installées en sortie d'arche de recuisson. Un modèle de vision entraîné sur des images annotées classe chaque flacon en conforme, défaut ou doute. Les flacons en doute sont déviés vers un opérateur. Les décisions des opérateurs servent à réentraîner le modèle chaque mois.",
+    "ai_role": "Le modèle de vision détecte et classe les défauts visuels (bulles, inclusions, rayures, défauts de bague). Les seuils de rejet par client sont paramétrés par la qualité.",
+    "ai_technologies": [
+      "computer_vision"
+    ],
+    "vendors": [
+      "Intégrateur vision industrielle (générique)"
+    ],
+    "data_requirements": "Plusieurs dizaines de milliers d'images annotées de flacons conformes et défectueux, par référence produit.",
+    "data_quality_requirements": "Éclairage stable, annotations validées par deux qualiticiens, couverture suffisante des défauts rares.",
+    "integration_requirements": "Connexion à l'automate de déviation, remontée des résultats dans le système de gestion de production.",
+    "maturity": "scaled",
+    "deployment_scope": "Huit lignes de production sur deux sites.",
+    "deployment_date": "2024-06",
+    "complexity": "high",
+    "risks": [
+      "Dérive du modèle lors des changements de moule",
+      "Manque d'exemples de défauts rares",
+      "Charge d'annotation sous-estimée"
+    ],
+    "success_factors": [
+      "Équipe qualité dédiée à l'annotation",
+      "Réentraînement mensuel planifié",
+      "Maintien d'un contrôle humain sur les cas douteux"
+    ],
+    "primary_kpi_label": "Réclamations clients pour défaut d'aspect",
+    "primary_kpi_value": "-41 %",
+    "primary_kpi_type": "quality",
+    "primary_kpi_claim": "documented",
+    "baseline": "Nombre de réclamations d'aspect sur les 12 mois précédant le déploiement.",
+    "measurement_period": "12 mois après déploiement sur les huit lignes",
+    "measurement_scope": "Flacons cosmétiques, deux sites",
+    "documented_benefits": [
+      "Réclamations pour défaut d'aspect en baisse de 41 % sur 12 mois",
+      "Faux rejets réduits par rapport aux machines à seuils",
+      "Traçabilité image par image des flacons rejetés"
+    ],
+    "documented_costs": "Investissement publié d'environ 1,1 M€ (caméras, intégration, annotation).",
+    "documented_roi": "Retour sur investissement de 26 mois indiqué dans la publication, incluant les retours de lots évités.",
+    "evidence_level": "A",
+    "evidence_limitations": "Étude publiée par un centre technique fictif avec méthodologie, mais l'effet d'un nouveau fournisseur de matière première sur la même période n'est pas isolé.",
+    "demo_potential": "medium",
+    "commercial_potential": "high",
+    "qualification_questions": [
+      "Quels défauts génèrent le plus de réclamations aujourd'hui ?",
+      "Disposez-vous d'images de défauts déjà annotées ?",
+      "À quelle cadence défilent les pièces sur les lignes ?",
+      "Combien de références produits différentes passent sur une même ligne ?",
+      "Qui validerait les annotations ?"
+    ],
+    "consulting_opportunities": [
+      "Diagnostic de faisabilité vision sur une ligne (livrable : campagne d'acquisition d'images et rapport, 10 jours)",
+      "Construction de la base d'annotation (livrable : protocole et jeu annoté, 15 jours)",
+      "Accompagnement au passage à l'échelle multi-lignes (livrable : feuille de route industrialisation)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-007"
+    ],
+    "tags": [
+      "contrôle qualité",
+      "vision industrielle",
+      "détection de défauts",
+      "inspection visuelle",
+      "computer vision",
+      "verrerie"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-47",
+    "published_at": "2026-11-19",
+    "updated_at": "2026-11-22",
+    "last_verified_at": "2026-11-18",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-007",
+    "slug": "pilote-de-detection-des-defauts-de-cuisson-sur-une-ligne-de-biscuits",
+    "title": "Pilote de détection des défauts de cuisson sur une ligne de biscuits",
+    "short_description": "Une biscuiterie teste une caméra et un modèle de vision pour repérer les biscuits trop cuits, cassés ou mal nappés sur une ligne pilote. [Données synthétiques]",
+    "company": "Biscuiterie Saint-Aubin (fictif)",
+    "country": "France",
+    "company_size": "pme",
+    "employee_count": 210,
+    "industry": "agrifood",
+    "business_function": "quality",
+    "business_process": "plan_to_produce",
+    "business_problem": "Les opérateurs retirent à la main les biscuits non conformes, mais la cadence de la ligne rend le contrôle incomplet. Les écarts de couleur de cuisson sont subjectifs et varient selon les équipes.",
+    "previous_process": "Tri manuel en sortie de four, prélèvements horaires mesurés au colorimètre.",
+    "solution": "Pilote de quatre mois sur une ligne : une caméra en sortie de four alimente un modèle qui signale les biscuits hors tolérance (couleur, forme, nappage). Pendant le pilote, aucun éjecteur automatique : les alertes s'affichent sur un écran pour l'opérateur. Un modèle de détection d'anomalies signale aussi les dérives de couleur sur la durée d'un lot.",
+    "ai_role": "Classification visuelle des biscuits et détection de dérive de couleur dans le temps. La décision de retrait reste à l'opérateur.",
+    "ai_technologies": [
+      "computer_vision",
+      "anomaly_detection"
+    ],
+    "vendors": [
+      "Startup vision agroalimentaire (générique)"
+    ],
+    "data_requirements": "Images de biscuits annotées sur plusieurs recettes, mesures colorimétriques de référence.",
+    "data_quality_requirements": "Éclairage maîtrisé malgré la vapeur et la chaleur ; annotations homogènes entre qualiticiens.",
+    "integration_requirements": "Aucune intégration au système de production pendant le pilote ; export des alertes en fichier.",
+    "maturity": "pilot",
+    "deployment_scope": "Une ligne, deux recettes, quatre mois.",
+    "deployment_date": null,
+    "complexity": "medium",
+    "risks": [
+      "Buée et poussière sur l'optique",
+      "Variabilité naturelle du produit confondue avec un défaut",
+      "Absence de budget d'industrialisation"
+    ],
+    "success_factors": [
+      "Choix d'une recette à forte variabilité pour le test",
+      "Opérateurs associés à l'annotation"
+    ],
+    "primary_kpi_label": null,
+    "primary_kpi_value": null,
+    "primary_kpi_type": null,
+    "primary_kpi_claim": null,
+    "baseline": null,
+    "measurement_period": null,
+    "measurement_scope": null,
+    "documented_benefits": [
+      "Retour qualitatif des opérateurs jugé encourageant",
+      "Aucun résultat chiffré communiqué à ce stade"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "C",
+    "evidence_limitations": "Pilote rapporté par la presse régionale fictive, sans chiffre. Rien n'indique une décision d'industrialisation.",
+    "demo_potential": "medium",
+    "commercial_potential": "medium",
+    "qualification_questions": [
+      "Quels défauts retirez-vous aujourd'hui à la main ?",
+      "Quelle est la cadence de la ligne en produits par minute ?",
+      "Les critères de conformité sont-ils formalisés par recette ?",
+      "Avez-vous un budget prévu après un pilote réussi ?"
+    ],
+    "consulting_opportunities": [
+      "Étude de faisabilité vision en agroalimentaire (livrable : essais sur ligne et note de faisabilité, 5 jours)",
+      "Formalisation des critères qualité visuels (livrable : référentiel défauts illustré, 4 jours)",
+      "Conception d'un pilote avec critères de sortie (livrable : protocole de pilote)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-006"
+    ],
+    "tags": [
+      "contrôle visuel",
+      "agroalimentaire",
+      "défauts de cuisson",
+      "vision",
+      "pilote",
+      "qualité produit"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-50",
+    "published_at": "2026-12-09",
+    "updated_at": "2026-12-09",
+    "last_verified_at": "2026-12-07",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-008",
+    "slug": "maintenance-predictive-des-machines-a-papier-par-analyse-vibratoire",
+    "title": "Maintenance prédictive des machines à papier par analyse vibratoire",
+    "short_description": "Une papeterie anticipe les défaillances de roulements et de pompes à partir des capteurs vibratoires et des historiques de maintenance. [Données synthétiques]",
+    "company": "Papeteries de l'Ill (fictif)",
+    "country": "France",
+    "company_size": "eti",
+    "employee_count": 640,
+    "industry": "manufacturing",
+    "business_function": "maintenance",
+    "business_process": "plan_to_produce",
+    "business_problem": "Un arrêt non planifié d'une machine à papier coûte plusieurs heures de production et des pertes matière importantes. La maintenance était surtout préventive à intervalles fixes, avec des remplacements parfois inutiles et des pannes non anticipées.",
+    "previous_process": "Maintenance systématique selon des calendriers constructeurs, rondes vibratoires mensuelles avec appareil portatif.",
+    "solution": "Des capteurs vibratoires et de température permanents équipent les organes critiques. Un modèle prédictif combine ces signaux avec l'historique des interventions de la GMAO pour estimer un risque de défaillance à quatre semaines. Les alertes sont transformées en demandes d'intervention planifiées lors des arrêts programmés.",
+    "ai_role": "Détection d'anomalies sur les signaux vibratoires et prédiction de la probabilité de défaillance. La planification des interventions reste faite par les méthodes maintenance.",
+    "ai_technologies": [
+      "predictive_ml",
+      "anomaly_detection"
+    ],
+    "vendors": [
+      "Fournisseur de capteurs industriels (générique)",
+      "Éditeur GMAO (générique)"
+    ],
+    "data_requirements": "Séries temporelles vibratoires et thermiques, historique de 5 ans d'interventions GMAO avec codes de panne.",
+    "data_quality_requirements": "Codes de panne renseignés de façon homogène ; horodatage fiable des capteurs.",
+    "integration_requirements": "Création automatique de demandes de travaux dans la GMAO ; visualisation dans la supervision.",
+    "maturity": "production_industrialized",
+    "deployment_scope": "Deux machines à papier, 140 organes instrumentés.",
+    "deployment_date": "2025-01",
+    "complexity": "high",
+    "risks": [
+      "Historique de pannes trop pauvre pour entraîner les modèles",
+      "Excès d'alertes conduisant à leur ignorance",
+      "Coût de l'instrumentation"
+    ],
+    "success_factors": [
+      "Sélection des organes critiques par analyse de criticité",
+      "Boucle de retour des techniciens sur chaque alerte",
+      "Revue mensuelle des faux positifs"
+    ],
+    "primary_kpi_label": "Heures d'arrêt non planifié des machines instrumentées",
+    "primary_kpi_value": "-30 %",
+    "primary_kpi_type": "service_level",
+    "primary_kpi_claim": "declared",
+    "baseline": "Moyenne des arrêts non planifiés sur les deux années précédentes.",
+    "measurement_period": "18 mois",
+    "measurement_scope": "Deux machines à papier",
+    "documented_benefits": [
+      "Arrêts non planifiés en baisse déclarée d'environ 30 %",
+      "Remplacements préventifs inutiles réduits",
+      "Meilleure préparation des arrêts programmés"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "B",
+    "evidence_limitations": "Chiffres communiqués par le responsable maintenance lors d'une conférence fictive. Aucune donnée publiée sur le taux de fausses alertes.",
+    "demo_potential": "medium",
+    "commercial_potential": "high",
+    "qualification_questions": [
+      "Quels équipements causent le plus d'arrêts non planifiés ?",
+      "Vos codes de panne en GMAO sont-ils fiables et homogènes ?",
+      "Disposez-vous déjà de capteurs sur ces équipements ?",
+      "Combien coûte une heure d'arrêt de ligne ?",
+      "Comment sont planifiés vos arrêts programmés ?"
+    ],
+    "consulting_opportunities": [
+      "Analyse de criticité et de la donnée maintenance (livrable : liste priorisée des équipements et état des données, 8 jours)",
+      "Preuve de valeur sur un équipement critique (livrable : modèle et bilan d'alertes, 20 jours)",
+      "Organisation de la boucle alerte / intervention (livrable : processus et indicateurs)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-009",
+      "SYN-UC-010",
+      "SYN-UC-030"
+    ],
+    "tags": [
+      "maintenance prédictive",
+      "analyse vibratoire",
+      "GMAO",
+      "arrêts non planifiés",
+      "predictive maintenance",
+      "capteurs IoT"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-47",
+    "published_at": "2026-11-21",
+    "updated_at": "2026-11-21",
+    "last_verified_at": "2026-11-18",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-009",
+    "slug": "priorisation-du-renouvellement-des-conduites-d-eau-potable-par-modele-de-risque",
+    "title": "Priorisation du renouvellement des conduites d'eau potable par modèle de risque",
+    "short_description": "Un service d'eau suisse classe ses canalisations selon leur risque de casse pour orienter le programme de renouvellement. [Données synthétiques]",
+    "company": "Régie des Eaux du Haut-Léman (fictif)",
+    "country": "Suisse",
+    "company_size": "grand_compte",
+    "employee_count": null,
+    "industry": "energy_utilities",
+    "business_function": "maintenance",
+    "business_process": "plan_to_produce",
+    "business_problem": "Le réseau compte plusieurs centaines de kilomètres de conduites d'âges et de matériaux variés. Le budget de renouvellement ne permet de remplacer qu'une faible part du réseau chaque année, et les choix reposaient surtout sur l'âge des conduites.",
+    "previous_process": "Programmes de renouvellement fondés sur l'âge, le matériau et l'expérience des exploitants.",
+    "solution": "Un modèle prédictif estime la probabilité de casse de chaque tronçon à partir de l'historique des fuites, du matériau, du sol, de la pression et du trafic routier. Les résultats sont restitués dans le SIG et servent de base à la discussion annuelle du programme de travaux.",
+    "ai_role": "Le modèle classe les tronçons par risque. Le choix final intègre des critères non modélisés (travaux de voirie coordonnés, sites sensibles).",
+    "ai_technologies": [
+      "predictive_ml"
+    ],
+    "vendors": [
+      "Bureau d'études hydraulique (générique)"
+    ],
+    "data_requirements": "SIG du réseau, historique des casses et fuites sur 15 ans, données de sol et de pression.",
+    "data_quality_requirements": "Géolocalisation des casses historiques, matériaux renseignés pour chaque tronçon.",
+    "integration_requirements": "Restitution dans le SIG existant ; pas d'intégration temps réel.",
+    "maturity": "production_limited",
+    "deployment_scope": "Réseau d'eau potable d'une agglomération.",
+    "deployment_date": null,
+    "complexity": "medium",
+    "risks": [
+      "Historique de casses incomplet pour les tronçons anciens",
+      "Modèle perçu comme une boîte noire par les élus"
+    ],
+    "success_factors": [
+      "Restitution cartographique lisible",
+      "Croisement avec les programmes de voirie"
+    ],
+    "primary_kpi_label": null,
+    "primary_kpi_value": null,
+    "primary_kpi_type": null,
+    "primary_kpi_claim": null,
+    "baseline": null,
+    "measurement_period": null,
+    "measurement_scope": null,
+    "documented_benefits": [
+      "Programme de renouvellement mieux argumenté selon le service",
+      "Aucun gain chiffré publié"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "C",
+    "evidence_limitations": "Mention dans un rapport d'activité fictif sans indicateur de résultat. L'effet sur le nombre de casses ne pourra être mesuré qu'à long terme.",
+    "demo_potential": "low",
+    "commercial_potential": "medium",
+    "qualification_questions": [
+      "Sur quels critères bâtissez-vous aujourd'hui le programme de renouvellement ?",
+      "L'historique des casses est-il géolocalisé ?",
+      "Quel budget annuel est consacré au renouvellement ?",
+      "Qui arbitre le programme de travaux ?"
+    ],
+    "consulting_opportunities": [
+      "Audit des données patrimoniales réseau (livrable : état des données et lacunes, 6 jours)",
+      "Modélisation du risque de casse (livrable : carte des risques et méthode, 20 jours)",
+      "Aide à la décision pour le programme pluriannuel (livrable : scénarios budgétaires)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-008"
+    ],
+    "tags": [
+      "gestion patrimoniale",
+      "réseau d'eau",
+      "renouvellement",
+      "risque de casse",
+      "SIG",
+      "asset management"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-49",
+    "published_at": "2026-12-04",
+    "updated_at": "2026-12-16",
+    "last_verified_at": "2026-12-03",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-010",
+    "slug": "maintenance-predictive-des-bogies-et-portes-de-trains-regionaux",
+    "title": "Maintenance prédictive des bogies et portes de trains régionaux",
+    "short_description": "Un opérateur ferroviaire espagnol exploite les données embarquées pour anticiper les pannes de portes et l'usure des bogies sur son parc régional. [Données synthétiques]",
+    "company": "Transports Ferro-Ibérica (fictif)",
+    "country": "Espagne",
+    "company_size": "grand_compte",
+    "employee_count": 12500,
+    "industry": "transport_logistics",
+    "business_function": "maintenance",
+    "business_process": "plan_to_produce",
+    "business_problem": "Les pannes de portes et les défauts de bogies sont les premières causes d'immobilisation imprévue des rames. Chaque immobilisation dégrade la ponctualité et oblige à mobiliser des rames de réserve.",
+    "previous_process": "Maintenance au kilométrage et inspections visuelles lors des passages en atelier.",
+    "solution": "Les données des calculateurs embarqués (cycles de portes, courants moteurs, accélérations) sont collectées à chaque retour au dépôt. Des modèles prédictifs détectent les signatures précédant une panne et produisent une liste priorisée de rames à inspecter. Les ateliers adaptent leur plan de charge chaque nuit.",
+    "ai_role": "Détection de signatures de défaillance et prédiction des pannes sur les sous-systèmes portes et bogies. L'organisation des ateliers reste humaine.",
+    "ai_technologies": [
+      "predictive_ml",
+      "anomaly_detection"
+    ],
+    "vendors": [
+      "Constructeur ferroviaire (générique)",
+      "Plateforme de données industrielles (générique)"
+    ],
+    "data_requirements": "Données embarquées des calculateurs, historique des interventions atelier, kilométrage.",
+    "data_quality_requirements": "Téléchargement complet des données à chaque retour au dépôt ; codification fiable des interventions.",
+    "integration_requirements": "Intégration avec l'outil de planification des ateliers et la GMAO.",
+    "maturity": "scaled",
+    "deployment_scope": "Parc régional de 240 rames.",
+    "deployment_date": "2023-10",
+    "complexity": "high",
+    "risks": [
+      "Hétérogénéité des séries de matériel",
+      "Accès aux données propriétaires du constructeur",
+      "Charge atelier supplémentaire si trop d'alertes"
+    ],
+    "success_factors": [
+      "Accord contractuel sur l'accès aux données constructeur",
+      "Priorisation sur deux sous-systèmes",
+      "Indicateur de disponibilité suivi en comité de direction"
+    ],
+    "primary_kpi_label": "Disponibilité du parc régional (rames disponibles en pointe)",
+    "primary_kpi_value": "+3,5 points",
+    "primary_kpi_type": "service_level",
+    "primary_kpi_claim": "documented",
+    "baseline": "Disponibilité moyenne sur les 24 mois précédents, mesurée par l'opérateur.",
+    "measurement_period": "24 mois",
+    "measurement_scope": "Parc régional, sous-systèmes portes et bogies",
+    "documented_benefits": [
+      "Disponibilité du parc en hausse de 3,5 points sur la période",
+      "Pannes de portes en service en nette baisse selon l'étude",
+      "Meilleure anticipation des approvisionnements de pièces"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "A",
+    "evidence_limitations": "Évaluation par un organisme public fictif avec données ouvertes, mais d'autres actions de fiabilisation ont été menées en parallèle.",
+    "demo_potential": "low",
+    "commercial_potential": "high",
+    "qualification_questions": [
+      "Quels sous-systèmes causent le plus d'immobilisations ?",
+      "Avez-vous accès aux données embarquées de votre matériel ?",
+      "Comment est planifiée la charge des ateliers ?",
+      "Quel indicateur de disponibilité suivez-vous ?"
+    ],
+    "consulting_opportunities": [
+      "Diagnostic data maintenance flotte (livrable : cartographie des données disponibles, 10 jours)",
+      "Preuve de valeur sur un sous-système (livrable : modèle et évaluation, 25 jours)",
+      "Accompagnement contractuel pour l'accès aux données (livrable : clauses types)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-008"
+    ],
+    "tags": [
+      "maintenance prédictive",
+      "ferroviaire",
+      "flotte",
+      "disponibilité",
+      "données embarquées",
+      "fleet maintenance"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-48",
+    "published_at": "2026-11-26",
+    "updated_at": "2026-11-26",
+    "last_verified_at": "2026-11-24",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-011",
+    "slug": "assistant-documentaire-sur-les-procedures-et-protocoles-de-soins",
+    "title": "Assistant documentaire sur les procédures et protocoles de soins",
+    "short_description": "Un groupe hospitalier met à disposition des soignants un assistant qui répond aux questions en citant les procédures internes validées. [Données synthétiques]",
+    "company": "Groupe Hospitalier Val-de-Sarthe (fictif)",
+    "country": "France",
+    "company_size": "grand_compte",
+    "employee_count": 5200,
+    "industry": "healthcare",
+    "business_function": "quality",
+    "business_process": "knowledge_management",
+    "business_problem": "Plus de 3 000 procédures, protocoles et modes opératoires coexistent dans la gestion documentaire qualité. Les soignants, surtout les intérimaires et nouveaux arrivants, peinent à trouver la bonne version d'un protocole, et le moteur de recherche par mots-clés renvoie trop de résultats.",
+    "previous_process": "Recherche par mots-clés dans la gestion documentaire, appels au cadre de santé ou à la cellule qualité.",
+    "solution": "Un assistant conversationnel s'appuie sur une recherche documentaire (RAG) limitée aux documents en vigueur. Il répond en français, cite systématiquement les extraits et le lien vers le document source, et refuse de répondre lorsque aucune source pertinente n'est trouvée. Les documents périmés sont exclus automatiquement de l'index.",
+    "ai_role": "Recherche sémantique dans les procédures et rédaction d'une réponse fondée sur les extraits cités. L'assistant ne donne aucun avis médical et ne remplace pas la procédure.",
+    "ai_technologies": [
+      "rag",
+      "conversational_assistant"
+    ],
+    "vendors": [
+      "Éditeur de gestion documentaire qualité (générique)",
+      "Fournisseur de modèles de langage hébergé en France (générique)"
+    ],
+    "data_requirements": "Procédures et protocoles en vigueur, métadonnées de version et de service.",
+    "data_quality_requirements": "Gestion documentaire à jour, documents périmés archivés, titres explicites.",
+    "integration_requirements": "Accès via l'intranet, authentification unique, journalisation des questions sans données patient.",
+    "maturity": "production_limited",
+    "deployment_scope": "Trois établissements, services de médecine et de chirurgie.",
+    "deployment_date": "2026-02",
+    "complexity": "medium",
+    "risks": [
+      "Réponse fondée sur un document obsolète",
+      "Saisie de données patient dans les questions",
+      "Confiance excessive des utilisateurs"
+    ],
+    "success_factors": [
+      "Indexation limitée aux documents validés",
+      "Citations obligatoires dans chaque réponse",
+      "Message d'avertissement interdisant la saisie de données patient"
+    ],
+    "primary_kpi_label": "Temps moyen pour retrouver une procédure",
+    "primary_kpi_value": "8 min → 1 min",
+    "primary_kpi_type": "time_saving",
+    "primary_kpi_claim": "declared",
+    "baseline": "Estimation par enquête auprès de 60 soignants avant déploiement.",
+    "measurement_period": "4 mois",
+    "measurement_scope": "Trois établissements, services pilotes",
+    "documented_benefits": [
+      "Temps de recherche déclaré divisé par huit selon l'enquête utilisateurs",
+      "Moins de sollicitations de la cellule qualité",
+      "Mise en évidence de procédures contradictoires à réviser"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "B",
+    "evidence_limitations": "Gain mesuré par enquête déclarative et non par observation. Aucune évaluation publiée de la qualité des réponses.",
+    "demo_potential": "high",
+    "commercial_potential": "high",
+    "qualification_questions": [
+      "Combien de documents qualité gérez-vous et où sont-ils stockés ?",
+      "Comment sont gérées les versions et l'archivage des documents périmés ?",
+      "Qui sont les utilisateurs cibles et sur quels postes travaillent-ils ?",
+      "Quelles données ne doivent jamais être saisies dans l'outil ?",
+      "Comment validerez-vous la qualité des réponses ?"
+    ],
+    "consulting_opportunities": [
+      "Audit du patrimoine documentaire (livrable : état des lieux et plan de nettoyage, 6 jours)",
+      "Prototype d'assistant sur un périmètre restreint (livrable : démonstrateur et jeu de questions de test, 15 jours)",
+      "Cadre de gouvernance des assistants IA (livrable : règles d'usage et processus de validation, 5 jours)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-012",
+      "SYN-UC-013",
+      "SYN-UC-025"
+    ],
+    "tags": [
+      "assistant documentaire",
+      "RAG",
+      "procédures",
+      "base de connaissances",
+      "chatbot interne",
+      "santé",
+      "gestion documentaire qualité"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-47",
+    "published_at": "2026-11-18",
+    "updated_at": "2026-11-18",
+    "last_verified_at": "2026-11-15",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-012",
+    "slug": "assistant-de-recherche-dans-les-normes-et-fiches-de-donnees-de-securite",
+    "title": "Assistant de recherche dans les normes et fiches de données de sécurité",
+    "short_description": "Un chimiste met à disposition des équipes HSE et laboratoire un assistant qui retrouve les exigences dans les normes, fiches de données de sécurité et consignes internes. [Données synthétiques]",
+    "company": "Chimie Rhodanienne (fictif)",
+    "country": "France",
+    "company_size": "eti",
+    "employee_count": 1100,
+    "industry": "chemicals",
+    "business_function": "legal_compliance",
+    "business_process": "knowledge_management",
+    "business_problem": "Les équipes HSE, laboratoire et production consultent quotidiennement des normes, réglementations, fiches de données de sécurité et consignes internes. Les documents sont répartis entre plusieurs espaces de stockage et la recherche par mots-clés ne gère ni les synonymes ni les numéros CAS.",
+    "previous_process": "Recherche dans plusieurs dossiers partagés, sollicitation des experts HSE, classeurs papier en atelier.",
+    "solution": "Un assistant de type RAG indexe les fiches de données de sécurité, les consignes et les normes auxquelles l'entreprise est abonnée. Il répond aux questions en langage naturel, cite les passages et indique la date de version. Les questions sans réponse sont remontées à l'équipe HSE pour enrichir la base.",
+    "ai_role": "Recherche sémantique multilingue et synthèse des passages pertinents. Les décisions de sécurité restent aux responsables HSE.",
+    "ai_technologies": [
+      "rag",
+      "genai"
+    ],
+    "vendors": [
+      "Fournisseur de modèles de langage (générique)"
+    ],
+    "data_requirements": "Fiches de données de sécurité, consignes internes, normes sous licence, registre des substances.",
+    "data_quality_requirements": "Fiches à jour, droits de licence des normes compatibles avec l'indexation.",
+    "integration_requirements": "Accès via l'intranet, lien vers la gestion documentaire existante.",
+    "maturity": "production_industrialized",
+    "deployment_scope": "Trois sites, environ 900 utilisateurs potentiels.",
+    "deployment_date": "2025-11",
+    "complexity": "medium",
+    "risks": [
+      "Droits d'usage des normes sous licence",
+      "Réponse incomplète sur un sujet de sécurité",
+      "Documents en plusieurs langues mal indexés"
+    ],
+    "success_factors": [
+      "Revue juridique des licences avant indexation",
+      "Remontée des questions sans réponse",
+      "Référents HSE par site"
+    ],
+    "primary_kpi_label": "Questions posées à l'assistant (volume d'usage, pas un gain)",
+    "primary_kpi_value": "2 400 / mois",
+    "primary_kpi_type": "volume_processed",
+    "primary_kpi_claim": "declared",
+    "baseline": null,
+    "measurement_period": "Moyenne des trois derniers mois",
+    "measurement_scope": "Trois sites",
+    "documented_benefits": [
+      "Usage déclaré de 2 400 questions par mois",
+      "Moins de sollicitations directes des experts HSE selon l'entreprise"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "C",
+    "evidence_limitations": "Seul un volume d'usage est communiqué ; il ne dit rien de la qualité des réponses ni du temps gagné.",
+    "demo_potential": "high",
+    "commercial_potential": "medium",
+    "qualification_questions": [
+      "Quels référentiels documentaires vos équipes consultent-elles le plus ?",
+      "Les normes que vous utilisez sont-elles sous licence, et avec quels droits ?",
+      "Comment sont mises à jour les fiches de données de sécurité ?",
+      "Qui serait responsable du contenu indexé ?"
+    ],
+    "consulting_opportunities": [
+      "Inventaire des sources documentaires HSE (livrable : cartographie et droits d'usage, 5 jours)",
+      "Prototype d'assistant normes et FDS (livrable : démonstrateur sur un site, 15 jours)",
+      "Protocole d'évaluation de la qualité des réponses (livrable : jeu de tests et grille, 4 jours)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-011",
+      "SYN-UC-026"
+    ],
+    "tags": [
+      "normes",
+      "FDS",
+      "fiche de données de sécurité",
+      "HSE",
+      "RAG",
+      "recherche documentaire",
+      "conformité réglementaire"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-48",
+    "published_at": "2026-11-28",
+    "updated_at": "2026-12-04",
+    "last_verified_at": "2026-11-27",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-013",
+    "slug": "pilote-d-assistant-technique-pour-les-techniciens-de-maintenance-d-ascenseurs",
+    "title": "Pilote d'assistant technique pour les techniciens de maintenance d'ascenseurs",
+    "short_description": "Une PME canadienne teste un assistant mobile qui retrouve dans les manuels constructeurs les procédures de dépannage adaptées à chaque modèle d'ascenseur. [Données synthétiques]",
+    "company": "Ascenseurs Montclair (fictif)",
+    "country": "Canada",
+    "company_size": "pme",
+    "employee_count": 95,
+    "industry": "construction",
+    "business_function": "maintenance",
+    "business_process": "knowledge_management",
+    "business_problem": "Les techniciens interviennent sur un parc d'ascenseurs de marques et d'âges très variés. Les manuels sont volumineux, parfois uniquement en anglais, et les techniciens expérimentés sont fréquemment appelés par les plus jeunes.",
+    "previous_process": "Manuels PDF sur tablette, appels téléphoniques aux techniciens seniors.",
+    "solution": "Pilote de trois mois avec six techniciens : un assistant mobile interroge une base de manuels constructeurs et de fiches d'intervention internes. Il renvoie les étapes de diagnostic et les pages de référence. Les techniciens notent chaque réponse pour améliorer la base.",
+    "ai_role": "Recherche dans les manuels et reformulation des procédures en français. L'assistant ne remplace pas les consignes de sécurité et renvoie toujours au manuel.",
+    "ai_technologies": [
+      "rag",
+      "conversational_assistant"
+    ],
+    "vendors": [
+      "Fournisseur de modèles de langage (générique)"
+    ],
+    "data_requirements": "Manuels constructeurs, fiches d'intervention, liste des appareils par site.",
+    "data_quality_requirements": "Manuels numériques lisibles ; correspondance fiable entre site et modèle d'appareil.",
+    "integration_requirements": "Application mobile autonome pendant le pilote.",
+    "maturity": "pilot",
+    "deployment_scope": "Pilote de trois mois, six techniciens.",
+    "deployment_date": null,
+    "complexity": "low",
+    "risks": [
+      "Couverture réseau dans les gaines et sous-sols",
+      "Droits d'usage des manuels constructeurs",
+      "Réponse erronée sur une opération à risque"
+    ],
+    "success_factors": [
+      "Techniciens seniors associés à la validation",
+      "Renvoi systématique au manuel source"
+    ],
+    "primary_kpi_label": null,
+    "primary_kpi_value": null,
+    "primary_kpi_type": null,
+    "primary_kpi_claim": null,
+    "baseline": null,
+    "measurement_period": null,
+    "measurement_scope": null,
+    "documented_benefits": [
+      "Retour qualitatif favorable des techniciens juniors",
+      "Aucun indicateur quantitatif publié"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "C",
+    "evidence_limitations": "Pilote décrit dans un billet de blog fictif, sans mesure. Six utilisateurs seulement.",
+    "demo_potential": "high",
+    "commercial_potential": "medium",
+    "qualification_questions": [
+      "Combien de modèles d'équipements différents vos techniciens entretiennent-ils ?",
+      "Les manuels sont-ils disponibles en format numérique ?",
+      "Comment les techniciens juniors obtiennent-ils de l'aide aujourd'hui ?",
+      "La couverture réseau est-elle disponible sur les lieux d'intervention ?"
+    ],
+    "consulting_opportunities": [
+      "Recueil des besoins terrain (livrable : parcours technicien et irritants, 3 jours)",
+      "Prototype d'assistant hors ligne (livrable : démonstrateur mobile, 12 jours)",
+      "Capitalisation du savoir des techniciens seniors (livrable : fiches d'expertise structurées)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-011",
+      "SYN-UC-030"
+    ],
+    "tags": [
+      "assistant technicien",
+      "manuels techniques",
+      "maintenance terrain",
+      "RAG",
+      "pilote",
+      "field service"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-50",
+    "published_at": "2026-12-11",
+    "updated_at": "2026-12-11",
+    "last_verified_at": "2026-12-09",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-014",
+    "slug": "classification-et-routage-automatiques-des-demandes-adherents-d-une-mutuelle",
+    "title": "Classification et routage automatiques des demandes adhérents d'une mutuelle",
+    "short_description": "Une mutuelle classe automatiquement les e-mails, courriers et formulaires de ses adhérents par motif et urgence, puis les oriente vers la bonne équipe de gestion. [Données synthétiques]",
+    "company": "Mutuelle Atlantique Prévoyance (fictif)",
+    "country": "France",
+    "company_size": "grand_compte",
+    "employee_count": 3400,
+    "industry": "insurance",
+    "business_function": "customer_service",
+    "business_process": "service_to_resolution",
+    "business_problem": "La mutuelle reçoit environ 90 000 demandes écrites par mois (remboursements, changements de situation, réclamations, devis). Un premier niveau trie manuellement les flux avant de les répartir, ce qui retarde le traitement et laisse des réclamations urgentes en attente plusieurs jours.",
+    "previous_process": "Équipe de tri d'une vingtaine de personnes lisant chaque message pour l'affecter à une file de gestion.",
+    "solution": "Les courriers sont numérisés et les e-mails captés dans un flux unique. Un modèle de langage identifie le motif parmi 45 catégories, détecte les réclamations et l'urgence, extrait le numéro d'adhérent et les pièces jointes utiles. La demande est créée dans l'outil de gestion et routée vers la file adaptée. Les cas à faible confiance sont envoyés à une petite équipe de tri.",
+    "ai_role": "Classification multi-motifs, détection de réclamation et d'urgence, extraction d'identifiants. Les règles d'affectation des files restent paramétrées par l'exploitation.",
+    "ai_technologies": [
+      "genai",
+      "idp"
+    ],
+    "vendors": [
+      "Éditeur de gestion de la relation client (générique)",
+      "Fournisseur de modèles de langage (générique)"
+    ],
+    "data_requirements": "Historique annoté de demandes avec motif et file de traitement, référentiel adhérents.",
+    "data_quality_requirements": "Motifs historiques cohérents ; nettoyage des catégories redondantes avant entraînement.",
+    "integration_requirements": "Intégration avec l'outil de gestion des demandes et la gestion électronique de documents.",
+    "maturity": "scaled",
+    "deployment_scope": "Tous les flux écrits entrants, toutes régions.",
+    "deployment_date": "2024-09",
+    "complexity": "medium",
+    "risks": [
+      "Mauvais routage des réclamations sensibles",
+      "Traitement de données de santé",
+      "Dérive des motifs lors de changements réglementaires"
+    ],
+    "success_factors": [
+      "Refonte préalable de la typologie des motifs",
+      "Seuil de confiance ajusté par motif",
+      "Analyse d'impact sur la protection des données réalisée en amont"
+    ],
+    "primary_kpi_label": "Délai entre réception d'une demande écrite et sa prise en charge par la bonne équipe",
+    "primary_kpi_value": "48 h → 6 h",
+    "primary_kpi_type": "service_level",
+    "primary_kpi_claim": "documented",
+    "baseline": "Délai médian de 48 heures mesuré dans l'outil de gestion sur les 6 mois précédents.",
+    "measurement_period": "12 mois",
+    "measurement_scope": "Flux écrits entrants, toutes régions",
+    "documented_benefits": [
+      "Délai médian de prise en charge ramené de 48 à 6 heures",
+      "Taux de routage correct mesuré à 93 % sur échantillon audité",
+      "Équipe de tri réduite et redéployée vers la gestion des réclamations"
+    ],
+    "documented_costs": "Budget publié d'environ 900 k€ incluant la refonte de la typologie.",
+    "documented_roi": "Retour sur investissement indiqué à 18 mois dans le rapport de l'entreprise.",
+    "evidence_level": "A",
+    "evidence_limitations": "Données issues de l'outil de gestion et auditées en interne ; l'audit externe porte sur la conformité, pas sur les gains.",
+    "demo_potential": "high",
+    "commercial_potential": "high",
+    "qualification_questions": [
+      "Combien de demandes écrites recevez-vous par mois et par canal ?",
+      "Comment est organisé le tri aujourd'hui et combien de personnes y travaillent ?",
+      "Votre typologie de motifs est-elle stable et partagée ?",
+      "Quelles données sensibles transitent dans ces demandes ?",
+      "Quel est votre délai de prise en charge actuel ?"
+    ],
+    "consulting_opportunities": [
+      "Diagnostic des flux entrants (livrable : volumétrie par canal et motif, 6 jours)",
+      "Refonte de la typologie des motifs (livrable : référentiel cible, 5 jours)",
+      "Prototype de classification sur un historique anonymisé (livrable : matrice de confusion et seuils, 12 jours)",
+      "Analyse d'impact protection des données (livrable : AIPD, 5 jours)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-015"
+    ],
+    "tags": [
+      "classification",
+      "routage",
+      "demandes clients",
+      "tri du courrier",
+      "e-mails entrants",
+      "service client",
+      "ticketing",
+      "mutuelle"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-47",
+    "published_at": "2026-11-19",
+    "updated_at": "2026-11-19",
+    "last_verified_at": "2026-11-16",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-015",
+    "slug": "tri-automatique-des-messages-clients-d-un-fournisseur-d-energie",
+    "title": "Tri automatique des messages clients d'un fournisseur d'énergie",
+    "short_description": "Un fournisseur d'énergie belge oriente automatiquement les e-mails et messages de son espace client vers les équipes facturation, raccordement ou recouvrement. [Données synthétiques]",
+    "company": "Énergies Citoyennes du Nord (fictif)",
+    "country": "Belgique",
+    "company_size": "eti",
+    "employee_count": 720,
+    "industry": "energy_utilities",
+    "business_function": "customer_service",
+    "business_process": "service_to_resolution",
+    "business_problem": "Le service client reçoit des messages en français et en néerlandais, souvent mal catégorisés par les clients eux-mêmes dans le formulaire web. Les réaffectations entre équipes allongent les délais et dégradent la satisfaction.",
+    "previous_process": "Catégorie choisie par le client dans le formulaire, puis réaffectation manuelle par les conseillers.",
+    "solution": "Un modèle de langage lit chaque message, propose une catégorie parmi 18, détecte la langue et l'urgence (coupure, déménagement imminent) et oriente vers la bonne file. Les conseillers peuvent corriger d'un clic, et les corrections sont analysées chaque semaine.",
+    "ai_role": "Classification bilingue et détection d'urgence ; les règles d'affectation par équipe restent configurées par l'exploitation.",
+    "ai_technologies": [
+      "genai"
+    ],
+    "vendors": [
+      "Éditeur de relation client (générique)"
+    ],
+    "data_requirements": "Historique de messages avec catégorie finale corrigée, en deux langues.",
+    "data_quality_requirements": "Catégorie finale fiable dans l'historique ; données personnelles masquées pour l'entraînement.",
+    "integration_requirements": "Intégration dans l'outil de ticketing existant.",
+    "maturity": "production_limited",
+    "deployment_scope": "Canal e-mail et formulaire web, clients particuliers.",
+    "deployment_date": "2025-06",
+    "complexity": "low",
+    "risks": [
+      "Erreurs sur les messages mêlant plusieurs sujets",
+      "Biais de performance entre les deux langues"
+    ],
+    "success_factors": [
+      "Correction en un clic par les conseillers",
+      "Suivi séparé des performances par langue"
+    ],
+    "primary_kpi_label": "Part des messages routés vers la bonne équipe dès le premier envoi",
+    "primary_kpi_value": "91 %",
+    "primary_kpi_type": "quality",
+    "primary_kpi_claim": "declared",
+    "baseline": "Environ 70 % avec la catégorie choisie par le client, selon l'entreprise.",
+    "measurement_period": "6 mois",
+    "measurement_scope": "Messages des clients particuliers",
+    "documented_benefits": [
+      "Taux de bon routage déclaré à 91 % contre environ 70 % auparavant",
+      "Moins de réaffectations entre équipes"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "B",
+    "evidence_limitations": "Chiffres déclarés dans une étude de cas éditeur fictive ; méthode de mesure du bon routage non précisée.",
+    "demo_potential": "high",
+    "commercial_potential": "medium",
+    "qualification_questions": [
+      "Quelle part des messages est réaffectée d'une équipe à l'autre ?",
+      "Dans quelles langues vos clients écrivent-ils ?",
+      "Votre outil de ticketing permet-il un routage automatique ?",
+      "Comment identifiez-vous les demandes urgentes ?"
+    ],
+    "consulting_opportunities": [
+      "Analyse des réaffectations (livrable : coûts cachés du mauvais routage, 4 jours)",
+      "Prototype de classification bilingue (livrable : démonstrateur et mesures par langue, 10 jours)",
+      "Paramétrage du routage dans l'outil existant (livrable : règles et tableau de bord)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-014"
+    ],
+    "tags": [
+      "routage des demandes",
+      "classification de tickets",
+      "e-mails clients",
+      "multilingue",
+      "énergie",
+      "triage"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-48",
+    "published_at": "2026-11-25",
+    "updated_at": "2026-11-25",
+    "last_verified_at": "2026-11-24",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-016",
+    "slug": "prevision-de-la-demande-pour-la-planification-de-production-fromagere",
+    "title": "Prévision de la demande pour la planification de production fromagère",
+    "short_description": "Une coopérative fromagère améliore ses prévisions de ventes par produit et par enseigne pour ajuster la mise en fabrication et l'affinage. [Données synthétiques]",
+    "company": "Coopérative Fromagère des Monts (fictif)",
+    "country": "France",
+    "company_size": "eti",
+    "employee_count": 560,
+    "industry": "agrifood",
+    "business_function": "supply_chain",
+    "business_process": "plan_to_produce",
+    "business_problem": "Les fromages affinés doivent être mis en fabrication plusieurs semaines avant la vente. Les prévisions, établies à partir de l'historique et de l'intuition des commerciaux, ne tenaient pas compte des promotions, de la météo ni des jours fériés, d'où des surstocks et des ruptures.",
+    "previous_process": "Prévisions sur tableur par les commerciaux, consolidées par la planification chaque mois.",
+    "solution": "Un modèle de prévision combine historique des ventes, calendrier promotionnel des enseignes, météo et jours fériés pour produire une prévision hebdomadaire par produit et par enseigne. Les planificateurs ajustent la prévision et justifient les écarts, ce qui alimente l'amélioration du modèle.",
+    "ai_role": "Prévision statistique et apprentissage automatique ; la décision de mise en fabrication reste aux planificateurs.",
+    "ai_technologies": [
+      "predictive_ml"
+    ],
+    "vendors": [
+      "Éditeur de planification de la demande (générique)"
+    ],
+    "data_requirements": "Trois ans de ventes hebdomadaires par produit et enseigne, calendrier promotionnel, données météo.",
+    "data_quality_requirements": "Historique des promotions fiable ; ruptures passées identifiées pour ne pas biaiser les ventes.",
+    "integration_requirements": "Export des prévisions vers l'outil de planification de production.",
+    "maturity": "production_industrialized",
+    "deployment_scope": "120 références, 15 enseignes.",
+    "deployment_date": "2025-04",
+    "complexity": "medium",
+    "risks": [
+      "Calendrier promotionnel transmis tardivement par les enseignes",
+      "Perte de confiance des commerciaux dans le modèle"
+    ],
+    "success_factors": [
+      "Processus mensuel de revue de la demande",
+      "Ajustements tracés et justifiés"
+    ],
+    "primary_kpi_label": "Erreur moyenne absolue de prévision (MAPE) à 4 semaines",
+    "primary_kpi_value": "32 % → 21 %",
+    "primary_kpi_type": "quality",
+    "primary_kpi_claim": "declared",
+    "baseline": "MAPE de 32 % des prévisions manuelles sur l'année précédente.",
+    "measurement_period": "9 mois",
+    "measurement_scope": "120 références suivies",
+    "documented_benefits": [
+      "Erreur de prévision déclarée en baisse de 32 % à 21 %",
+      "Ruptures en magasin en baisse selon la coopérative",
+      "Moins de déclassement de produits arrivés à date limite"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "B",
+    "evidence_limitations": "Résultats présentés par la coopérative dans la presse agroalimentaire fictive ; pas d'audit indépendant.",
+    "demo_potential": "medium",
+    "commercial_potential": "high",
+    "qualification_questions": [
+      "À quel horizon devez-vous décider de vos volumes de production ?",
+      "Recevez-vous les calendriers promotionnels de vos clients, et quand ?",
+      "Comment mesurez-vous aujourd'hui la qualité de vos prévisions ?",
+      "Combien de références et de clients faut-il prévoir ?"
+    ],
+    "consulting_opportunities": [
+      "Diagnostic du processus de prévision (livrable : mesure de la précision actuelle, 5 jours)",
+      "Prototype de modèle de prévision (livrable : backtest sur 12 mois, 15 jours)",
+      "Mise en place d'un processus S&OP (livrable : rituels et indicateurs)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-017"
+    ],
+    "tags": [
+      "prévision de la demande",
+      "demand forecasting",
+      "planification",
+      "S&OP",
+      "agroalimentaire",
+      "promotions"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-48",
+    "published_at": "2026-11-28",
+    "updated_at": "2026-11-28",
+    "last_verified_at": "2026-11-26",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-017",
+    "slug": "prevision-des-ventes-et-reapprovisionnement-automatique-en-magasins-de-bricolage",
+    "title": "Prévision des ventes et réapprovisionnement automatique en magasins de bricolage",
+    "short_description": "Une enseigne italienne de bricolage prévoit les ventes par magasin et par article pour calculer automatiquement les commandes de réassort. [Données synthétiques]",
+    "company": "Maison Bricola (fictif)",
+    "country": "Italie",
+    "company_size": "grand_compte",
+    "employee_count": 9800,
+    "industry": "retail",
+    "business_function": "supply_chain",
+    "business_process": "plan_to_produce",
+    "business_problem": "Avec plus de 40 000 références et une forte saisonnalité (jardin, chauffage), les chefs de rayon passaient des heures à préparer les commandes. Les ruptures sur les produits saisonniers et le surstock en fin de saison pesaient sur la marge.",
+    "previous_process": "Commandes de réassort préparées par les chefs de rayon à partir de seuils fixes.",
+    "solution": "Un modèle de prévision calcule la demande par article et par magasin en intégrant saisonnalité, météo locale et promotions. Un moteur d'optimisation transforme la prévision en propositions de commande tenant compte des colisages et des capacités de livraison. Les chefs de rayon valident les propositions par exception.",
+    "ai_role": "Prévision de la demande et optimisation des quantités commandées. Les paramètres de stock de sécurité sont fixés par la supply chain.",
+    "ai_technologies": [
+      "predictive_ml",
+      "optimization"
+    ],
+    "vendors": [
+      "Éditeur de réapprovisionnement retail (générique)"
+    ],
+    "data_requirements": "Ventes en caisse quotidiennes, stocks, promotions, météo, contraintes logistiques.",
+    "data_quality_requirements": "Stocks théoriques fiables (inventaires tournants) ; historique des ruptures.",
+    "integration_requirements": "Intégration avec l'ERP marchandise et l'entrepôt central.",
+    "maturity": "scaled",
+    "deployment_scope": "210 magasins.",
+    "deployment_date": "2024-03",
+    "complexity": "high",
+    "risks": [
+      "Stocks théoriques erronés",
+      "Résistance des chefs de rayon",
+      "Événements exceptionnels non modélisés"
+    ],
+    "success_factors": [
+      "Programme d'inventaires tournants préalable",
+      "Validation par exception plutôt que systématique"
+    ],
+    "primary_kpi_label": "Taux de rupture en rayon sur les familles saisonnières",
+    "primary_kpi_value": "-18 %",
+    "primary_kpi_type": "service_level",
+    "primary_kpi_claim": "documented",
+    "baseline": "Taux de rupture mesuré par relevés en rayon sur la saison précédente.",
+    "measurement_period": "Deux saisons",
+    "measurement_scope": "210 magasins, familles jardin et chauffage",
+    "documented_benefits": [
+      "Ruptures en baisse de 18 % sur les familles saisonnières",
+      "Temps de préparation des commandes en rayon fortement réduit selon l'étude",
+      "Stock de fin de saison réduit"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "A",
+    "evidence_limitations": "Étude académique fictive sur données de l'enseigne avec groupe témoin de magasins ; résultats limités aux familles saisonnières.",
+    "demo_potential": "medium",
+    "commercial_potential": "high",
+    "qualification_questions": [
+      "Comment sont préparées les commandes de réassort aujourd'hui ?",
+      "Vos stocks théoriques sont-ils fiables ?",
+      "Quelle part du chiffre d'affaires est saisonnière ?",
+      "Quel est votre taux de rupture actuel et comment le mesurez-vous ?"
+    ],
+    "consulting_opportunities": [
+      "Diagnostic du réapprovisionnement magasin (livrable : mesure des ruptures et surstocks, 8 jours)",
+      "Prototype de prévision sur une famille (livrable : backtest et propositions de commande, 20 jours)",
+      "Conduite du changement des équipes magasins (livrable : plan de formation)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-016",
+      "SYN-UC-021"
+    ],
+    "tags": [
+      "prévision des ventes",
+      "réapprovisionnement",
+      "réassort",
+      "retail",
+      "ruptures",
+      "replenishment"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-48",
+    "published_at": "2026-11-27",
+    "updated_at": "2026-11-27",
+    "last_verified_at": "2026-11-24",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-018",
+    "slug": "analyse-automatisee-des-ecarts-lors-de-la-cloture-mensuelle",
+    "title": "Analyse automatisée des écarts lors de la clôture mensuelle",
+    "short_description": "Un groupe de services utilise l'IA pour repérer et expliquer les écarts significatifs de comptes lors de la clôture mensuelle. [Données synthétiques]",
+    "company": "Groupe Aldéris Services (fictif)",
+    "country": "France",
+    "company_size": "grand_compte",
+    "employee_count": 15000,
+    "industry": "professional_services",
+    "business_function": "finance",
+    "business_process": "record_to_report",
+    "business_problem": "La clôture mensuelle mobilise une quarantaine de comptables sur 40 filiales. L'analyse des variations de comptes d'une période à l'autre se fait à la main et les explications sont rédigées tardivement, ce qui retarde le reporting au comité de direction.",
+    "previous_process": "Revues analytiques sur tableurs, commentaires rédigés par chaque comptable de filiale.",
+    "solution": "Un modèle de détection d'anomalies signale les variations inhabituelles par compte et par filiale, en tenant compte de la saisonnalité. Pour chaque écart, l'outil rassemble les écritures contributrices et propose un projet de commentaire que le comptable valide ou corrige. Les commentaires validés alimentent le dossier de clôture.",
+    "ai_role": "Détection des variations inhabituelles et rédaction de projets d'explication à partir des écritures. Le comptable reste responsable du commentaire final.",
+    "ai_technologies": [
+      "anomaly_detection",
+      "genai"
+    ],
+    "vendors": [
+      "Éditeur de solution de clôture (générique)"
+    ],
+    "data_requirements": "Balances mensuelles et grands livres de 36 mois, plan de comptes groupe.",
+    "data_quality_requirements": "Plan de comptes harmonisé entre filiales ; libellés d'écritures exploitables.",
+    "integration_requirements": "Lecture des balances dans l'outil de consolidation, restitution dans l'outil de clôture.",
+    "maturity": "production_limited",
+    "deployment_scope": "12 filiales françaises sur 40.",
+    "deployment_date": "2025-12",
+    "complexity": "medium",
+    "risks": [
+      "Commentaires générés acceptés sans revue",
+      "Libellés d'écritures trop pauvres pour expliquer les écarts"
+    ],
+    "success_factors": [
+      "Validation obligatoire de chaque commentaire",
+      "Démarrage sur les filiales au plan de comptes harmonisé"
+    ],
+    "primary_kpi_label": "Délai de publication du reporting mensuel",
+    "primary_kpi_value": "J+9 → J+6",
+    "primary_kpi_type": "time_saving",
+    "primary_kpi_claim": "declared",
+    "baseline": "Publication à J+9 en moyenne sur l'année précédente.",
+    "measurement_period": "6 clôtures mensuelles",
+    "measurement_scope": "12 filiales françaises",
+    "documented_benefits": [
+      "Publication du reporting avancée de trois jours selon la direction financière",
+      "Revues analytiques plus homogènes entre filiales"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "B",
+    "evidence_limitations": "Témoignage du directeur comptable lors d'un webinaire fictif ; l'avancée du calendrier résulte aussi d'un projet de fast close mené en parallèle.",
+    "demo_potential": "high",
+    "commercial_potential": "high",
+    "qualification_questions": [
+      "Quel est votre calendrier de clôture actuel et votre objectif ?",
+      "Comment sont réalisées les revues analytiques ?",
+      "Votre plan de comptes est-il harmonisé entre entités ?",
+      "Qui rédige les commentaires de variation et pour qui ?"
+    ],
+    "consulting_opportunities": [
+      "Diagnostic de la clôture (livrable : chronogramme et goulets d'étranglement, 6 jours)",
+      "Prototype d'analyse d'écarts sur données anonymisées (livrable : démonstrateur, 12 jours)",
+      "Programme fast close (livrable : feuille de route de réduction des délais)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-019"
+    ],
+    "tags": [
+      "clôture mensuelle",
+      "écarts comptables",
+      "revue analytique",
+      "record to report",
+      "fast close",
+      "variance analysis"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-48",
+    "published_at": "2026-11-26",
+    "updated_at": "2026-12-05",
+    "last_verified_at": "2026-11-25",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-019",
+    "slug": "rapprochement-des-operations-intragroupe-et-des-releves-bancaires",
+    "title": "Rapprochement des opérations intragroupe et des relevés bancaires",
+    "short_description": "Une ETI logistique suisse rapproche automatiquement ses flux intragroupe et bancaires, et ne soumet aux comptables que les écarts non résolus. [Données synthétiques]",
+    "company": "Holding Transalpine Logistique (fictif)",
+    "country": "Suisse",
+    "company_size": "eti",
+    "employee_count": 1300,
+    "industry": "transport_logistics",
+    "business_function": "finance",
+    "business_process": "record_to_report",
+    "business_problem": "Les filiales en Suisse, en France et en Italie facturent entre elles des prestations de transport, dans plusieurs devises. Les écarts intragroupe apparaissaient en fin de mois et bloquaient la consolidation.",
+    "previous_process": "Rapprochements manuels sur tableurs, échanges de courriels entre comptables des filiales.",
+    "solution": "Un outil de rapprochement apparie les écritures intragroupe et bancaires selon des règles puis, pour les cas non résolus, un modèle propose des correspondances probables (montants partiels, écarts de change, références incomplètes). Les écarts restants sont attribués à la filiale responsable avec un délai de résolution.",
+    "ai_role": "Suggestion de correspondances sur les cas non résolus par les règles et détection d'écarts atypiques.",
+    "ai_technologies": [
+      "anomaly_detection"
+    ],
+    "vendors": [
+      "Éditeur de rapprochement comptable (générique)"
+    ],
+    "data_requirements": "Écritures intragroupe, relevés bancaires, taux de change.",
+    "data_quality_requirements": "Références de factures transmises entre filiales.",
+    "integration_requirements": "Import quotidien des relevés bancaires et des écritures ERP.",
+    "maturity": "production_industrialized",
+    "deployment_scope": "Huit filiales, trois devises.",
+    "deployment_date": "2025-05",
+    "complexity": "medium",
+    "risks": [
+      "Rapprochements erronés acceptés en masse",
+      "Écarts de change mal interprétés"
+    ],
+    "success_factors": [
+      "Règles de rapprochement simples d'abord",
+      "Responsabilité claire de chaque filiale sur ses écarts"
+    ],
+    "primary_kpi_label": "Lignes rapprochées automatiquement chaque mois (volume, pas un gain)",
+    "primary_kpi_value": "45 000 / mois",
+    "primary_kpi_type": "volume_processed",
+    "primary_kpi_claim": "declared",
+    "baseline": null,
+    "measurement_period": "Moyenne déclarée",
+    "measurement_scope": "Huit filiales",
+    "documented_benefits": [
+      "Volume de 45 000 lignes rapprochées par mois déclaré",
+      "Écarts intragroupe identifiés plus tôt dans le mois selon l'entreprise"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "C",
+    "evidence_limitations": "Seul un volume est communiqué ; aucune donnée sur le taux de rapprochement ni sur le temps gagné.",
+    "demo_potential": "medium",
+    "commercial_potential": "medium",
+    "qualification_questions": [
+      "Combien d'entités facturent entre elles et dans combien de devises ?",
+      "Quand découvrez-vous les écarts intragroupe ?",
+      "Quel outil utilisez-vous pour les rapprochements bancaires ?",
+      "Qui est responsable de la résolution des écarts ?"
+    ],
+    "consulting_opportunities": [
+      "Diagnostic des flux intragroupe (livrable : cartographie et écarts récurrents, 5 jours)",
+      "Paramétrage des règles de rapprochement (livrable : règles documentées)",
+      "Accompagnement à la consolidation accélérée (livrable : calendrier cible)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-018",
+      "SYN-UC-001"
+    ],
+    "tags": [
+      "rapprochement bancaire",
+      "intragroupe",
+      "réconciliation",
+      "consolidation",
+      "écarts",
+      "multi-devises"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-49",
+    "published_at": "2026-12-02",
+    "updated_at": "2026-12-02",
+    "last_verified_at": "2026-11-30",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-020",
+    "slug": "optimisation-des-tournees-de-livraison-d-un-transporteur-regional",
+    "title": "Optimisation des tournées de livraison d'un transporteur régional",
+    "short_description": "Un transporteur régional planifie ses tournées de messagerie avec un moteur d'optimisation qui tient compte des créneaux clients et du trafic. [Données synthétiques]",
+    "company": "Messageries du Bocage (fictif)",
+    "country": "France",
+    "company_size": "pme",
+    "employee_count": 230,
+    "industry": "transport_logistics",
+    "business_function": "logistics",
+    "business_process": "order_to_cash",
+    "business_problem": "Les tournées étaient construites chaque soir par deux exploitants à partir de leur connaissance du terrain. Les créneaux de livraison imposés par les clients se multipliaient et les retards augmentaient.",
+    "previous_process": "Construction manuelle des tournées sur carte, ajustements par téléphone avec les chauffeurs.",
+    "solution": "Un moteur d'optimisation calcule chaque soir les tournées en intégrant les créneaux, les capacités des véhicules, les temps de trajet prévus et les contraintes d'accès. Les exploitants ajustent le plan proposé, puis les tournées sont envoyées sur les terminaux des chauffeurs. Le moteur recalcule en journée en cas d'aléa.",
+    "ai_role": "Optimisation combinatoire des tournées et prévision des temps de trajet. Les exploitants gardent la main sur les arbitrages.",
+    "ai_technologies": [
+      "optimization"
+    ],
+    "vendors": [
+      "Éditeur d'optimisation de tournées (générique)"
+    ],
+    "data_requirements": "Adresses géocodées, créneaux, capacités véhicules, historique des temps de livraison.",
+    "data_quality_requirements": "Adresses correctement géocodées ; temps de service réalistes par type de client.",
+    "integration_requirements": "Intégration avec le TMS et les terminaux embarqués.",
+    "maturity": "scaled",
+    "deployment_scope": "Toutes les agences, 85 véhicules.",
+    "deployment_date": "2024-01",
+    "complexity": "medium",
+    "risks": [
+      "Adresses mal géocodées",
+      "Contraintes terrain non modélisées (accès, horaires de quai)"
+    ],
+    "success_factors": [
+      "Exploitants associés au paramétrage",
+      "Retour des chauffeurs intégré chaque semaine"
+    ],
+    "primary_kpi_label": "Kilomètres parcourus par colis livré",
+    "primary_kpi_value": "-12 %",
+    "primary_kpi_type": "other",
+    "primary_kpi_claim": "declared",
+    "baseline": "Moyenne de l'année précédant le déploiement.",
+    "measurement_period": "12 mois",
+    "measurement_scope": "Toutes agences",
+    "documented_benefits": [
+      "Kilomètres par colis en baisse déclarée de 12 %",
+      "Respect des créneaux amélioré selon l'entreprise",
+      "Temps de préparation des tournées réduit"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "B",
+    "evidence_limitations": "Témoignage du dirigeant dans une étude de cas éditeur fictive. La période inclut une réorganisation des agences.",
+    "demo_potential": "high",
+    "commercial_potential": "medium",
+    "qualification_questions": [
+      "Comment sont construites vos tournées aujourd'hui et par qui ?",
+      "Quelles contraintes de livraison imposent vos clients ?",
+      "Vos adresses clients sont-elles géocodées ?",
+      "Disposez-vous d'un TMS et de terminaux embarqués ?"
+    ],
+    "consulting_opportunities": [
+      "Diagnostic transport (livrable : analyse des tournées actuelles, 5 jours)",
+      "Simulation d'optimisation sur historique (livrable : gains potentiels chiffrés, 10 jours)",
+      "Sélection d'un outil d'optimisation (livrable : grille de choix, 5 jours)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-021"
+    ],
+    "tags": [
+      "optimisation de tournées",
+      "route optimization",
+      "livraison",
+      "transport",
+      "planification des tournées",
+      "dernier kilomètre"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-49",
+    "published_at": "2026-12-05",
+    "updated_at": "2026-12-05",
+    "last_verified_at": "2026-12-02",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-021",
+    "slug": "optimisation-du-chargement-des-camions-frigorifiques",
+    "title": "Optimisation du chargement des camions frigorifiques",
+    "short_description": "Un transporteur frigorifique espagnol calcule le plan de chargement de ses remorques pour mieux remplir ses camions tout en respectant l'ordre de livraison. [Données synthétiques]",
+    "company": "Grupo Frigorífico del Ebro (fictif)",
+    "country": "Espagne",
+    "company_size": "eti",
+    "employee_count": 870,
+    "industry": "transport_logistics",
+    "business_function": "logistics",
+    "business_process": "order_to_cash",
+    "business_problem": "Le remplissage des remorques dépendait de l'expérience des chefs de quai. Les contraintes de température, de poids par essieu et d'ordre de déchargement rendaient le calcul difficile, et de nombreux camions partaient partiellement vides.",
+    "previous_process": "Plans de chargement établis par les chefs de quai à partir des bons de préparation.",
+    "solution": "Un moteur d'optimisation calcule le plan de chargement en fonction des palettes, des zones de température, des poids et de l'ordre des livraisons. Un modèle prédictif anticipe les volumes du lendemain pour regrouper les commandes. Le plan est affiché sur tablette au quai.",
+    "ai_role": "Optimisation 3D du chargement et prévision des volumes à charger.",
+    "ai_technologies": [
+      "optimization",
+      "predictive_ml"
+    ],
+    "vendors": [
+      "Éditeur de logiciel de chargement (générique)"
+    ],
+    "data_requirements": "Dimensions et poids des palettes, ordres de livraison, caractéristiques des remorques.",
+    "data_quality_requirements": "Dimensions des palettes mesurées et non théoriques.",
+    "integration_requirements": "Lecture des ordres dans le WMS, affichage tablette au quai.",
+    "maturity": "production_limited",
+    "deployment_scope": "Deux plateformes logistiques.",
+    "deployment_date": null,
+    "complexity": "medium",
+    "risks": [
+      "Dimensions de palettes erronées",
+      "Plan inapplicable en cas de retard de préparation"
+    ],
+    "success_factors": [
+      "Mesure automatique des palettes en sortie de préparation",
+      "Chefs de quai autorisés à modifier le plan"
+    ],
+    "primary_kpi_label": "Taux de remplissage moyen des remorques",
+    "primary_kpi_value": "78 % → 86 %",
+    "primary_kpi_type": "quality",
+    "primary_kpi_claim": "estimated",
+    "baseline": "Taux de remplissage estimé par l'entreprise avant projet.",
+    "measurement_period": "Projection sur un an à partir de trois mois d'exploitation",
+    "measurement_scope": "Deux plateformes",
+    "documented_benefits": [
+      "Hausse du taux de remplissage estimée par l'entreprise",
+      "Moins de camions affrétés en pointe selon l'exploitation"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "C",
+    "evidence_limitations": "Chiffre présenté comme une estimation extrapolée de trois mois d'exploitation, sans mesure annuelle. Source unique de presse spécialisée fictive.",
+    "demo_potential": "medium",
+    "commercial_potential": "medium",
+    "qualification_questions": [
+      "Quel est votre taux de remplissage actuel et comment le mesurez-vous ?",
+      "Quelles contraintes de chargement s'appliquent (température, poids, ordre) ?",
+      "Les dimensions des palettes sont-elles mesurées ?",
+      "Combien de camions partent chaque jour de chaque site ?"
+    ],
+    "consulting_opportunities": [
+      "Mesure du taux de remplissage actuel (livrable : analyse sur un mois de départs, 5 jours)",
+      "Simulation de chargement optimisé (livrable : gains estimés, 8 jours)",
+      "Accompagnement des équipes de quai (livrable : mode opératoire)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-020",
+      "SYN-UC-017"
+    ],
+    "tags": [
+      "optimisation du chargement",
+      "load planning",
+      "frigorifique",
+      "taux de remplissage",
+      "logistique",
+      "plan de chargement"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-49",
+    "published_at": "2026-12-04",
+    "updated_at": "2026-12-07",
+    "last_verified_at": "2026-12-03",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-022",
+    "slug": "assistant-conversationnel-branche-sur-l-erp-pour-les-commerciaux-et-l-adv",
+    "title": "Assistant conversationnel branché sur l'ERP pour les commerciaux et l'ADV",
+    "short_description": "Une PME de menuiserie donne à ses commerciaux un assistant qui interroge l'ERP en langage naturel (stocks, délais, statut de commande) sans remplacer l'ERP existant. [Données synthétiques]",
+    "company": "Menuiseries Alpines Réunies (fictif)",
+    "country": "France",
+    "company_size": "pme",
+    "employee_count": 160,
+    "industry": "construction",
+    "business_function": "sales",
+    "business_process": "order_to_cash",
+    "business_problem": "Les commerciaux terrain appelaient l'ADV plusieurs fois par jour pour connaître un délai, un stock ou l'avancement d'une commande. L'ERP, robuste mais peu ergonomique, n'était pas utilisable sur téléphone.",
+    "previous_process": "Appels et e-mails à l'ADV, qui consultait l'ERP et rappelait.",
+    "solution": "Un assistant conversationnel accessible sur téléphone interroge l'ERP en lecture seule via des requêtes prédéfinies : statut d'une commande, stock disponible, délai de fabrication, historique client. Un agent sélectionne la bonne requête selon la question et reformule la réponse. Aucune donnée n'est modifiée dans l'ERP.",
+    "ai_role": "Compréhension de la question et choix de la requête ERP adaptée ; reformulation de la réponse. L'ERP reste la source de vérité et le seul système d'écriture.",
+    "ai_technologies": [
+      "conversational_assistant",
+      "ai_agents"
+    ],
+    "vendors": [
+      "Intégrateur ERP (générique)"
+    ],
+    "data_requirements": "Accès en lecture aux tables commandes, stocks, planning de fabrication et clients.",
+    "data_quality_requirements": "Statuts de commande mis à jour en temps réel dans l'ERP.",
+    "integration_requirements": "API en lecture seule sur l'ERP, gestion des droits par commercial.",
+    "maturity": "production_limited",
+    "deployment_scope": "12 commerciaux terrain.",
+    "deployment_date": null,
+    "complexity": "low",
+    "risks": [
+      "Réponse fondée sur un statut ERP non à jour",
+      "Droits d'accès trop larges aux données clients"
+    ],
+    "success_factors": [
+      "Lecture seule stricte",
+      "Liste fermée de requêtes autorisées"
+    ],
+    "primary_kpi_label": null,
+    "primary_kpi_value": null,
+    "primary_kpi_type": null,
+    "primary_kpi_claim": null,
+    "baseline": null,
+    "measurement_period": null,
+    "measurement_scope": null,
+    "documented_benefits": [
+      "Moins d'appels à l'ADV selon le dirigeant",
+      "Aucun indicateur chiffré publié"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "C",
+    "evidence_limitations": "Témoignage qualitatif du dirigeant dans un média régional fictif. Pas de mesure de la baisse des appels.",
+    "demo_potential": "high",
+    "commercial_potential": "high",
+    "qualification_questions": [
+      "Combien de fois par jour vos commerciaux sollicitent-ils l'ADV ?",
+      "Votre ERP expose-t-il des API, même en lecture ?",
+      "Quelles informations les commerciaux cherchent-ils le plus souvent ?",
+      "Comment sont gérés les droits d'accès aux données clients ?"
+    ],
+    "consulting_opportunities": [
+      "Recensement des questions récurrentes adressées à l'ADV (livrable : top 20 des requêtes, 3 jours)",
+      "Prototype d'assistant ERP en lecture seule (livrable : démonstrateur, 10 jours)",
+      "Étude d'architecture pour augmenter l'ERP sans le remplacer (livrable : note d'architecture, 5 jours)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-003",
+      "SYN-UC-023"
+    ],
+    "tags": [
+      "ERP augmenté",
+      "assistant ERP",
+      "langage naturel",
+      "consultation de stock",
+      "statut commande",
+      "sans remplacer l'ERP"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-49",
+    "published_at": "2026-12-03",
+    "updated_at": "2026-12-03",
+    "last_verified_at": "2026-12-01",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-023",
+    "slug": "experimentation-d-agents-ia-pour-preparer-les-propositions-de",
+    "title": "Expérimentation d'agents IA pour préparer les propositions de réapprovisionnement dans l'ERP",
+    "short_description": "Un plasturgiste expérimente des agents qui analysent les besoins nets calculés par l'ERP et préparent des propositions d'achat de matières commentées pour l'acheteur. [Données synthétiques]",
+    "company": "Plasturgie Ardennaise (fictif)",
+    "country": "France",
+    "company_size": "eti",
+    "employee_count": 430,
+    "industry": "chemicals",
+    "business_function": "supply_chain",
+    "business_process": "plan_to_produce",
+    "business_problem": "Le calcul des besoins de l'ERP génère chaque semaine des centaines de propositions d'achat de granulés et de colorants. Les acheteurs les revoient une à une, en consultant les délais fournisseurs, les cours matières et les stocks de sécurité.",
+    "previous_process": "Revue manuelle des propositions du calcul des besoins, export sur tableur, échanges avec la production.",
+    "solution": "Expérimentation sur une famille de matières : un agent lit les propositions de l'ERP, les regroupe par fournisseur, signale les incohérences (doublons, quantités hors habitudes) et rédige une note de synthèse pour l'acheteur. Aucune commande n'est passée par l'agent ; l'ERP reste inchangé.",
+    "ai_role": "Analyse des propositions générées par l'ERP et rédaction de commentaires ; aucune écriture dans l'ERP.",
+    "ai_technologies": [
+      "ai_agents",
+      "genai"
+    ],
+    "vendors": [
+      "Intégrateur ERP (générique)"
+    ],
+    "data_requirements": "Propositions du calcul des besoins, historique des achats, délais fournisseurs.",
+    "data_quality_requirements": "Délais fournisseurs et stocks de sécurité à jour dans l'ERP.",
+    "integration_requirements": "Extraction hebdomadaire en lecture seule.",
+    "maturity": "experimentation",
+    "deployment_scope": "Une famille de matières, deux acheteurs, six semaines.",
+    "deployment_date": null,
+    "complexity": "medium",
+    "risks": [
+      "Paramètres ERP erronés amplifiés par l'agent",
+      "Attentes excessives des acheteurs"
+    ],
+    "success_factors": [
+      "Lecture seule",
+      "Périmètre restreint et limité dans le temps"
+    ],
+    "primary_kpi_label": null,
+    "primary_kpi_value": null,
+    "primary_kpi_type": null,
+    "primary_kpi_claim": null,
+    "baseline": null,
+    "measurement_period": null,
+    "measurement_scope": null,
+    "documented_benefits": [
+      "Expérimentation en cours, pas de résultat communiqué"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "C",
+    "evidence_limitations": "Expérimentation de six semaines mentionnée dans une tribune fictive. Fiche à vérifier avant publication : périmètre et source à confirmer.",
+    "demo_potential": "medium",
+    "commercial_potential": "medium",
+    "qualification_questions": [
+      "Combien de propositions d'achat le calcul des besoins génère-t-il par semaine ?",
+      "Les paramètres de l'ERP (délais, stocks de sécurité) sont-ils fiables ?",
+      "Combien de temps les acheteurs consacrent-ils à la revue ?"
+    ],
+    "consulting_opportunities": [
+      "Audit des paramètres de planification ERP (livrable : liste des paramètres à corriger, 5 jours)",
+      "Expérimentation encadrée d'un agent en lecture seule (livrable : bilan d'expérimentation, 10 jours)",
+      "Feuille de route ERP augmenté (livrable : cas d'usage priorisés)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-022"
+    ],
+    "tags": [
+      "agents IA",
+      "ERP augmenté",
+      "calcul des besoins",
+      "MRP",
+      "achats matières",
+      "expérimentation"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": null,
+    "published_at": null,
+    "updated_at": "2026-12-11",
+    "last_verified_at": "2026-12-10",
+    "status": "to_review"
+  },
+  {
+    "id": "SYN-UC-024",
+    "slug": "preselection-des-candidatures-et-reponses-aux-candidats-en-agence-d-interim",
+    "title": "Présélection des candidatures et réponses aux candidats en agence d'intérim",
+    "short_description": "Un réseau d'agences d'intérim aide ses chargés de recrutement à présélectionner les CV et à répondre aux candidats, avec décision finale humaine. [Données synthétiques]",
+    "company": "Réseau Intérim Sud-Ouest (fictif)",
+    "country": "France",
+    "company_size": "eti",
+    "employee_count": 900,
+    "industry": "professional_services",
+    "business_function": "hr",
+    "business_process": "hire_to_retire",
+    "business_problem": "Chaque agence reçoit des centaines de candidatures par semaine pour des missions courtes. Les chargés de recrutement manquent de temps pour lire chaque CV et de nombreux candidats ne reçoivent jamais de réponse.",
+    "previous_process": "Lecture manuelle des CV dans le logiciel de recrutement, recherche par mots-clés.",
+    "solution": "Un outil extrait des CV les compétences, habilitations (CACES, permis) et disponibilités, puis les compare aux exigences de la mission pour proposer une liste courte au chargé de recrutement. Un modèle de langage rédige des réponses personnalisées aux candidats, relues avant envoi. Les critères de tri sont limités aux exigences objectives du poste.",
+    "ai_role": "Extraction structurée des CV et rapprochement avec les exigences de mission ; rédaction de projets de réponse. Aucune décision de rejet automatique.",
+    "ai_technologies": [
+      "genai",
+      "idp"
+    ],
+    "vendors": [
+      "Éditeur de logiciel de recrutement (générique)"
+    ],
+    "data_requirements": "CV reçus, fiches de mission, référentiel d'habilitations.",
+    "data_quality_requirements": "Fiches de mission décrivant des exigences objectives et vérifiables.",
+    "integration_requirements": "Intégration au logiciel de recrutement existant.",
+    "maturity": "production_limited",
+    "deployment_scope": "30 agences.",
+    "deployment_date": "2025-10",
+    "complexity": "medium",
+    "risks": [
+      "Biais discriminatoires dans la présélection",
+      "Classement à haut risque au sens du règlement européen sur l'IA",
+      "Transparence insuffisante envers les candidats"
+    ],
+    "success_factors": [
+      "Critères limités aux exigences objectives",
+      "Aucun rejet automatique",
+      "Information des candidats sur l'usage de l'IA"
+    ],
+    "primary_kpi_label": "Temps consacré à la présélection par mission",
+    "primary_kpi_value": "-40 %",
+    "primary_kpi_type": "time_saving",
+    "primary_kpi_claim": "declared",
+    "baseline": "Temps estimé par les chargés de recrutement avant déploiement.",
+    "measurement_period": "6 mois",
+    "measurement_scope": "30 agences",
+    "documented_benefits": [
+      "Temps de présélection en baisse déclarée de 40 %",
+      "Taux de réponse aux candidats en hausse selon le réseau"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "B",
+    "evidence_limitations": "Chiffres déclarés par la direction RH dans la presse RH fictive. Aucun audit de biais publié.",
+    "demo_potential": "medium",
+    "commercial_potential": "medium",
+    "qualification_questions": [
+      "Combien de candidatures recevez-vous par semaine et par agence ?",
+      "Les exigences des missions sont-elles formalisées ?",
+      "Avez-vous évalué l'usage au regard du règlement européen sur l'IA ?",
+      "Quelle part des candidats reçoit une réponse aujourd'hui ?"
+    ],
+    "consulting_opportunities": [
+      "Analyse de conformité au règlement européen sur l'IA (livrable : qualification du risque et exigences, 5 jours)",
+      "Formalisation des exigences de postes (livrable : référentiel de compétences, 6 jours)",
+      "Prototype de présélection explicable (livrable : démonstrateur, 12 jours)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-025"
+    ],
+    "tags": [
+      "tri de CV",
+      "recrutement",
+      "présélection",
+      "intérim",
+      "RH",
+      "AI Act",
+      "candidats"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-49",
+    "published_at": "2026-12-05",
+    "updated_at": "2026-12-17",
+    "last_verified_at": "2026-12-04",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-025",
+    "slug": "assistant-d-onboarding-des-nouveaux-collaborateurs-en-banque",
+    "title": "Assistant d'onboarding des nouveaux collaborateurs en banque",
+    "short_description": "Une banque coopérative allemande accompagne ses nouveaux collaborateurs avec un assistant qui répond aux questions pratiques à partir des documents RH. [Données synthétiques]",
+    "company": "Banque Coopérative Rhénane (fictif)",
+    "country": "Allemagne",
+    "company_size": "grand_compte",
+    "employee_count": 7400,
+    "industry": "banking",
+    "business_function": "hr",
+    "business_process": "hire_to_retire",
+    "business_problem": "Les nouveaux arrivants posent de nombreuses questions pratiques (outils, avantages, formations obligatoires) aux équipes RH et à leurs managers pendant les premières semaines.",
+    "previous_process": "Livret d'accueil PDF, intranet, sollicitations directes des RH.",
+    "solution": "Un assistant conversationnel s'appuie sur les documents RH validés (livret d'accueil, accords, catalogue de formations) pour répondre aux questions et rappeler les étapes du parcours d'intégration. Les questions sans réponse sont transmises aux RH.",
+    "ai_role": "Recherche dans les documents RH et rédaction de réponses citées.",
+    "ai_technologies": [
+      "conversational_assistant",
+      "rag"
+    ],
+    "vendors": [
+      "Éditeur SIRH (générique)"
+    ],
+    "data_requirements": "Documents RH en vigueur, parcours d'intégration.",
+    "data_quality_requirements": "Documents à jour et cohérents entre eux.",
+    "integration_requirements": "Intégration au portail collaborateur.",
+    "maturity": "production_industrialized",
+    "deployment_scope": "Tous les nouveaux arrivants.",
+    "deployment_date": null,
+    "complexity": "low",
+    "risks": [
+      "Réponse erronée sur un sujet contractuel",
+      "Documents RH contradictoires"
+    ],
+    "success_factors": [
+      "Indexation des seuls documents validés",
+      "Renvoi aux RH pour les questions individuelles"
+    ],
+    "primary_kpi_label": null,
+    "primary_kpi_value": null,
+    "primary_kpi_type": null,
+    "primary_kpi_claim": null,
+    "baseline": null,
+    "measurement_period": null,
+    "measurement_scope": null,
+    "documented_benefits": [
+      "Bénéfices non chiffrés dans la source"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "C",
+    "evidence_limitations": "Source unique, maturité déclarée non vérifiée. Fiche à revoir avant publication.",
+    "demo_potential": "medium",
+    "commercial_potential": "low",
+    "qualification_questions": [
+      "Combien de collaborateurs intégrez-vous par an ?",
+      "Quelles questions reviennent le plus souvent pendant l'intégration ?",
+      "Vos documents RH sont-ils centralisés et à jour ?",
+      "Le comité d'entreprise doit-il être consulté ?"
+    ],
+    "consulting_opportunities": [
+      "Revue du parcours d'intégration (livrable : irritants et questions récurrentes, 4 jours)",
+      "Prototype d'assistant RH (livrable : démonstrateur, 10 jours)",
+      "Cadre de dialogue social sur l'IA (livrable : note d'information des représentants du personnel)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-024",
+      "SYN-UC-011"
+    ],
+    "tags": [
+      "onboarding",
+      "intégration des collaborateurs",
+      "assistant RH",
+      "RAG",
+      "banque",
+      "employee experience"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": null,
+    "published_at": null,
+    "updated_at": "2026-12-16",
+    "last_verified_at": "2026-12-15",
+    "status": "to_review"
+  },
+  {
+    "id": "SYN-UC-026",
+    "slug": "analyse-des-contrats-fournisseurs-et-reperage-des-clauses-a-risque",
+    "title": "Analyse des contrats fournisseurs et repérage des clauses à risque",
+    "short_description": "Un laboratoire pharmaceutique fait relire ses contrats fournisseurs par un outil qui extrait les clauses clés et signale les écarts avec sa politique contractuelle. [Données synthétiques]",
+    "company": "Pharmalab Ouest (fictif)",
+    "country": "France",
+    "company_size": "eti",
+    "employee_count": 1250,
+    "industry": "pharma",
+    "business_function": "legal_compliance",
+    "business_process": "procure_to_pay",
+    "business_problem": "L'équipe juridique de trois personnes doit relire plusieurs centaines de contrats fournisseurs par an, souvent rédigés sur le modèle du fournisseur. Les délais de relecture retardaient les achats et certaines clauses (responsabilité, propriété intellectuelle, audit qualité) étaient manquées.",
+    "previous_process": "Relecture intégrale par un juriste, avec une check-list papier.",
+    "solution": "Un outil extrait les clauses clés (durée, résiliation, responsabilité, pénalités, confidentialité, audit qualité) et les compare à la politique contractuelle de l'entreprise. Il produit une fiche de synthèse et surligne les clauses non conformes avec une proposition de rédaction de repli. Le juriste valide et négocie.",
+    "ai_role": "Extraction et classification des clauses, comparaison avec la politique interne, proposition de rédaction. La validation juridique reste humaine.",
+    "ai_technologies": [
+      "genai",
+      "idp"
+    ],
+    "vendors": [
+      "Éditeur de gestion des contrats (générique)"
+    ],
+    "data_requirements": "Contrats fournisseurs signés et en négociation, politique contractuelle, clauses de repli validées.",
+    "data_quality_requirements": "Contrats numériques natifs ; politique contractuelle formalisée.",
+    "integration_requirements": "Intégration avec l'outil de gestion des contrats et le circuit d'approbation des achats.",
+    "maturity": "production_limited",
+    "deployment_scope": "Contrats de sous-traitance et de fournitures.",
+    "deployment_date": "2026-01",
+    "complexity": "medium",
+    "risks": [
+      "Clause manquée considérée comme conforme",
+      "Confidentialité des contrats",
+      "Sur-confiance des acheteurs"
+    ],
+    "success_factors": [
+      "Politique contractuelle formalisée en amont",
+      "Hébergement des données conforme aux exigences de confidentialité"
+    ],
+    "primary_kpi_label": "Temps de première relecture d'un contrat fournisseur",
+    "primary_kpi_value": "3 h → 40 min",
+    "primary_kpi_type": "time_saving",
+    "primary_kpi_claim": "declared",
+    "baseline": "Estimation de l'équipe juridique avant déploiement.",
+    "measurement_period": "5 mois",
+    "measurement_scope": "Contrats de sous-traitance et fournitures",
+    "documented_benefits": [
+      "Temps de première relecture déclaré réduit de 3 heures à 40 minutes",
+      "Clauses d'audit qualité systématiquement vérifiées"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "B",
+    "evidence_limitations": "Témoignage de la directrice juridique dans une étude de cas éditeur fictive. Le temps de négociation n'est pas inclus.",
+    "demo_potential": "high",
+    "commercial_potential": "high",
+    "qualification_questions": [
+      "Combien de contrats fournisseurs relisez-vous par an ?",
+      "Disposez-vous d'une politique contractuelle et de clauses de repli formalisées ?",
+      "Où sont stockés vos contrats ?",
+      "Quelles clauses vous ont posé problème par le passé ?"
+    ],
+    "consulting_opportunities": [
+      "Formalisation de la politique contractuelle (livrable : playbook de clauses, 8 jours)",
+      "Prototype d'analyse de contrats (livrable : démonstrateur sur 20 contrats types, 12 jours)",
+      "Revue du processus d'approbation achats (livrable : circuit cible)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-001",
+      "SYN-UC-027"
+    ],
+    "tags": [
+      "analyse de contrats",
+      "clauses",
+      "juridique",
+      "contract review",
+      "achats",
+      "conformité contractuelle"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-49",
+    "published_at": "2026-12-03",
+    "updated_at": "2026-12-03",
+    "last_verified_at": "2026-11-30",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-027",
+    "slug": "analyse-des-clauses-des-marches-publics-de-travaux",
+    "title": "Analyse des clauses des marchés publics de travaux",
+    "short_description": "Un syndicat intercommunal a utilisé un outil d'extraction des clauses de ses marchés de travaux ; fiche archivée car l'outil n'est plus utilisé. [Données synthétiques]",
+    "company": "Syndicat Intercommunal des Eaux de Garonne (fictif)",
+    "country": "France",
+    "company_size": "inconnu",
+    "employee_count": null,
+    "industry": "public_sector",
+    "business_function": "legal_compliance",
+    "business_process": "procure_to_pay",
+    "business_problem": "Le service marchés devait vérifier la cohérence des pièces de chaque marché de travaux (cahier des clauses administratives, bordereau de prix, planning).",
+    "previous_process": "Relecture manuelle des pièces de marché.",
+    "solution": "Un outil d'extraction repérait les clauses de pénalités, de révision de prix et de délais dans les pièces de marché et signalait les incohérences entre documents. L'outil a été abandonné à la fin du contrat avec le prestataire.",
+    "ai_role": "Extraction de clauses et détection d'incohérences entre pièces.",
+    "ai_technologies": [
+      "idp",
+      "genai"
+    ],
+    "vendors": [
+      "Prestataire de services numériques (générique)"
+    ],
+    "data_requirements": "Pièces de marchés de travaux.",
+    "data_quality_requirements": null,
+    "integration_requirements": null,
+    "maturity": "production_limited",
+    "deployment_scope": "Marchés de travaux d'un syndicat.",
+    "deployment_date": null,
+    "complexity": "low",
+    "risks": [
+      "Dépendance à un prestataire unique",
+      "Faible volume de marchés"
+    ],
+    "success_factors": [
+      "Périmètre documentaire restreint"
+    ],
+    "primary_kpi_label": null,
+    "primary_kpi_value": null,
+    "primary_kpi_type": null,
+    "primary_kpi_claim": null,
+    "baseline": null,
+    "measurement_period": null,
+    "measurement_scope": null,
+    "documented_benefits": [
+      "Aucun bénéfice chiffré"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "C",
+    "evidence_limitations": "Fiche archivée : usage arrêté, source ancienne.",
+    "demo_potential": "low",
+    "commercial_potential": "low",
+    "qualification_questions": [
+      "Combien de marchés passez-vous par an ?",
+      "Quelles incohérences entre pièces rencontrez-vous ?",
+      "Qui relit les pièces de marché ?"
+    ],
+    "consulting_opportunities": [
+      "Diagnostic de la fonction achats publics (livrable : cartographie du processus, 5 jours)",
+      "Étude d'outillage de l'analyse des pièces (livrable : note d'opportunité, 3 jours)",
+      "Formation des acheteurs publics aux outils IA (livrable : module de formation)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-026"
+    ],
+    "tags": [
+      "marchés publics",
+      "clauses",
+      "secteur public",
+      "commande publique",
+      "archivé"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": null,
+    "published_at": "2026-09-08",
+    "updated_at": "2026-11-02",
+    "last_verified_at": "2026-09-04",
+    "status": "archived"
+  },
+  {
+    "id": "SYN-UC-028",
+    "slug": "preparation-des-rendez-vous-commerciaux-pour-un-imprimeur",
+    "title": "Préparation des rendez-vous commerciaux pour un imprimeur",
+    "short_description": "Une très petite entreprise d'impression utilise un assistant qui prépare une fiche de rendez-vous à partir de l'historique client et des informations publiques du prospect. [Données synthétiques]",
+    "company": "Imprimerie Numérique Delta (fictif)",
+    "country": "France",
+    "company_size": "tpe",
+    "employee_count": 8,
+    "industry": "manufacturing",
+    "business_function": "sales",
+    "business_process": "order_to_cash",
+    "business_problem": "Le dirigeant assure seul la prospection et prépare ses rendez-vous le soir, en relisant ses échanges et en cherchant des informations sur le site du prospect.",
+    "previous_process": "Préparation manuelle à partir des e-mails et de recherches web.",
+    "solution": "Un assistant fondé sur un modèle de langage rassemble l'historique des devis et commandes du client dans le logiciel de facturation, résume les derniers échanges et propose une fiche de préparation : besoins probables, produits à proposer, questions à poser. Le dirigeant complète la fiche avant le rendez-vous.",
+    "ai_role": "Synthèse de l'historique et rédaction d'une fiche de préparation ; recherche dans les documents de l'entreprise.",
+    "ai_technologies": [
+      "genai",
+      "rag"
+    ],
+    "vendors": [
+      "Outil d'IA générative grand public (générique)"
+    ],
+    "data_requirements": "Historique de devis et factures, e-mails clients, catalogue produits.",
+    "data_quality_requirements": "Historique client rattaché à un identifiant unique.",
+    "integration_requirements": "Export manuel depuis le logiciel de facturation.",
+    "maturity": "production_limited",
+    "deployment_scope": "Usage par le dirigeant uniquement.",
+    "deployment_date": null,
+    "complexity": "low",
+    "risks": [
+      "Informations clients envoyées à un service externe",
+      "Fiche inexacte non vérifiée"
+    ],
+    "success_factors": [
+      "Usage limité aux données non sensibles",
+      "Relecture systématique de la fiche"
+    ],
+    "primary_kpi_label": "Temps de préparation d'un rendez-vous",
+    "primary_kpi_value": "45 min → 15 min",
+    "primary_kpi_type": "time_saving",
+    "primary_kpi_claim": "declared",
+    "baseline": "Estimation du dirigeant.",
+    "measurement_period": "3 mois",
+    "measurement_scope": "Rendez-vous du dirigeant",
+    "documented_benefits": [
+      "Temps de préparation déclaré divisé par trois",
+      "Préparation plus systématique des rendez-vous"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "C",
+    "evidence_limitations": "Témoignage individuel dans un guide fictif pour TPE. Estimation personnelle, sans mesure.",
+    "demo_potential": "high",
+    "commercial_potential": "medium",
+    "qualification_questions": [
+      "Combien de rendez-vous commerciaux préparez-vous par semaine ?",
+      "Où se trouve l'historique de vos échanges clients ?",
+      "Quelles informations vous manquent le plus avant un rendez-vous ?",
+      "Quelles données clients ne doivent pas sortir de l'entreprise ?"
+    ],
+    "consulting_opportunities": [
+      "Atelier d'acculturation IA pour dirigeants de TPE (livrable : cas d'usage priorisés, 1 jour)",
+      "Mise en place d'un modèle de fiche de rendez-vous (livrable : gabarit et consignes, 2 jours)",
+      "Règles d'usage des outils d'IA générative (livrable : charte d'usage, 2 jours)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-029"
+    ],
+    "tags": [
+      "préparation de rendez-vous",
+      "assistant commercial",
+      "prospection",
+      "TPE",
+      "sales enablement",
+      "IA générative"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-50",
+    "published_at": "2026-12-12",
+    "updated_at": "2026-12-12",
+    "last_verified_at": "2026-12-10",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-029",
+    "slug": "pilote-d-assistant-de-preparation-de-rendez-vous-pour-conseillers-en-assurance",
+    "title": "Pilote d'assistant de préparation de rendez-vous pour conseillers en assurance",
+    "short_description": "Un assureur canadien pilote un assistant qui prépare une synthèse avant chaque rendez-vous client et suggère des sujets de discussion aux conseillers. [Données synthétiques]",
+    "company": "Assurances Montréalaises Unies (fictif)",
+    "country": "Canada",
+    "company_size": "grand_compte",
+    "employee_count": 4100,
+    "industry": "insurance",
+    "business_function": "sales",
+    "business_process": "order_to_cash",
+    "business_problem": "Les conseillers consultent jusqu'à cinq applications pour préparer un rendez-vous : contrats, sinistres, échanges récents, opportunités. La préparation est inégale selon les conseillers.",
+    "previous_process": "Consultation manuelle de plusieurs applications, notes personnelles.",
+    "solution": "Pilote de quatre mois avec 40 conseillers : un assistant rassemble les informations du client dans les applications internes et produit une synthèse d'une page avec les points d'attention (échéances, sinistres récents, couverture manquante). Le conseiller peut poser des questions de suivi. Aucune recommandation de produit n'est envoyée au client sans le conseiller.",
+    "ai_role": "Synthèse multi-sources et suggestion de sujets de conversation ; les recommandations de produits restent sous la responsabilité du conseiller.",
+    "ai_technologies": [
+      "genai",
+      "conversational_assistant"
+    ],
+    "vendors": [
+      "Éditeur CRM (générique)",
+      "Fournisseur de modèles de langage (générique)"
+    ],
+    "data_requirements": "Contrats, sinistres, historique des interactions, notes de conseillers.",
+    "data_quality_requirements": "Identifiant client unique entre applications.",
+    "integration_requirements": "Lecture via API dans le CRM et les systèmes de gestion.",
+    "maturity": "pilot",
+    "deployment_scope": "Pilote de quatre mois, 40 conseillers.",
+    "deployment_date": null,
+    "complexity": "medium",
+    "risks": [
+      "Devoir de conseil et conformité réglementaire",
+      "Synthèse incomplète entraînant un oubli",
+      "Données personnelles sensibles"
+    ],
+    "success_factors": [
+      "Validation par la conformité avant le pilote",
+      "Groupe témoin de conseillers"
+    ],
+    "primary_kpi_label": "Rendez-vous supplémentaires réalisables par conseiller et par semaine",
+    "primary_kpi_value": "+1,5",
+    "primary_kpi_type": "productivity",
+    "primary_kpi_claim": "estimated",
+    "baseline": "Nombre moyen de rendez-vous du groupe témoin.",
+    "measurement_period": "Quatre mois de pilote",
+    "measurement_scope": "40 conseillers pilotes",
+    "documented_benefits": [
+      "Gain de capacité estimé par l'assureur à 1,5 rendez-vous par semaine et par conseiller",
+      "Préparation jugée plus homogène par les managers"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "B",
+    "evidence_limitations": "Estimation fondée sur le temps de préparation économisé, pas sur des rendez-vous réellement ajoutés. Pilote non encore généralisé.",
+    "demo_potential": "high",
+    "commercial_potential": "high",
+    "qualification_questions": [
+      "Combien d'applications vos conseillers consultent-ils pour préparer un rendez-vous ?",
+      "Combien de temps dure une préparation en moyenne ?",
+      "Quelles contraintes de conformité encadrent le conseil ?",
+      "Disposez-vous d'un identifiant client unique ?"
+    ],
+    "consulting_opportunities": [
+      "Observation du parcours de préparation (livrable : chronométrage et irritants, 5 jours)",
+      "Conception d'un pilote avec groupe témoin (livrable : protocole de mesure, 6 jours)",
+      "Revue de conformité devoir de conseil (livrable : exigences et garde-fous, 4 jours)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-028"
+    ],
+    "tags": [
+      "préparation de rendez-vous",
+      "conseiller",
+      "assurance",
+      "CRM",
+      "synthèse client",
+      "pilote",
+      "sales copilot"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-50",
+    "published_at": "2026-12-11",
+    "updated_at": "2026-12-11",
+    "last_verified_at": "2026-12-08",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-030",
+    "slug": "comptes-rendus-d-intervention-dictes-par-les-techniciens-de-maintenance",
+    "title": "Comptes rendus d'intervention dictés par les techniciens de maintenance",
+    "short_description": "Une PME de maintenance thermique permet à ses techniciens de dicter leur compte rendu d'intervention, transcrit et structuré automatiquement dans le logiciel de gestion. [Données synthétiques]",
+    "company": "Services Thermiques Lorrains (fictif)",
+    "country": "France",
+    "company_size": "pme",
+    "employee_count": 120,
+    "industry": "energy_utilities",
+    "business_function": "maintenance",
+    "business_process": "service_to_resolution",
+    "business_problem": "Les techniciens rédigeaient leurs comptes rendus le soir ou en fin de semaine, souvent de façon incomplète. Les factures d'intervention partaient en retard et les informations utiles (pièces changées, anomalies) étaient perdues.",
+    "previous_process": "Saisie manuelle sur tablette ou rapport papier ressaisi par l'assistante.",
+    "solution": "Le technicien dicte son compte rendu sur son téléphone à la fin de l'intervention. La reconnaissance vocale transcrit le message, puis un modèle de langage le structure (travaux réalisés, pièces, temps passé, anomalies, suite à donner) et pré-remplit la fiche d'intervention. Le technicien relit et valide avant envoi.",
+    "ai_role": "Transcription vocale en environnement bruité et structuration du texte en champs. La validation reste au technicien.",
+    "ai_technologies": [
+      "speech_recognition",
+      "genai"
+    ],
+    "vendors": [
+      "Éditeur de logiciel de gestion d'interventions (générique)"
+    ],
+    "data_requirements": "Enregistrements vocaux, structure de fiche d'intervention, catalogue de pièces.",
+    "data_quality_requirements": "Vocabulaire technique et références pièces pour améliorer la transcription.",
+    "integration_requirements": "Intégration avec le logiciel de gestion d'interventions et la facturation.",
+    "maturity": "production_industrialized",
+    "deployment_scope": "45 techniciens.",
+    "deployment_date": "2025-09",
+    "complexity": "low",
+    "risks": [
+      "Erreurs de transcription sur les références de pièces",
+      "Bruit sur chantier",
+      "Enregistrement de données personnelles de clients"
+    ],
+    "success_factors": [
+      "Relecture obligatoire avant envoi",
+      "Lexique technique personnalisé"
+    ],
+    "primary_kpi_label": "Temps de rédaction d'un compte rendu d'intervention",
+    "primary_kpi_value": "25 min → 5 min",
+    "primary_kpi_type": "time_saving",
+    "primary_kpi_claim": "declared",
+    "baseline": "Estimation des techniciens avant déploiement.",
+    "measurement_period": "6 mois",
+    "measurement_scope": "45 techniciens",
+    "documented_benefits": [
+      "Temps de rédaction déclaré réduit de 25 à 5 minutes",
+      "Facturation des interventions plus rapide selon l'entreprise",
+      "Comptes rendus plus complets"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "B",
+    "evidence_limitations": "Gains déclarés par le dirigeant dans une étude de cas éditeur fictive ; pas de mesure indépendante.",
+    "demo_potential": "high",
+    "commercial_potential": "medium",
+    "qualification_questions": [
+      "Comment vos techniciens rédigent-ils leurs comptes rendus aujourd'hui ?",
+      "Quel délai sépare l'intervention de la facturation ?",
+      "Quelles informations manquent le plus souvent dans les rapports ?",
+      "Vos techniciens disposent-ils d'un téléphone professionnel ?"
+    ],
+    "consulting_opportunities": [
+      "Diagnostic du processus intervention-facturation (livrable : délais et pertes, 4 jours)",
+      "Prototype de dictée structurée (livrable : démonstrateur mobile, 10 jours)",
+      "Accompagnement au déploiement terrain (livrable : plan de formation des techniciens)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-008",
+      "SYN-UC-013"
+    ],
+    "tags": [
+      "transcription vocale",
+      "dictée",
+      "compte rendu d'intervention",
+      "field service",
+      "speech to text",
+      "techniciens terrain"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-50",
+    "published_at": "2026-12-10",
+    "updated_at": "2026-12-10",
+    "last_verified_at": "2026-12-09",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-031",
+    "slug": "generation-assistee-de-tests-automatises-pour-un-editeur-de-logiciels-comptables",
+    "title": "Génération assistée de tests automatisés pour un éditeur de logiciels comptables",
+    "short_description": "Un éditeur de logiciels comptables utilise un assistant de code pour écrire des tests unitaires et documenter du code ancien, avec revue systématique. [Données synthétiques]",
+    "company": "Logiciels Comptables Bastide (fictif)",
+    "country": "France",
+    "company_size": "pme",
+    "employee_count": 75,
+    "industry": "professional_services",
+    "business_function": "it",
+    "business_process": null,
+    "business_problem": "Le cœur du logiciel, développé depuis vingt ans, est peu couvert par les tests. Chaque évolution réglementaire (facturation électronique) fait craindre des régressions.",
+    "previous_process": "Tests manuels par l'équipe support avant chaque version.",
+    "solution": "Les développeurs utilisent un assistant de code intégré à leur environnement pour générer des tests unitaires sur les modules critiques, documenter les fonctions anciennes et proposer des refactorisations. Chaque proposition passe en revue de code. Les données de production ne sont jamais transmises à l'assistant.",
+    "ai_role": "Génération de tests et de documentation à partir du code source ; les développeurs valident.",
+    "ai_technologies": [
+      "ai_assisted_dev"
+    ],
+    "vendors": [
+      "Assistant de code (générique)"
+    ],
+    "data_requirements": "Code source, spécifications fonctionnelles.",
+    "data_quality_requirements": "Règles de confidentialité du code définies.",
+    "integration_requirements": "Intégration dans l'environnement de développement et la chaîne d'intégration continue.",
+    "maturity": "production_limited",
+    "deployment_scope": "Équipe de 18 développeurs.",
+    "deployment_date": null,
+    "complexity": "low",
+    "risks": [
+      "Tests générés qui valident un comportement erroné",
+      "Fuite de code propriétaire",
+      "Dépendance des développeurs juniors"
+    ],
+    "success_factors": [
+      "Revue de code obligatoire",
+      "Choix d'une offre garantissant la non-réutilisation du code"
+    ],
+    "primary_kpi_label": "Couverture de tests des modules de facturation",
+    "primary_kpi_value": "22 % → 61 %",
+    "primary_kpi_type": "quality",
+    "primary_kpi_claim": "declared",
+    "baseline": "Couverture mesurée par l'outil d'intégration continue avant le projet.",
+    "measurement_period": "8 mois",
+    "measurement_scope": "Modules de facturation",
+    "documented_benefits": [
+      "Couverture de tests déclarée passée de 22 % à 61 % sur les modules ciblés",
+      "Documentation de fonctions anciennes produite"
+    ],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "C",
+    "evidence_limitations": "Chiffre mentionné dans un article de blog technique fictif. La hausse de couverture ne dit rien de la pertinence des tests.",
+    "demo_potential": "medium",
+    "commercial_potential": "medium",
+    "qualification_questions": [
+      "Quelle est la couverture de tests de vos applications critiques ?",
+      "Quelles règles encadrent l'envoi de code à un service externe ?",
+      "Combien de développeurs seraient concernés ?",
+      "Comment sont faites les revues de code ?"
+    ],
+    "consulting_opportunities": [
+      "Diagnostic de la dette de tests (livrable : cartographie des zones à risque, 5 jours)",
+      "Cadre d'usage des assistants de code (livrable : politique et choix d'outil, 4 jours)",
+      "Accompagnement d'une équipe pilote (livrable : bilan et bonnes pratiques)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-022"
+    ],
+    "tags": [
+      "génération de code",
+      "tests unitaires",
+      "DSI",
+      "assistant de code",
+      "dette technique",
+      "developer productivity"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": "SYN-ED-2026-50",
+    "published_at": "2026-12-09",
+    "updated_at": "2026-12-09",
+    "last_verified_at": "2026-12-07",
+    "status": "published"
+  },
+  {
+    "id": "SYN-UC-032",
+    "slug": "detection-des-notes-de-frais-atypiques-dans-un-groupe-d-ingenierie",
+    "title": "Détection des notes de frais atypiques dans un groupe d'ingénierie",
+    "short_description": "Un groupe d'ingénierie envisage de repérer les notes de frais atypiques (doublons, dépenses hors politique) pour cibler les contrôles ; fiche en brouillon. [Données synthétiques]",
+    "company": "Groupe Ingénierie Helvète (fictif)",
+    "country": "Suisse",
+    "company_size": "grand_compte",
+    "employee_count": null,
+    "industry": "professional_services",
+    "business_function": "finance",
+    "business_process": "record_to_report",
+    "business_problem": "Les contrôleurs de gestion vérifient un échantillon aléatoire de notes de frais. Les doublons et dépenses hors politique échappent souvent au contrôle.",
+    "previous_process": "Contrôle par échantillonnage aléatoire.",
+    "solution": "Un modèle de détection d'anomalies attribuerait un score à chaque note de frais (doublons de justificatifs, montants inhabituels, dépenses le week-end) pour orienter le contrôle. Informations à confirmer.",
+    "ai_role": "Score d'anomalie et lecture des justificatifs.",
+    "ai_technologies": [
+      "anomaly_detection",
+      "smart_ocr"
+    ],
+    "vendors": [],
+    "data_requirements": "Notes de frais et justificatifs, politique de déplacement.",
+    "data_quality_requirements": null,
+    "integration_requirements": null,
+    "maturity": "production_limited",
+    "deployment_scope": null,
+    "deployment_date": null,
+    "complexity": "medium",
+    "risks": [
+      "Surveillance perçue comme intrusive par les salariés",
+      "Faux positifs"
+    ],
+    "success_factors": [
+      "Information préalable des salariés"
+    ],
+    "primary_kpi_label": null,
+    "primary_kpi_value": null,
+    "primary_kpi_type": null,
+    "primary_kpi_claim": null,
+    "baseline": null,
+    "measurement_period": null,
+    "measurement_scope": null,
+    "documented_benefits": [],
+    "documented_costs": null,
+    "documented_roi": null,
+    "evidence_level": "D",
+    "evidence_limitations": "Source non vérifiée, déploiement non confirmé. Fiche en brouillon, non publiable en l'état.",
+    "demo_potential": "medium",
+    "commercial_potential": "medium",
+    "qualification_questions": [
+      "Combien de notes de frais traitez-vous par mois ?",
+      "Comment sont-elles contrôlées aujourd'hui ?",
+      "Votre politique de déplacement est-elle formalisée ?",
+      "Les représentants du personnel ont-ils été informés ?"
+    ],
+    "consulting_opportunities": [
+      "Revue du processus notes de frais (livrable : cartographie et risques, 4 jours)",
+      "Prototype de détection d'anomalies (livrable : démonstrateur sur données synthétiques, 10 jours)",
+      "Cadre de contrôle interne (livrable : plan de contrôle ciblé)"
+    ],
+    "related_use_cases": [
+      "SYN-UC-018"
+    ],
+    "tags": [
+      "notes de frais",
+      "fraude",
+      "détection d'anomalies",
+      "contrôle interne",
+      "expense audit",
+      "brouillon"
+    ],
+    "reference_type": "synthetic",
+    "edition_id": null,
+    "published_at": null,
+    "updated_at": "2026-12-17",
+    "last_verified_at": null,
+    "status": "draft"
+  }
+]

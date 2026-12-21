@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "dry_run": false,
+  "edition": {
+    "id": "ED-2026-52",
+    "edition_date": "2026-12-28",
+    "title": "Veille IA — semaine 52",
+    "executive_summary": "Deux nouvelles références documentées sur l'automatisation des commandes et le contrôle qualité. Exemple de payload : les entreprises et sources ci-dessous sont fictives.",
+    "market_signals": ["Les distributeurs B2B industrialisent la lecture des bons de commande PDF."],
+    "commercial_recommendations": ["Proposer un diagnostic des flux de commandes entrantes aux ETI de négoce."],
+    "demo_priorities": ["Démonstrateur de lecture de bons de commande multi-formats"],
+    "use_case_ids": [],
+    "research_period_start": "2026-12-21",
+    "research_period_end": "2026-12-27",
+    "limitations": "Exemple de documentation : aucune source réelle."
+  },
+  "use_cases": [
+    {
+      "title": "Lecture automatique des bons de commande PDF chez un grossiste alimentaire",
+      "short_description": "Un grossiste extrait automatiquement les lignes des bons de commande reçus par e-mail et les crée dans l'ERP après contrôle.",
+      "company": "Exemple Grossiste SA",
+      "country": "France",
+      "company_size": "eti",
+      "employee_count": null,
+      "industry": "wholesale",
+      "business_function": "sales_admin",
+      "business_process": "order_to_cash",
+      "business_problem": "L'équipe ADV ressaisit chaque jour plusieurs centaines de bons de commande PDF reçus par e-mail, avec des erreurs de références et des délais de traitement.",
+      "previous_process": "Saisie manuelle ligne par ligne dans l'ERP.",
+      "solution": "Un outil d'IDP lit les bons de commande, rapproche les références client des références internes et crée la commande dans l'ERP ; les cas ambigus sont validés par un opérateur.",
+      "ai_role": "Extraction des lignes de documents non structurés et rapprochement des libellés produits.",
+      "ai_technologies": ["idp", "genai"],
+      "vendors": [],
+      "data_requirements": "Bons de commande historiques, référentiel articles, tables de correspondance client.",
+      "data_quality_requirements": null,
+      "integration_requirements": "Création de commandes via l'API de l'ERP.",
+      "maturity": "production_limited",
+      "deployment_scope": "Un site, trois commerciaux sédentaires.",
+      "deployment_date": "2026-09",
+      "complexity": "medium",
+      "risks": ["Formats de commande très hétérogènes"],
+      "success_factors": ["Référentiel articles propre"],
+      "primary_kpi_label": "Temps moyen de saisie d'une commande",
+      "primary_kpi_value": "12 min → 3 min",
+      "primary_kpi_type": "time_saving",
+      "primary_kpi_claim": "declared",
+      "baseline": "12 minutes par commande avant le projet",
+      "measurement_period": "3 mois",
+      "measurement_scope": "Commandes PDF uniquement",
+      "documented_benefits": ["Délai de traitement réduit selon l'entreprise"],
+      "documented_costs": null,
+      "documented_roi": null,
+      "evidence_level": "B",
+      "evidence_limitations": "Chiffres déclarés par l'entreprise, sans audit indépendant.",
+      "demo_potential": "high",
+      "commercial_potential": "high",
+      "qualification_questions": ["Combien de commandes non EDI recevez-vous par jour ?"],
+      "consulting_opportunities": ["Diagnostic des flux de commandes entrantes"],
+      "related_use_cases": [],
+      "tags": ["bon de commande", "ADV", "ERP", "order entry"],
+      "last_verified_at": "2026-12-26",
+      "sources": [
+        {
+          "source_title": "Étude de cas : automatisation des commandes (exemple)",
+          "source_url": "https://example.org/cas/grossiste-commandes",
+          "publisher": "Publication d'exemple",
+          "publication_date": "2026-12-15",
+          "source_type": "company_publication",
+          "evidence_level": "B",
+          "supported_claims": "Temps de saisie avant/après",
+          "verification_date": "2026-12-26",
+          "notes": null
+        }
+      ],
+      "demonstrators": [
+        {
+          "title": "Démonstrateur de lecture de bons de commande multi-formats",
+          "objective": "Montrer l'extraction et la création de commande sur données synthétiques.",
+          "demo_scenario": "Un e-mail avec trois PDF de formats différents est traité en direct.",
+          "synthetic_data_requirements": "30 bons de commande fictifs, référentiel de 200 articles.",
+          "technical_stack": ["Python", "OCR", "LLM via API", "Next.js"],
+          "estimated_effort_min_days": 5,
+          "estimated_effort_max_days": 10,
+          "reusable_components": ["Extracteur de lignes"],
+          "limitations": "Pas de connexion à un ERP réel."
+        }
+      ]
+    }
+  ]
+}

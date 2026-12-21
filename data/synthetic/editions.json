@@ -1,0 +1,133 @@
+[
+  {
+    "id": "SYN-ED-2026-47",
+    "edition_date": "2026-11-23",
+    "title": "Veille IA — semaine 47",
+    "executive_summary": "Cette édition, construite intégralement sur des données synthétiques, met l'accent sur l'automatisation des documents entrants : factures fournisseurs, commandes clients et demandes écrites. Les cas présentés combinent extraction documentaire et règles métier, avec une validation humaine sur les exceptions. Les chiffres cités sont fictifs et servent uniquement à tester la présentation des niveaux de preuve.",
+    "market_signals": [
+      "Les cas de traitement documentaire entrant restent les plus nombreux et les mieux documentés du jeu de démonstration",
+      "Les gains publiés portent surtout sur le délai de traitement, rarement sur les coûts",
+      "Les assistants documentaires citant leurs sources se diffusent dans les environnements réglementés"
+    ],
+    "commercial_recommendations": [
+      "Proposer un diagnostic des flux entrants (commandes, factures) aux ETI industrielles",
+      "Mettre en avant la démonstration ADV disponible pour les rendez-vous avec les directions commerciales"
+    ],
+    "demo_priorities": [
+      "Finaliser la démonstration de rapprochement à trois voies",
+      "Préparer un jeu de questions de test pour l'assistant procédures"
+    ],
+    "use_case_ids": [
+      "SYN-UC-001",
+      "SYN-UC-002",
+      "SYN-UC-003",
+      "SYN-UC-006",
+      "SYN-UC-008",
+      "SYN-UC-011",
+      "SYN-UC-014"
+    ],
+    "research_period_start": "2026-11-16",
+    "research_period_end": "2026-11-22",
+    "limitations": "Édition de démonstration : toutes les fiches, entreprises, sources et chiffres sont fictifs. Ne pas citer à un client.",
+    "status": "published"
+  },
+  {
+    "id": "SYN-ED-2026-48",
+    "edition_date": "2026-11-30",
+    "title": "Veille IA — semaine 48",
+    "executive_summary": "Cette édition de données synthétiques couvre la planification (prévision de la demande, maintenance du parc) et la relation client. Plusieurs cas fictifs illustrent la différence entre un volume traité et un gain mesuré. Les niveaux de preuve vont de A à C et doivent être lus avec leurs limites.",
+    "market_signals": [
+      "La prévision de la demande reste un sujet de forte valeur pour l'agroalimentaire et la distribution",
+      "Les cas de maintenance prédictive les plus solides portent sur des parcs homogènes",
+      "La clôture comptable devient un terrain d'usage de l'IA générative avec validation humaine",
+      "Les volumes traités sont souvent présentés comme des gains : vigilance dans les supports"
+    ],
+    "commercial_recommendations": [
+      "Associer prévision de la demande et processus S&OP dans les propositions",
+      "Présenter systématiquement le niveau de preuve des chiffres cités en rendez-vous",
+      "Cibler les directions financières de grands comptes sur l'analyse des écarts de clôture"
+    ],
+    "demo_priorities": [
+      "Qualifier la démonstration de prévision de la demande",
+      "Développer la démonstration d'analyse des écarts de clôture"
+    ],
+    "use_case_ids": [
+      "SYN-UC-004",
+      "SYN-UC-005",
+      "SYN-UC-010",
+      "SYN-UC-012",
+      "SYN-UC-015",
+      "SYN-UC-016",
+      "SYN-UC-017",
+      "SYN-UC-018"
+    ],
+    "research_period_start": "2026-11-23",
+    "research_period_end": "2026-11-29",
+    "limitations": "Édition de démonstration : toutes les fiches, entreprises, sources et chiffres sont fictifs. Ne pas citer à un client.",
+    "status": "published"
+  },
+  {
+    "id": "SYN-ED-2026-49",
+    "edition_date": "2026-12-07",
+    "title": "Veille IA — semaine 49",
+    "executive_summary": "Données synthétiques uniquement. Cette semaine regroupe des cas fictifs de logistique (tournées, chargement), de finance (rapprochements) et d'ERP augmenté sans remplacement de l'ERP. Les preuves y sont majoritairement de niveau B et C, avec un cas présentant une simple estimation.",
+    "market_signals": [
+      "L'ERP augmenté en lecture seule apparaît comme une porte d'entrée peu risquée pour les PME",
+      "Les usages RH de l'IA posent des questions de conformité au règlement européen sur l'IA",
+      "L'optimisation logistique reste peu documentée en chiffres vérifiables"
+    ],
+    "commercial_recommendations": [
+      "Proposer un atelier « ERP augmenté sans refonte » aux PME industrielles",
+      "Inclure une analyse de conformité dans toute proposition sur le recrutement"
+    ],
+    "demo_priorities": [
+      "Qualifier la démonstration d'optimisation de tournées",
+      "Développer la démonstration de revue de contrats fournisseurs"
+    ],
+    "use_case_ids": [
+      "SYN-UC-009",
+      "SYN-UC-019",
+      "SYN-UC-020",
+      "SYN-UC-021",
+      "SYN-UC-022",
+      "SYN-UC-024",
+      "SYN-UC-026"
+    ],
+    "research_period_start": "2026-11-30",
+    "research_period_end": "2026-12-06",
+    "limitations": "Édition de démonstration : toutes les fiches, entreprises, sources et chiffres sont fictifs. Ne pas citer à un client.",
+    "status": "published"
+  },
+  {
+    "id": "SYN-ED-2026-50",
+    "edition_date": "2026-12-14",
+    "title": "Veille IA — semaine 50",
+    "executive_summary": "Dernière édition de l'année, fondée sur des données synthétiques. Elle met en avant des cas fictifs centrés sur le terrain et les commerciaux : dictée de comptes rendus, préparation de rendez-vous, assistants techniques. Plusieurs cas sont des pilotes ou des témoignages sans mesure, à présenter comme tels.",
+    "market_signals": [
+      "Les pilotes d'assistants commerciaux se multiplient, avec peu de mesures robustes",
+      "La reconnaissance vocale terrain gagne en maturité dans les PME de services techniques",
+      "Les assistants de code s'installent dans les DSI avec des règles de confidentialité explicites"
+    ],
+    "commercial_recommendations": [
+      "Ne jamais présenter un pilote comme une solution industrialisée",
+      "Proposer des protocoles de mesure avec groupe témoin aux clients en phase pilote",
+      "Utiliser la démonstration de dictée pour les entreprises de maintenance multi-techniciens"
+    ],
+    "demo_priorities": [
+      "Terminer la démonstration de compte rendu dicté",
+      "Qualifier la démonstration de génération de tests"
+    ],
+    "use_case_ids": [
+      "SYN-UC-007",
+      "SYN-UC-013",
+      "SYN-UC-028",
+      "SYN-UC-029",
+      "SYN-UC-030",
+      "SYN-UC-031"
+    ],
+    "research_period_start": "2026-12-07",
+    "research_period_end": "2026-12-13",
+    "limitations": "Édition de démonstration : toutes les fiches, entreprises, sources et chiffres sont fictifs. Ne pas citer à un client.",
+    "status": "published"
+  }
+]

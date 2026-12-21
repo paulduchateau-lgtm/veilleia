@@ -1,26 +1,182 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Direction artistique : éditoriale, sobre. Fond papier légèrement cassé, encre quasi noire,
+ * accents olive (structure) et citron (signal, rare). Pas de dégradés, bordures fines.
+ */
+@theme {
+  --color-paper: #f6f5f0;
+  --color-paper-2: #efede6;
+  --color-surface: #fbfaf7;
+  --color-ink: #151513;
+  --color-ink-2: #2a2a26;
+  --color-muted: #66655d;
+  --color-faint: #8f8d84;
+  --color-line: #e2e0d7;
+  --color-line-strong: #cfccc0;
+  --color-olive: #4f5d1c;
+  --color-olive-2: #6b7a2a;
+  --color-olive-soft: #e7ead6;
+  --color-lime: #c9e265;
+  --color-lime-soft: #f0f6d4;
+  --color-warn: #8a4b14;
+  --color-warn-soft: #f6eadb;
+  --color-danger: #8f2d1f;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-fade-in: fade-in 180ms ease-out both;
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-olive);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .rule {
+    border-color: var(--color-line);
+  }
+  .prose-ui p + p {
+    margin-top: 0.6em;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 2.25rem;
+    padding: 0 0.85rem;
+    font-size: 13.5px;
+    font-weight: 500;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border-radius: 6px;
+    transition:
+      background 120ms,
+      border-color 120ms;
+    white-space: nowrap;
+  }
+  .btn:hover {
+    background: #fff;
+    border-color: var(--color-ink-2);
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    border-color: var(--color-ink);
+  }
+  .btn-primary:hover {
+    background: var(--color-ink-2);
+    border-color: var(--color-ink-2);
+  }
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+  }
+  .btn-ghost:hover {
+    background: var(--color-paper-2);
+    border-color: transparent;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 1.6rem;
+    padding: 0 0.55rem;
+    font-size: 12px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    color: var(--color-ink-2);
+    background: var(--color-surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Impression : fiche et sélections lisibles sur papier A4, sans navigation. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    font-size: 10.5pt;
+  }
+  .no-print,
+  header[data-site-header],
+  footer[data-site-footer] {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  section,
+  article {
+    break-inside: avoid-page;
+  }
+  .print-break {
+    break-before: page;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8pt;
+    color: #555;
+    word-break: break-all;
+  }
+}
+.print-only {
+  display: none;
 }

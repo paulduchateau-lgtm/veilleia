@@ -1,0 +1,28 @@
+openapi: 3.1.0
+info:
+  title: AI Use Case Library — ingestion
+  version: "1.0"
+  description: Dépôt des références de la veille hebdomadaire. Les fiches sont créées au statut to_review.
+servers:
+  - url: https://REMPLACER-PAR-LE-DOMAINE
+paths:
+  /api/ingest:
+    post:
+      operationId: ingestWeeklyWatch
+      summary: Déposer une édition de veille et ses références publiques
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "./ingestion.schema.json" }
+      responses:
+        "200": { description: Rapport (dry run ou rien de nouveau) }
+        "201": { description: Fiches insérées }
+        "401": { description: Secret absent ou invalide }
+        "413": { description: Requête trop volumineuse (1 Mo) }
+        "422": { description: JSON non conforme (détail des erreurs) }
+        "429": { description: Trop de requêtes }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }

@@ -1,0 +1,324 @@
+[
+  {
+    "id": "SYN-DEMO-001",
+    "use_case_id": "SYN-UC-003",
+    "title": "Boîte de réception ADV : de l'e-mail à la commande ERP",
+    "objective": "Montrer en direct la transformation d'un e-mail de commande (PDF, Excel ou texte libre) en commande structurée prête pour l'ERP.",
+    "demo_scenario": "Le consultant dépose trois e-mails de commande de formats différents. L'outil extrait client, date de livraison et lignes, convertit les références client en codes articles et affiche les champs douteux. La commande est exportée au format JSON d'un ERP fictif.",
+    "synthetic_data_requirements": "40 e-mails de commande fictifs, un catalogue de 300 articles fictifs, une table de correspondance références client / articles.",
+    "technical_stack": [
+      "Python",
+      "LLM via API",
+      "OCR",
+      "Next.js"
+    ],
+    "estimated_effort_min_days": 5,
+    "estimated_effort_max_days": 8,
+    "reusable_components": [
+      "Extracteur de documents PDF",
+      "Module de correspondance d'articles",
+      "Écran de validation à champs surlignés"
+    ],
+    "demo_url": "https://example.org/synthetique/demos/adv-commandes",
+    "repository_url": null,
+    "status": "available",
+    "limitations": "Aucune connexion à un ERP réel ; formats de commande choisis pour la démonstration ; pas de mesure de performance représentative."
+  },
+  {
+    "id": "SYN-DEMO-002",
+    "use_case_id": "SYN-UC-011",
+    "title": "Assistant procédures avec citations",
+    "objective": "Démontrer un assistant qui répond uniquement à partir de documents fournis et cite ses sources.",
+    "demo_scenario": "Le consultant pose cinq questions sur un corpus de procédures fictives, dont une sans réponse : l'assistant cite les extraits et refuse de répondre hors corpus.",
+    "synthetic_data_requirements": "80 procédures fictives d'un établissement imaginaire, avec métadonnées de version.",
+    "technical_stack": [
+      "Python",
+      "Embeddings multilingues",
+      "LLM via API",
+      "Next.js"
+    ],
+    "estimated_effort_min_days": 4,
+    "estimated_effort_max_days": 7,
+    "reusable_components": [
+      "Pipeline d'indexation RAG",
+      "Composant de citation des sources",
+      "Jeu de questions de test"
+    ],
+    "demo_url": "https://example.org/synthetique/demos/assistant-procedures",
+    "repository_url": null,
+    "status": "available",
+    "limitations": "Corpus réduit et entièrement fictif ; qualité des réponses non évaluée sur un vrai patrimoine documentaire."
+  },
+  {
+    "id": "SYN-DEMO-003",
+    "use_case_id": "SYN-UC-001",
+    "title": "Rapprochement à trois voies sur factures fictives",
+    "objective": "Visualiser le rapprochement facture / commande / réception et la classification des écarts.",
+    "demo_scenario": "Import de 50 factures fictives ; l'outil affiche les factures conformes, puis les écarts classés par cause (prix, quantité, réception manquante).",
+    "synthetic_data_requirements": "50 factures PDF fictives, commandes et réceptions correspondantes avec écarts volontaires.",
+    "technical_stack": [
+      "Python",
+      "OCR",
+      "LLM via API",
+      "Next.js"
+    ],
+    "estimated_effort_min_days": 8,
+    "estimated_effort_max_days": 15,
+    "reusable_components": [
+      "Extracteur de documents PDF",
+      "Moteur de règles de tolérance"
+    ],
+    "demo_url": null,
+    "repository_url": null,
+    "status": "in_development",
+    "limitations": "Tolérances simplifiées ; pas de gestion des avoirs ni des factures sans commande."
+  },
+  {
+    "id": "SYN-DEMO-004",
+    "use_case_id": "SYN-UC-014",
+    "title": "Tri et routage de demandes clients",
+    "objective": "Montrer la classification multi-motifs et la détection d'urgence sur un flux de messages.",
+    "demo_scenario": "Un flux de 200 messages fictifs est classé en direct ; un tableau de bord montre la répartition par motif et les messages à faible confiance.",
+    "synthetic_data_requirements": "200 messages clients fictifs annotés sur 15 motifs.",
+    "technical_stack": [
+      "Python",
+      "LLM via API",
+      "Next.js"
+    ],
+    "estimated_effort_min_days": 4,
+    "estimated_effort_max_days": 8,
+    "reusable_components": [
+      "Classifieur de textes paramétrable",
+      "Tableau de bord de confiance"
+    ],
+    "demo_url": null,
+    "repository_url": null,
+    "status": "in_development",
+    "limitations": "Motifs génériques ; aucune donnée de santé, même fictive, n'est utilisée."
+  },
+  {
+    "id": "SYN-DEMO-005",
+    "use_case_id": "SYN-UC-030",
+    "title": "Compte rendu d'intervention dicté",
+    "objective": "Démontrer la dictée d'un compte rendu et sa structuration automatique en fiche d'intervention.",
+    "demo_scenario": "Le consultant lit un compte rendu fictif dans un téléphone ; la fiche d'intervention se remplit (travaux, pièces, temps, anomalies).",
+    "synthetic_data_requirements": "Dix enregistrements fictifs lus par des volontaires, catalogue de pièces fictif.",
+    "technical_stack": [
+      "Reconnaissance vocale",
+      "LLM via API",
+      "Next.js"
+    ],
+    "estimated_effort_min_days": 6,
+    "estimated_effort_max_days": 10,
+    "reusable_components": [
+      "Module de transcription",
+      "Structuration de texte en formulaire"
+    ],
+    "demo_url": null,
+    "repository_url": null,
+    "status": "in_development",
+    "limitations": "Enregistrements en environnement calme ; performances en chantier bruité non testées."
+  },
+  {
+    "id": "SYN-DEMO-006",
+    "use_case_id": "SYN-UC-006",
+    "title": "Détection de défauts sur images de pièces",
+    "objective": "Illustrer le principe d'une inspection visuelle par modèle de vision.",
+    "demo_scenario": "Classement d'images de pièces fictives en conforme, défaut ou doute, avec visualisation de la zone détectée.",
+    "synthetic_data_requirements": "Jeu d'images publiques sous licence ouverte ou images générées de pièces avec défauts.",
+    "technical_stack": [
+      "Python",
+      "Modèle de vision open source",
+      "Next.js"
+    ],
+    "estimated_effort_min_days": 10,
+    "estimated_effort_max_days": 20,
+    "reusable_components": [
+      "Visualiseur de détections"
+    ],
+    "demo_url": null,
+    "repository_url": null,
+    "status": "to_develop",
+    "limitations": "Ne reproduit ni l'éclairage ni la cadence d'une ligne industrielle."
+  },
+  {
+    "id": "SYN-DEMO-007",
+    "use_case_id": "SYN-UC-018",
+    "title": "Explication automatique des écarts de clôture",
+    "objective": "Montrer la détection d'écarts et la rédaction de commentaires à partir de balances fictives.",
+    "demo_scenario": "Deux balances mensuelles fictives sont comparées ; l'outil signale les écarts inhabituels et propose un commentaire relu par le consultant.",
+    "synthetic_data_requirements": "Balances et grands livres fictifs de trois entités sur 24 mois.",
+    "technical_stack": [
+      "Python",
+      "LLM via API",
+      "Next.js"
+    ],
+    "estimated_effort_min_days": 8,
+    "estimated_effort_max_days": 14,
+    "reusable_components": [
+      "Générateur de données comptables fictives",
+      "Détecteur d'écarts"
+    ],
+    "demo_url": null,
+    "repository_url": null,
+    "status": "to_develop",
+    "limitations": "Plan de comptes simplifié ; aucune logique de consolidation."
+  },
+  {
+    "id": "SYN-DEMO-008",
+    "use_case_id": "SYN-UC-026",
+    "title": "Revue de contrat fournisseur et clauses à risque",
+    "objective": "Montrer l'extraction des clauses et la comparaison avec une politique contractuelle.",
+    "demo_scenario": "Un contrat fictif est analysé : fiche de synthèse, clauses non conformes surlignées et rédaction de repli proposée.",
+    "synthetic_data_requirements": "Dix contrats fournisseurs fictifs et une politique contractuelle fictive.",
+    "technical_stack": [
+      "Python",
+      "LLM via API",
+      "Next.js"
+    ],
+    "estimated_effort_min_days": 6,
+    "estimated_effort_max_days": 12,
+    "reusable_components": [
+      "Extracteur de clauses",
+      "Comparateur à une politique"
+    ],
+    "demo_url": null,
+    "repository_url": null,
+    "status": "to_develop",
+    "limitations": "Ne constitue pas un avis juridique ; contrats fictifs simplifiés."
+  },
+  {
+    "id": "SYN-DEMO-009",
+    "use_case_id": "SYN-UC-004",
+    "title": "Agent de prise de commande avec question de clarification",
+    "objective": "Montrer un agent qui prépare un brouillon de commande et rédige une question au client en cas d'ambiguïté.",
+    "demo_scenario": "Une commande fictive avec une référence ambiguë est traitée ; l'agent propose deux articles et rédige un e-mail de clarification.",
+    "synthetic_data_requirements": "Catalogue fictif de 500 articles avec synonymes, 30 commandes fictives.",
+    "technical_stack": [
+      "Python",
+      "LLM via API",
+      "Agents",
+      "Next.js"
+    ],
+    "estimated_effort_min_days": 10,
+    "estimated_effort_max_days": 18,
+    "reusable_components": [
+      "Module de correspondance d'articles",
+      "Brouillon de commande"
+    ],
+    "demo_url": null,
+    "repository_url": null,
+    "status": "to_develop",
+    "limitations": "Aucun envoi d'e-mail réel ; dépend de la démo SYN-DEMO-001 pour l'extraction."
+  },
+  {
+    "id": "SYN-DEMO-010",
+    "use_case_id": "SYN-UC-008",
+    "title": "Tableau de bord d'alertes de maintenance prédictive",
+    "objective": "Illustrer la transformation de signaux capteurs en alertes priorisées.",
+    "demo_scenario": "Des séries vibratoires simulées déclenchent des alertes ; le consultant montre la liste priorisée et la création d'une demande de travaux fictive.",
+    "synthetic_data_requirements": "Séries temporelles simulées avec défaillances injectées.",
+    "technical_stack": [
+      "Python",
+      "Machine learning",
+      "Next.js"
+    ],
+    "estimated_effort_min_days": 12,
+    "estimated_effort_max_days": 25,
+    "reusable_components": [
+      "Simulateur de signaux capteurs"
+    ],
+    "demo_url": null,
+    "repository_url": null,
+    "status": "to_qualify",
+    "limitations": "Signaux simulés ; aucun modèle entraîné sur des données réelles."
+  },
+  {
+    "id": "SYN-DEMO-011",
+    "use_case_id": "SYN-UC-016",
+    "title": "Prévision de la demande avec promotions",
+    "objective": "Montrer l'apport des promotions et du calendrier dans une prévision.",
+    "demo_scenario": "Comparaison sur données fictives d'une prévision naïve et d'un modèle intégrant promotions et jours fériés.",
+    "synthetic_data_requirements": "Trois ans de ventes hebdomadaires fictives pour 20 produits.",
+    "technical_stack": [
+      "Python",
+      "Machine learning",
+      "Next.js"
+    ],
+    "estimated_effort_min_days": 8,
+    "estimated_effort_max_days": 15,
+    "reusable_components": [
+      "Générateur de séries de ventes fictives"
+    ],
+    "demo_url": null,
+    "repository_url": null,
+    "status": "to_qualify",
+    "limitations": "Les gains affichés dépendent entièrement des données générées."
+  },
+  {
+    "id": "SYN-DEMO-012",
+    "use_case_id": "SYN-UC-020",
+    "title": "Optimisation de tournées sur carte",
+    "objective": "Visualiser la différence entre une tournée manuelle et une tournée optimisée.",
+    "demo_scenario": "30 adresses fictives avec créneaux ; le moteur calcule les tournées et affiche les kilomètres évités.",
+    "synthetic_data_requirements": "Adresses fictives géocodées, créneaux, capacités de véhicules.",
+    "technical_stack": [
+      "Python",
+      "Solveur d'optimisation open source",
+      "Next.js"
+    ],
+    "estimated_effort_min_days": 5,
+    "estimated_effort_max_days": 10,
+    "reusable_components": [
+      "Composant cartographique"
+    ],
+    "demo_url": null,
+    "repository_url": null,
+    "status": "to_qualify",
+    "limitations": "Temps de trajet approximés ; pas de trafic réel."
+  },
+  {
+    "id": "SYN-DEMO-013",
+    "use_case_id": "SYN-UC-031",
+    "title": "Génération de tests sur un module legacy fictif",
+    "objective": "Montrer la génération de tests unitaires et leur revue sur un code d'exemple.",
+    "demo_scenario": "Un module de calcul de TVA écrit pour la démo reçoit des tests générés ; le consultant montre un test erroné détecté en revue.",
+    "synthetic_data_requirements": "Module de code d'exemple écrit pour la démonstration.",
+    "technical_stack": [
+      "Assistant de code",
+      "TypeScript",
+      "Framework de tests"
+    ],
+    "estimated_effort_min_days": 2,
+    "estimated_effort_max_days": 4,
+    "reusable_components": [
+      "Module d'exemple instrumenté"
+    ],
+    "demo_url": null,
+    "repository_url": null,
+    "status": "to_qualify",
+    "limitations": "Code jouet ; ne représente pas la complexité d'un vrai patrimoine applicatif."
+  },
+  {
+    "id": "SYN-DEMO-014",
+    "use_case_id": "SYN-UC-024",
+    "title": "Présélection de CV explicable",
+    "objective": "Montrer une présélection fondée sur des critères objectifs et expliqués.",
+    "demo_scenario": "Vingt CV fictifs sont comparés à une fiche de mission ; chaque score est justifié par critère.",
+    "synthetic_data_requirements": "CV entièrement fictifs générés pour la démo.",
+    "technical_stack": [
+      "Python",
+      "LLM via API",
+      "Next.js"
+    ],
+    "estimated_effort_min_days": 6,
+    "estimated_effort_max_days": 10,
+    "reusable_components": [
+      "Extracteur de compétences"
+    ],
+    "demo_url": null,
+    "repository_url": null,
+    "status": "archived",
+    "limitations": "Archivée en attente d'une analyse de conformité au règlement européen sur l'IA (usage RH à haut risque)."
+  }
+]

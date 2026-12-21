@@ -1,0 +1,24 @@
+# Mise à jour incrémentale de l'index sémantique (onglet _embeddings du Google Sheets), puis
+# synchronisation du site. Planifiée le lundi après la veille, et déclenchable à la main.
+name: Index sémantique
+on:
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+jobs:
+  embed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - uses: actions/cache@v4
+        with: { path: .cache/transformers, key: model-multilingual-e5-small-q8 }
+      - run: npm run embed
+        env:
+          GOOGLE_SHEETS_ID: ${{ secrets.GOOGLE_SHEETS_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON_BASE64: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON_BASE64 }}
+      - name: Synchroniser le site
+        if: ${{ vars.SITE_URL != '' }}
+        run: curl -fsS -X POST -H "Authorization: Bearer ${{ secrets.SYNC_SECRET }}" "${{ vars.SITE_URL }}/api/sync"
