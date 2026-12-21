@@ -59,12 +59,9 @@ La tâche ChatGPT envoie déjà la newsletter par Gmail. Elle peut envoyer en pl
 avec un objet fixe (ex. `[AUCL-INGEST]`). Un script Apps Script, attaché au classeur, relève ces messages chaque
 heure et les poste à `/api/ingest`.
 
-1. Dans le classeur : *Extensions → Apps Script*, coller `docs/apps-script/ingest-from-gmail.gs`.
-2. *Paramètres du projet → Propriétés du script* : `INGEST_URL` (`https://<site>/api/ingest`) et `INGEST_SECRET`.
-3. Exécuter `installTrigger` une fois (autorisations Gmail et réseau demandées par Google).
-4. Les messages traités reçoivent le libellé `aucl-traite` ; le rapport d'ingestion est renvoyé par e-mail à l'expéditeur.
-
-Seuls les messages venant de l'adresse configurée (`ALLOWED_SENDER`) sont pris en compte.
+Mise en service, propriétés du script et comportement en cas d'échec : voir `kit-veille.md`. Seuls les messages
+venant de l'adresse configurée (`ALLOWED_SENDER`) sont lus, et un fil n'est marqué traité qu'une fois l'ingestion
+réussie ; les échecs temporaires sont retentés chaque heure.
 
 ## Mode 3 : GPT personnalisé avec action
 

@@ -1,0 +1,296 @@
+{
+  "$comment": "Codes à utiliser dans le JSON d'ingestion. Généré par `npm run schema:export` depuis src/lib/taxonomy.ts et src/lib/schema.ts. L'onglet Taxonomie du Google Sheets peut ajouter des valeurs : il prime sur cette liste.",
+  "taxonomy": {
+    "industry": [
+      {
+        "code": "manufacturing",
+        "label": "Industrie manufacturière"
+      },
+      {
+        "code": "agrifood",
+        "label": "Agroalimentaire"
+      },
+      {
+        "code": "retail",
+        "label": "Distribution et commerce"
+      },
+      {
+        "code": "wholesale",
+        "label": "Négoce et distribution B2B"
+      },
+      {
+        "code": "banking",
+        "label": "Banque"
+      },
+      {
+        "code": "insurance",
+        "label": "Assurance"
+      },
+      {
+        "code": "energy_utilities",
+        "label": "Énergie et utilities"
+      },
+      {
+        "code": "transport_logistics",
+        "label": "Transport et logistique"
+      },
+      {
+        "code": "healthcare",
+        "label": "Santé"
+      },
+      {
+        "code": "pharma",
+        "label": "Pharmacie et sciences de la vie"
+      },
+      {
+        "code": "public_sector",
+        "label": "Secteur public"
+      },
+      {
+        "code": "construction",
+        "label": "BTP et immobilier"
+      },
+      {
+        "code": "telecom_media",
+        "label": "Télécoms et médias"
+      },
+      {
+        "code": "professional_services",
+        "label": "Services aux entreprises"
+      },
+      {
+        "code": "chemicals",
+        "label": "Chimie et matériaux"
+      },
+      {
+        "code": "automotive",
+        "label": "Automobile"
+      }
+    ],
+    "business_function": [
+      {
+        "code": "general_management",
+        "label": "Direction générale"
+      },
+      {
+        "code": "finance",
+        "label": "Finance et comptabilité"
+      },
+      {
+        "code": "procurement",
+        "label": "Achats"
+      },
+      {
+        "code": "sales_admin",
+        "label": "Administration des ventes"
+      },
+      {
+        "code": "sales",
+        "label": "Commerce"
+      },
+      {
+        "code": "marketing",
+        "label": "Marketing"
+      },
+      {
+        "code": "customer_service",
+        "label": "Relation client"
+      },
+      {
+        "code": "hr",
+        "label": "Ressources humaines"
+      },
+      {
+        "code": "production",
+        "label": "Production"
+      },
+      {
+        "code": "maintenance",
+        "label": "Maintenance"
+      },
+      {
+        "code": "quality",
+        "label": "Qualité"
+      },
+      {
+        "code": "supply_chain",
+        "label": "Supply chain"
+      },
+      {
+        "code": "logistics",
+        "label": "Logistique"
+      },
+      {
+        "code": "legal_compliance",
+        "label": "Juridique et conformité"
+      },
+      {
+        "code": "it",
+        "label": "Systèmes d'information"
+      },
+      {
+        "code": "rnd",
+        "label": "Recherche et développement"
+      }
+    ],
+    "business_process": [
+      {
+        "code": "order_to_cash",
+        "label": "Order-to-Cash"
+      },
+      {
+        "code": "procure_to_pay",
+        "label": "Procure-to-Pay"
+      },
+      {
+        "code": "record_to_report",
+        "label": "Record-to-Report"
+      },
+      {
+        "code": "hire_to_retire",
+        "label": "Hire-to-Retire"
+      },
+      {
+        "code": "plan_to_produce",
+        "label": "Plan-to-Produce"
+      },
+      {
+        "code": "service_to_resolution",
+        "label": "Service-to-Resolution"
+      },
+      {
+        "code": "document_management",
+        "label": "Gestion documentaire"
+      },
+      {
+        "code": "knowledge_management",
+        "label": "Gestion des connaissances"
+      },
+      {
+        "code": "performance_management",
+        "label": "Pilotage de la performance"
+      }
+    ],
+    "ai_technology": [
+      {
+        "code": "genai",
+        "label": "IA générative"
+      },
+      {
+        "code": "conversational_assistant",
+        "label": "Assistants conversationnels"
+      },
+      {
+        "code": "rag",
+        "label": "RAG"
+      },
+      {
+        "code": "ai_agents",
+        "label": "Agents IA"
+      },
+      {
+        "code": "idp",
+        "label": "Intelligent Document Processing"
+      },
+      {
+        "code": "smart_ocr",
+        "label": "OCR intelligent"
+      },
+      {
+        "code": "computer_vision",
+        "label": "Computer vision"
+      },
+      {
+        "code": "predictive_ml",
+        "label": "Machine learning prédictif"
+      },
+      {
+        "code": "optimization",
+        "label": "Optimisation"
+      },
+      {
+        "code": "anomaly_detection",
+        "label": "Détection d'anomalies"
+      },
+      {
+        "code": "speech_recognition",
+        "label": "Reconnaissance vocale"
+      },
+      {
+        "code": "ai_assisted_dev",
+        "label": "Développement assisté par IA"
+      }
+    ]
+  },
+  "enums": {
+    "company_size": [
+      "tpe",
+      "pme",
+      "eti",
+      "grand_compte",
+      "inconnu"
+    ],
+    "maturity": [
+      "experimentation",
+      "pilot",
+      "production_limited",
+      "production_industrialized",
+      "scaled"
+    ],
+    "complexity": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "demo_potential": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "commercial_potential": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "evidence_level": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "primary_kpi_type": [
+      "time_saving",
+      "cost_saving",
+      "productivity",
+      "volume_processed",
+      "quality",
+      "revenue",
+      "service_level",
+      "other"
+    ],
+    "primary_kpi_claim": [
+      "documented",
+      "declared",
+      "estimated"
+    ],
+    "source_type": [
+      "direct_customer_testimony",
+      "company_publication",
+      "independent_study",
+      "institutional_publication",
+      "vendor_case_study",
+      "trade_press",
+      "secondary_source"
+    ],
+    "demonstrator_status": [
+      "to_qualify",
+      "to_develop",
+      "in_development",
+      "available",
+      "archived"
+    ],
+    "reference_type": [
+      "public"
+    ]
+  }
+}

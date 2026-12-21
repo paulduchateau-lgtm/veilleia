@@ -12,7 +12,7 @@
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
     "embed": "tsx --env-file-if-exists=.env.local scripts/embed.ts",
-    "schema:export": "tsx scripts/export-schema.ts",
+    "schema:export": "tsx scripts/export-schema.ts && tsx scripts/export-taxonomy.ts",
     "postinstall": "node scripts/copy-ort.mjs",
     "sheets:setup": "tsx --env-file-if-exists=.env.local scripts/sheets-setup.ts",
     "sheets:seed": "tsx --env-file-if-exists=.env.local scripts/sheets-demo-data.ts seed",

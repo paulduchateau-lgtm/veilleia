@@ -73,6 +73,7 @@ Vercel Cron (quotidien) / POST /api/sync ─────────────
 - [Administration](docs/administration.md) : cycle éditorial, publication, taxonomie, données de démonstration
 - [Synchronisation](docs/synchronisation.md) : cron, déclenchement manuel, index incrémental
 - [Brancher la veille ChatGPT](docs/veille-chatgpt.md) : schéma JSON, exemple, trois modes d'intégration
+- [Kit pour la veille](docs/kit-veille.md) : schéma, exemple, codes de taxonomie, URL, script Gmail et ses propriétés
 - [Sécurité et flux de données](docs/securite.md) : frontières, CSP, secrets, évolution vers Entra ID
 - [Décisions techniques](docs/decisions.md) : choix d'architecture et évaluation du modèle local
 - [Services et coûts](docs/services-et-couts.md)
