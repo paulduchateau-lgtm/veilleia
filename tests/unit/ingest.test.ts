@@ -5,6 +5,7 @@ import { planIngest } from "@/lib/ingest/plan";
 import { canonicalUrl, checkPublicUrl, scanRecord } from "@/lib/ingest/guards";
 import { loadSyntheticTables } from "@/lib/data/synthetic";
 import type { RawTables } from "@/lib/data/build";
+import { objectToRow, rowsToObjects, USE_CASE_COLUMNS } from "@/lib/sheets/columns";
 
 const example = (): IngestPayload =>
   ingestPayloadSchema.parse(JSON.parse(readFileSync("docs/examples/ingest-example.json", "utf8")));
@@ -76,6 +77,18 @@ describe("planification : statut, idempotence, doublons", () => {
     expect(second.report.unchanged).toHaveLength(1);
     expect(second.insertSources).toHaveLength(0);
     expect(second.insertDemos).toHaveLength(0);
+  });
+  it("reste idempotente après un aller-retour par Google Sheets (listes relues en texte)", () => {
+    const t0 = loadSyntheticTables(0);
+    const first = planIngest(example(), t0);
+    // Écriture puis relecture comme dans Sheets : les tableaux deviennent « a; b » ou du texte multiligne.
+    const header = [...USE_CASE_COLUMNS];
+    const rows = [header, ...first.insertUseCases.map((u) => objectToRow(header, u as unknown as Record<string, unknown>).map((v) => String(v ?? "")))];
+    const reread = rowsToObjects(rows).map((r, i) => ({ row: 1000 + i, data: r.data as Record<string, unknown> }));
+    const t1 = { ...applyInMemory(t0, { ...first, insertUseCases: [] }), useCases: [...t0.useCases, ...reread] };
+    const second = planIngest(example(), t1);
+    expect(second.report.updated).toHaveLength(0);
+    expect(second.report.unchanged).toHaveLength(1);
   });
   it("met à jour une fiche à vérifier modifiée, sans changer son statut", () => {
     const t0 = loadSyntheticTables(0);

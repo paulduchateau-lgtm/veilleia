@@ -28,10 +28,11 @@ const CONTENT_FIELDS = [
   "title", "short_description", "company", "business_problem", "solution", "ai_role", "primary_kpi_label",
   "primary_kpi_value", "evidence_level", "maturity", "documented_benefits", "evidence_limitations", "tags",
 ];
-const fingerprint = (o: Record<string, unknown>) =>
-  h(CONTENT_FIELDS.map((f) => (Array.isArray(o[f]) ? (o[f] as string[]).join("|") : String(o[f] ?? ""))).join("\u0001"), 16);
-
 const asList = (v: unknown) => (Array.isArray(v) ? v.map(String) : String(v ?? "").split(/[;\n]/).map((s) => s.trim()).filter(Boolean));
+
+/** Empreinte insensible à la forme : une liste relue depuis Sheets (« a; b ») vaut le tableau ["a", "b"] du JSON. */
+const fingerprint = (o: Record<string, unknown>) =>
+  h(CONTENT_FIELDS.map((f) => asList(o[f]).join("|")).join("\u0001"), 16);
 
 export interface IngestPlan {
   report: IngestReport;

@@ -11,14 +11,14 @@
     "test:relevance": "tsx tests/relevance/run.ts",
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
-    "embed": "tsx scripts/embed.ts",
+    "embed": "tsx --env-file-if-exists=.env.local scripts/embed.ts",
     "schema:export": "tsx scripts/export-schema.ts",
     "postinstall": "node scripts/copy-ort.mjs",
-    "sheets:setup": "tsx scripts/sheets-setup.ts",
-    "sheets:seed": "tsx scripts/sheets-demo-data.ts seed",
-    "sheets:purge": "tsx scripts/sheets-demo-data.ts purge",
+    "sheets:setup": "tsx --env-file-if-exists=.env.local scripts/sheets-setup.ts",
+    "sheets:seed": "tsx --env-file-if-exists=.env.local scripts/sheets-demo-data.ts seed",
+    "sheets:purge": "tsx --env-file-if-exists=.env.local scripts/sheets-demo-data.ts purge",
     "sheets:template": "tsx scripts/sheets-template.ts",
-    "import": "tsx scripts/import-json.ts"
+    "import": "tsx --env-file-if-exists=.env.local scripts/import-json.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
