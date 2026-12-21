@@ -43,7 +43,7 @@ Option A : script (recommandé).
 2. *Partager* → ajouter l'adresse du compte de service (`...@...iam.gserviceaccount.com`) en Éditeur.
    C'est le seul partage nécessaire.
 3. Renseigner `GOOGLE_SHEETS_ID` (l'identifiant dans l'URL du classeur) dans `.env.local`.
-4. Exécuter :
+4. Exécuter (ces scripts lisent `.env.local`) :
 
    ```bash
    npm run sheets:setup    # onglets, en-têtes, listes déroulantes, formats, Instructions, taxonomie

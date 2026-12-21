@@ -11,13 +11,15 @@ test("ingestion : refuse sans authentification ou avec un mauvais secret", async
 
 test("ingestion : valide, rapport détaillé, rejet des contenus internes", async ({ request }) => {
   const auth = { authorization: `Bearer ${E2E.ingest}` };
-  const ok = await request.post("/api/ingest", { data: example, headers: auth });
+  // Toujours en simulation : le test peut viser la production branchée sur Google Sheets sans y écrire.
+  const dry = { ...JSON.parse(example), dry_run: true };
+  const ok = await request.post("/api/ingest", { data: dry, headers: auth });
   expect(ok.status()).toBe(200);
   const r = await ok.json();
-  expect(r.mode).toBe("dry_run_no_sheets");
+  expect(["dry_run", "dry_run_no_sheets"]).toContain(r.mode);
   expect(r.inserted).toHaveLength(1);
 
-  const bad = JSON.parse(example);
+  const bad = { ...JSON.parse(example), dry_run: true };
   bad.use_cases[0].sources[0].source_url = "https://contoso.sharepoint.com/sites/x/doc.pdf";
   bad.use_cases[0].notes = undefined;
   const r2 = await (await request.post("/api/ingest", { data: bad, headers: auth })).json();

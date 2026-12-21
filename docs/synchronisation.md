@@ -6,6 +6,11 @@ Le serveur lit le Google Sheets (un appel `batchGet` pour tous les onglets), val
 construit le catalogue. Le résultat est gardé en mémoire 5 minutes par instance (`CATALOG_TTL_SECONDS`) et les
 pages sont régénérées en ISR toutes les 5 minutes au plus.
 
+Chaque instance serverless garde sa propre copie. Pour qu'une synchronisation soit vue partout sans attendre ces
+5 minutes, un tampon de génération de quelques octets est partagé dans le cache de données Next (tag
+`catalog-generation`). `/api/sync` l'invalide ; une instance dont la copie porte un autre tampon relit le classeur
+à sa requête suivante. Le catalogue lui-même n'est pas mis dans ce cache, limité à 2 Mo par entrée.
+
 Si Google Sheets est indisponible, l'instance continue de servir le dernier catalogue chargé.
 
 ## Déclencheurs
