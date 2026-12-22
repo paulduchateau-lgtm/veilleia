@@ -41,7 +41,9 @@ test("synchronisation : protégée, puis exécutée", async ({ request }) => {
   expect(r.status()).toBe(200);
   const body = await r.json();
   expect(body.status).toBe("ok");
-  expect(body.published).toBe(28);
+  // 28 fiches dans le jeu synthétique local ; en distant, le contenu du vrai classeur varie.
+  if (process.env.E2E_BASE_URL) expect(body.published).toBeGreaterThan(0);
+  else expect(body.published).toBe(28);
 });
 
 test("en-têtes de sécurité et absence de secret dans le bundle client", async ({ request, page }) => {
