@@ -10,8 +10,9 @@ La veille produit chaque lundi un JSON conforme à `docs/ingestion.schema.json`
    ne crée rien de nouveau (`unchanged`) ;
 4. détecte les doublons : même source pour la même entreprise, ou même entreprise + même processus + contenu proche.
    Un doublon probable est rejeté et signalé, jamais fusionné. Deux projets distincts d'une même entreprise sont acceptés ;
-5. écrit les fiches au statut `to_review`, l'édition au statut `draft`. Rien n'est publié sans validation humaine.
-   Une fiche déjà publiée ou archivée n'est jamais modifiée par l'ingestion.
+5. écrit les nouvelles fiches au statut `published` (`to_review` si le niveau de preuve est D) et rafraîchit le
+   site aussitôt. L'édition reste au statut `draft`. Une fiche déjà publiée ou archivée n'est jamais modifiée
+   par l'ingestion : un contenu différent est rejeté, un contenu identique est classé `unchanged`.
 
 Réponse : listes `inserted`, `updated`, `unchanged`, `rejected` (avec motifs), `warnings`.
 

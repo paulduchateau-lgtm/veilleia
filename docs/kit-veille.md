@@ -17,7 +17,7 @@ en même temps que le schéma. Des valeurs ajoutées dans l'onglet Taxonomie du 
 ## Liens vers la bibliothèque
 
 - Fiche : `https://ai-use-case-library.vercel.app/use-cases/<slug>`. Le slug est renvoyé dans le rapport
-  d'ingestion ; une fiche n'est visible qu'une fois passée en `published` dans le classeur puis synchronisée.
+  d'ingestion ; les nouvelles fiches sont visibles aussitôt, sauf celles de niveau de preuve D.
 - Édition : `https://ai-use-case-library.vercel.app/editions/<id>`.
 - Bibliothèque : `https://ai-use-case-library.vercel.app/use-cases`.
 
@@ -66,7 +66,7 @@ Un message refusé n'est pas transmis : le fil passe en `aucl-erreur` et une ale
 ## Rapport et comportement en cas d'échec
 
 - Succès (HTTP 2xx) : rapport par e-mail avec le mode (écrit ou simulation), l'édition, le nombre de fiches
-  créées, mises à jour, inchangées et rejetées (avec les motifs), les avertissements, la future URL de chaque
+  créées, mises à jour, inchangées et rejetées (avec les motifs), les avertissements, l'URL de chaque
   nouvelle fiche et le lien vers le classeur. Le fil reçoit `aucl-traite` quand tous ses messages ont réussi.
 - Erreur temporaire (429, 5xx, réseau) : rien n'est marqué, nouvelle tentative chaque heure, alerte au premier
   échec ; après 24 tentatives le fil passe en `aucl-erreur`.

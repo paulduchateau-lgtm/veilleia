@@ -1,7 +1,7 @@
 /**
  * Garde-fous du périmètre public (addendum sécurité) : l'application ne doit recevoir que des
- * connaissances publiques. Ces contrôles automatiques précèdent une validation humaine obligatoire
- * (statut `to_review`) ; ils ne la remplacent pas.
+ * connaissances publiques. Les fiches étant publiées dès l'ingestion, ces contrôles automatiques
+ * sont le seul filtre avant la mise en ligne.
  */
 
 /** Marqueurs de documents internes ou confidentiels (FR/EN), recherchés sans accents ni casse. */

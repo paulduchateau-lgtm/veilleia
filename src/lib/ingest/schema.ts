@@ -1,7 +1,7 @@
 /**
  * Schéma du JSON d'ingestion (veille hebdomadaire → bibliothèque).
- * Les fiches ingérées sont toujours des références publiques, au statut `to_review` : aucune
- * publication automatique. Les sources et démonstrateurs sont imbriqués dans chaque fiche.
+ * Les fiches ingérées sont toujours des références publiques. Elles sont publiées automatiquement,
+ * sauf celles de niveau de preuve D (`to_review`). Les sources et démonstrateurs sont imbriqués dans chaque fiche.
  */
 import { z } from "zod";
 import { demoBaseSchema, editionSchema, sourceSchema, useCaseSchema } from "../schema";
@@ -44,7 +44,7 @@ export type IngestUseCase = z.infer<typeof ingestUseCaseSchema>;
 
 export interface IngestReport {
   mode: "applied" | "dry_run" | "dry_run_no_sheets";
-  inserted: { id: string; slug: string; title: string }[];
+  inserted: { id: string; slug: string; title: string; status: string }[];
   updated: { id: string; title: string }[];
   unchanged: { id: string }[];
   rejected: { index: number; id: string | null; title: string | null; reasons: string[] }[];

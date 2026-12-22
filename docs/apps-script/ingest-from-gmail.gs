@@ -243,8 +243,13 @@ function formatReport(r, editionInSubject) {
     `Sources ajoutées : ${r.sources_inserted} · Démonstrateurs ajoutés : ${r.demos_inserted}`,
   );
   if (r.inserted.length) {
-    lines.push("", "Nouvelles fiches, statut to_review (à vérifier) :");
-    r.inserted.forEach((u) => lines.push(`  - ${u.id} · ${u.title}`, `    future URL : ${site}/use-cases/${u.slug}`));
+    lines.push("", "Nouvelles fiches :");
+    r.inserted.forEach((u) =>
+      lines.push(
+        `  - ${u.id} · ${u.title}`,
+        u.status === "published" ? `    publiée : ${site}/use-cases/${u.slug}` : `    ${u.status}, non visible (niveau de preuve D)`,
+      ),
+    );
   }
   if (r.updated.length) {
     lines.push("", "Fiches à vérifier mises à jour :");
@@ -262,10 +267,10 @@ function formatReport(r, editionInSubject) {
   if (r.mode === "applied" && r.inserted.length + r.updated.length) {
     lines.push(
       "",
-      "Étapes suivantes :",
-      `  1. Vérifier les fiches dans l'onglet Use_cases${sheet ? " : " + sheet.getUrl() : ""}`,
-      "  2. Passer les fiches validées et l'édition en « published »",
-      "  3. Synchroniser le site (cron quotidien à 7 h, heure de Paris, ou synchronisation manuelle)",
+      "À faire :",
+      `  - Relire les fiches et leurs sources${sheet ? " : " + sheet.getUrl() : ""}`,
+      "  - Pour retirer une fiche : status = archived, puis synchroniser",
+      "  - Pour afficher la page de l'édition : passer son status à published dans l'onglet Editions, puis synchroniser",
     );
   }
   const status = r.mode === "applied" ? "OK" : "SIMULATION";

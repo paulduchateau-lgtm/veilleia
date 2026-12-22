@@ -14,7 +14,9 @@ Contrôles qui matérialisent ce périmètre :
 - l'ingestion exige une source publique avec URL, et rejette domaines internes, SharePoint/OneDrive/Drive/Notion,
   adresses privées, URL signées, marqueurs « confidentiel / usage interne / NDA », e-mails, téléphones, IBAN
   (`src/lib/ingest/guards.ts`) ;
-- toute fiche ingérée passe par `to_review` : la validation humaine reste obligatoire ;
+- depuis le 22 décembre 2026, les nouvelles fiches de la veille sont publiées sans validation humaine préalable
+  (sauf preuve D). Ces contrôles automatiques sont donc le seul filtre avant la mise en ligne ; la relecture se
+  fait après publication ;
 - les sélections avertissent de ne pas utiliser de nom de client et restent dans le navigateur.
 
 ## Flux de données
@@ -22,7 +24,7 @@ Contrôles qui matérialisent ce périmètre :
 | De → vers | Ce qui transite | Ce qui ne transite jamais |
 |---|---|---|
 | Veille → `/api/ingest` | JSON de références publiques, secret Bearer | données client, références internes |
-| `/api/ingest` → Google Sheets | lignes `to_review` | publication automatique |
+| `/api/ingest` → Google Sheets | nouvelles fiches, publiées après contrôles | publication d'une fiche de preuve D |
 | Google Sheets → serveur | lecture par compte de service | accès depuis le navigateur |
 | Serveur → navigateur | pages, index des fiches publiées | brouillons, fiches à vérifier, secrets |
 | Hôte du modèle → navigateur | fichiers du modèle (≈135 Mo, une fois, mis en cache) | la requête |

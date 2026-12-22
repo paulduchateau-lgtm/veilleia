@@ -88,32 +88,34 @@ export function planIngest(payload: IngestPayload, existing: RawTables): IngestP
     const slugOwner = exSlugs.get(slug);
     if (slugOwner && slugOwner !== id) slug = `${slug}-${id.slice(-6).toLowerCase()}`;
 
+    // Publication automatique, sauf preuve D (source insuffisante) : ces fiches attendent une vérification.
+    const status: UseCase["status"] = input.evidence_level === "D" ? "to_review" : "published";
     const uc: UseCase = {
       ...(input as unknown as UseCase),
       id,
       slug: existingRow ? String(existingRow.data.slug) : slug,
       reference_type: "public",
-      status: "to_review",
+      status,
       edition_id: payload.edition?.id ?? null,
-      published_at: null,
+      published_at: status === "published" ? date : null,
       updated_at: date,
     };
     delete (uc as unknown as Record<string, unknown>).sources;
     delete (uc as unknown as Record<string, unknown>).demonstrators;
 
     if (existingRow) {
-      const status = String(existingRow.data.status);
-      if (status === "published" || status === "archived") {
-        report.rejected.push({
-          index, id, title,
-          reasons: [`Fiche déjà ${status === "published" ? "publiée" : "archivée"} : modification manuelle dans Google Sheets uniquement`],
-        });
-        return;
-      }
+      const current = String(existingRow.data.status);
+      // Comparé avant le verrou : renvoyer le même JSON doit donner « inchangée », même si la fiche est publiée.
       if (fingerprint(existingRow.data) === fingerprint(uc as unknown as Record<string, unknown>)) {
         report.unchanged.push({ id });
+      } else if (current === "published" || current === "archived") {
+        report.rejected.push({
+          index, id, title,
+          reasons: [`Fiche déjà ${current === "published" ? "publiée" : "archivée"} : modification manuelle dans Google Sheets uniquement`],
+        });
+        return;
       } else {
-        uc.status = status as UseCase["status"]; // on conserve le statut éditorial en cours
+        uc.status = current as UseCase["status"]; // on conserve le statut éditorial en cours
         uc.published_at = null;
         plan.updateUseCases.push({ row: existingRow.row, uc });
         report.updated.push({ id, title });
@@ -146,7 +148,7 @@ export function planIngest(payload: IngestPayload, existing: RawTables): IngestP
       }
       plan.insertUseCases.push(uc);
       exSlugs.set(uc.slug, id);
-      report.inserted.push({ id, slug: uc.slug, title });
+      report.inserted.push({ id, slug: uc.slug, title, status: uc.status });
     }
 
     for (const s of input.sources) {

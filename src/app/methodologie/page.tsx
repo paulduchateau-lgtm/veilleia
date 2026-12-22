@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Méthodologie et sécurité" };
 
 const FLOWS: { from: string; to: string; what: string; never: string }[] = [
   { from: "Veille hebdomadaire", to: "API d'ingestion", what: "Références publiques au format JSON, secret Bearer", never: "Données client, références internes, URL d'intranet" },
-  { from: "API d'ingestion", to: "Google Sheets", what: "Nouvelles lignes au statut « à vérifier »", never: "Publication automatique" },
+  { from: "API d'ingestion", to: "Google Sheets", what: "Nouvelles fiches, publiées automatiquement après contrôles", never: "Publication d'une fiche de niveau de preuve D" },
   { from: "Google Sheets", to: "Serveur de l'application", what: "Lecture des fiches par compte de service (droits minimaux)", never: "Accès depuis le navigateur" },
   { from: "Serveur", to: "Navigateur", what: "Pages et index public des fiches publiées", never: "Brouillons, fiches à vérifier, secrets" },
   { from: "Hôte du modèle", to: "Navigateur", what: "Fichiers du modèle d'embeddings (une fois, puis cache)", never: "Requête de l'utilisateur" },

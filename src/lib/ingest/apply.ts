@@ -26,8 +26,9 @@ export async function applyPlan(plan: IngestPlan, creds: GoogleCredentials) {
     });
   }
   await client.updateRanges(updates);
-  await client.append(TABS.useCases, plan.insertUseCases.map((u) => row(hUC, u)));
+  // Sources d'abord : une fiche publiée ne doit pas apparaître sans ses sources si une écriture échoue.
   await client.append(TABS.sources, plan.insertSources.map((s) => row(hSrc, s)));
+  await client.append(TABS.useCases, plan.insertUseCases.map((u) => row(hUC, u)));
   if (hDemo.length) await client.append(TABS.demos, plan.insertDemos.map((d) => row(hDemo, d)));
   if (plan.edition && !plan.edition.row && hEd.length) await client.append(TABS.editions, [row(hEd, plan.edition.edition)]);
 }

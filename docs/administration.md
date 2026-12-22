@@ -7,17 +7,19 @@ L'onglet Instructions du classeur reprend ces règles pour les éditeurs.
 | Statut | Visible sur le site | Usage |
 |---|---|---|
 | `draft` | non | fiche en préparation |
-| `to_review` | non | arrivée par la veille automatique, à vérifier |
-| `published` | oui (sauf preuve D) | fiche validée |
+| `to_review` | non | à vérifier ; la veille y place les fiches de niveau de preuve D |
+| `published` | oui (sauf preuve D) | fiche en ligne ; statut des nouvelles fiches de la veille |
 | `archived` | non | retirée du catalogue, conservée |
 
-Publier une fiche de la veille :
+Les nouvelles fiches de la veille sont publiées et visibles dès l'ingestion, sans relecture préalable. Les relire
+ensuite, à partir du rapport reçu par e-mail :
 
-1. Ouvrir la ligne `to_review` dans `Use_cases`. Vérifier chaque source de l'onglet `Sources` (lien ouvert,
+1. Ouvrir la ligne dans `Use_cases`. Vérifier chaque source de l'onglet `Sources` (lien ouvert,
    chiffre présent dans la source, date). Renseigner `verification_date` et `last_verified_at`.
 2. Ajuster `evidence_level`, `primary_kpi_type` et `primary_kpi_claim` selon ce que la source établit réellement.
-3. Passer `status` à `published` et renseigner `published_at`.
-4. Le site se met à jour à la prochaine synchronisation (quotidienne), ou immédiatement :
+3. Si la fiche ne tient pas, passer `status` à `archived`. Pour publier une fiche `to_review`, passer `status` à
+   `published` et renseigner `published_at`.
+4. Ces modifications manuelles apparaissent à la prochaine synchronisation (quotidienne), ou immédiatement :
    `curl -X POST -H "Authorization: Bearer $SYNC_SECRET" https://<site>/api/sync`.
 5. Pour l'édition de la veille (`Editions`), passer `status` de `draft` à `published`.
 

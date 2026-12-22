@@ -34,7 +34,7 @@ Sans configuration Google, l'application tourne sur le jeu synthétique de `data
 ## Architecture
 
 ```text
-Veille ChatGPT (lundi) ──JSON──▶ POST /api/ingest ──▶ Google Sheets (statut to_review)
+Veille ChatGPT (lundi) ──JSON──▶ POST /api/ingest ──▶ Google Sheets (statut published)
                                                          │  validation éditoriale (published)
                                                          ▼
 GitHub Action (lundi) ── npm run embed ──▶ onglet _embeddings (index sémantique incrémental)

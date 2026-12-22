@@ -1,14 +1,16 @@
+import { revalidatePath, revalidateTag } from "next/cache";
 import { env } from "@/lib/env";
 import { bearerMatches } from "@/lib/auth/session";
 import { rateLimit } from "@/lib/rate-limit";
-import { loadRawTables } from "@/lib/data/catalog";
+import { CATALOG_GENERATION_TAG, loadRawTables } from "@/lib/data/catalog";
 import { ingestPayloadSchema, MAX_INGEST_BYTES } from "@/lib/ingest/schema";
 import { planIngest } from "@/lib/ingest/plan";
 import { applyPlan } from "@/lib/ingest/apply";
 
 /**
  * POST /api/ingest — alimentation par la veille hebdomadaire.
- * Authentification : Authorization: Bearer <INGEST_SECRET>. Les fiches sont créées en `to_review`.
+ * Authentification : Authorization: Bearer <INGEST_SECRET>. Les fiches sont créées en `published`
+ * (`to_review` si preuve D) et visibles sans attendre la synchronisation.
  * Journalisation : uniquement des compteurs, jamais le contenu.
  */
 export const dynamic = "force-dynamic";
@@ -50,7 +52,11 @@ export async function POST(req: Request) {
     const plan = planIngest(parsed.data, tables);
     const canWrite = source === "google_sheets" && env.google;
     if (!canWrite) plan.report.mode = "dry_run_no_sheets";
-    else if (!parsed.data.dry_run) await applyPlan(plan, env.google!);
+    else if (!parsed.data.dry_run) {
+      await applyPlan(plan, env.google!);
+      revalidateTag(CATALOG_GENERATION_TAG, { expire: 0 });
+      revalidatePath("/", "layout");
+    }
 
     const r = plan.report;
     console.log(

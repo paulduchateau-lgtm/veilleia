@@ -61,12 +61,29 @@ describe("garde-fous du périmètre public", () => {
 });
 
 describe("planification : statut, idempotence, doublons", () => {
-  it("insère en `to_review`, jamais publié", () => {
+  it("publie automatiquement les nouvelles fiches ; l'édition reste en brouillon", () => {
     const plan = planIngest(example(), loadSyntheticTables(0));
     expect(plan.report.inserted).toHaveLength(1);
+    expect(plan.report.inserted[0].status).toBe("published");
+    expect(plan.insertUseCases[0].status).toBe("published");
+    expect(plan.insertUseCases[0].published_at).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(plan.edition?.edition.status).toBe("draft");
+  });
+  it("ne publie pas une fiche de niveau de preuve D", () => {
+    const p = example();
+    p.use_cases[0].evidence_level = "D";
+    const plan = planIngest(p, loadSyntheticTables(0));
     expect(plan.insertUseCases[0].status).toBe("to_review");
     expect(plan.insertUseCases[0].published_at).toBeNull();
-    expect(plan.edition?.edition.status).toBe("draft");
+  });
+  it("rejette une version modifiée d'une fiche publiée par la veille", () => {
+    const t0 = loadSyntheticTables(0);
+    const t1 = applyInMemory(t0, planIngest(example(), t0));
+    const p = example();
+    p.use_cases[0].solution += " Version corrigée.";
+    const plan = planIngest(p, t1);
+    expect(plan.updateUseCases).toHaveLength(0);
+    expect(plan.report.rejected[0].reasons[0]).toMatch(/publiée/);
   });
   it("une ingestion répétée ne crée pas de doublon", () => {
     const t0 = loadSyntheticTables(0);
@@ -92,7 +109,9 @@ describe("planification : statut, idempotence, doublons", () => {
   });
   it("met à jour une fiche à vérifier modifiée, sans changer son statut", () => {
     const t0 = loadSyntheticTables(0);
-    const t1 = applyInMemory(t0, planIngest(example(), t0));
+    const first = planIngest(example(), t0);
+    first.insertUseCases[0].status = "to_review";
+    const t1 = applyInMemory(t0, first);
     const p = example();
     p.use_cases[0].solution += " Version corrigée.";
     const plan = planIngest(p, t1);
