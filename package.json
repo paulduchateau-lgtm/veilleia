@@ -10,7 +10,7 @@
     "test": "vitest run",
     "test:relevance": "tsx tests/relevance/run.ts",
     "test:e2e": "playwright test",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "embed": "tsx --env-file-if-exists=.env.local scripts/embed.ts",
     "schema:export": "tsx scripts/export-schema.ts && tsx scripts/export-taxonomy.ts",
     "postinstall": "node scripts/copy-ort.mjs",
