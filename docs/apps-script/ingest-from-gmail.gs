@@ -8,11 +8,13 @@
  *   INGEST_URL      https://<site>/api/ingest
  *   INGEST_SECRET   même valeur que INGEST_SECRET dans Vercel (jamais dans le code ni dans GitHub)
  *   ALLOWED_SENDER  adresse qui envoie la veille
+ *   SYNC_SECRET     même valeur que dans Vercel : active le contrôle du site (facultatif, recommandé)
+ *   MAX_SILENCE_DAYS  jours sans veille avant alerte (facultatif, 8 par défaut, 14 au plus)
  *
  * Fonctions à exécuter à la main :
  *   checkSetup()     contrôle compte, propriétaire du classeur, propriétés et déclencheurs (aucun envoi)
  *   installTrigger() installe la relève horaire ; supprime d'abord tout déclencheur existant de processInbox
- *   processInbox()   relève immédiate (sinon chaque heure)
+ *   processInbox()   relève et surveillance immédiates (sinon chaque heure)
  *
  * Objet attendu : commence par "[AUCL-INGEST]" (ex. "[AUCL-INGEST] ED-2026-52"). JSON en pièce jointe .json
  * ou dans le corps (bloc ```json ou objet brut).
@@ -31,12 +33,20 @@
  *   - erreur définitive (JSON illisible, 400, 401, 403, 413, 422) : fil en aucl-erreur et rapport.
  * Le libellé aucl-traite n'est posé que lorsque tous les messages JSON du fil ont réussi. Retirer aucl-erreur
  * d'un fil relance son traitement. L'API est idempotente : une nouvelle tentative ne crée pas de doublon.
+ *
+ * Surveillance, à la fin de chaque relève (un échec de la surveillance n'affecte jamais l'ingestion) :
+ *   1. la veille arrive-t-elle toujours ? alerte après MAX_SILENCE_DAYS jours, spams compris ;
+ *   2. chaque fiche publiée est-elle réellement en ligne ? catalogue et pages ouvertes via /api/pipeline ;
+ *   3. en cas d'écart entre le classeur et le site : synchronisation, nouveau contrôle, puis alerte s'il persiste.
+ * Une alerte part quand la situation change, puis tous les REMINDER_DAYS jours tant qu'elle dure.
  */
 const SUBJECT_TAG = "[AUCL-INGEST]";
 const DONE_LABEL = "aucl-traite";
 const ERROR_LABEL = "aucl-erreur";
 const MAX_ATTEMPTS = 24; // une tentative par heure : abandon après environ une journée
 const KEEP_DAYS = 30; // durée de conservation des identifiants de messages traités
+const REMINDER_DAYS = 3;
+const DAY_MS = 24 * 3600 * 1000;
 const HANDLER = "processInbox";
 
 // ---------------------------------------------------------------------------------------------------------
@@ -64,6 +74,8 @@ function checkSetup() {
     `INGEST_URL : ${props.getProperty("INGEST_URL") || "MANQUANTE"}`,
     `INGEST_SECRET : ${props.getProperty("INGEST_SECRET") ? "présent (" + props.getProperty("INGEST_SECRET").length + " caractères)" : "MANQUANT"}`,
     `ALLOWED_SENDER : ${sender || "MANQUANTE"}`,
+    `Contrôle du site : ${props.getProperty("SYNC_SECRET") ? describeSiteCheck() : "INACTIF (SYNC_SECRET manquant)"}`,
+    `Alerte sans veille : après ${maxSilenceDays(props)} jours`,
     `Déclencheurs ${HANDLER} : ${triggers.length}`,
   ];
   const problems = [];
@@ -102,6 +114,7 @@ function processInbox() {
       `subject:"${SUBJECT_TAG}" from:${sender} -label:${DONE_LABEL} -label:${ERROR_LABEL} newer_than:14d`,
     );
 
+    const published = [];
     threads.forEach((thread) => {
       let allOk = true;
       let permanent = false;
@@ -129,6 +142,7 @@ function processInbox() {
         if (outcome.status === "ok") {
           state.done[id] = Date.now();
           delete state.attempts[id];
+          published.push(...outcome.published);
           notify(sender, outcome.title, outcome.text);
         } else if (outcome.status === "permanent") {
           allOk = false;
@@ -153,6 +167,11 @@ function processInbox() {
     });
 
     saveState(props, state);
+    try {
+      monitor(props, sender, published, (msg) => !senderRefusal(msg, sender, selfSent, sentIds));
+    } catch (e) {
+      console.error(`Surveillance interrompue : ${e}`);
+    }
   } finally {
     lock.releaseLock();
   }
@@ -182,7 +201,7 @@ function sentMessageIds() {
   return ids;
 }
 
-/** Retourne { status: "ok" | "retry" | "permanent", title, text }. */
+/** Retourne { status: "ok" | "retry" | "permanent", title, text } et, si ok, les fiches à retrouver en ligne. */
 function handleMessage(msg, url, secret) {
   const header = [`Message : ${msg.getSubject()}`, `Reçu le : ${formatDate(msg.getDate())}`];
   const json = extractJson(msg);
@@ -214,13 +233,141 @@ function handleMessage(msg, url, secret) {
 
   if (code >= 200 && code < 300 && body && body.mode) {
     const report = formatReport(body, editionInSubject);
-    return { status: "ok", title: report.title, text: header.concat(["", report.text]).join("\n") };
+    const published = body.mode === "applied" ? body.inserted.filter((u) => u.status === "published").map((u) => u.id) : [];
+    return { status: "ok", title: report.title, text: header.concat(["", report.text]).join("\n"), published };
   }
   const detail = formatError(code, body, res.getContentText());
   if (code === 429 || code >= 500) {
     return { status: "retry", title: `Échec temporaire d'ingestion (HTTP ${code})`, text: header.concat(["", detail]).join("\n") };
   }
   return { status: "permanent", title: `Échec d'ingestion (HTTP ${code})`, text: header.concat(["", detail]).join("\n") };
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Surveillance
+// ---------------------------------------------------------------------------------------------------------
+
+function monitor(props, sender, published, isTrusted) {
+  const raw = props.getProperty("MONITOR");
+  const state = Object.assign({ waiting: [], failures: 0, alert: "", alertAt: 0 }, raw ? JSON.parse(raw) : {});
+  state.waiting = [...new Set(state.waiting.concat(published))].slice(-300); // une propriété est limitée à 9 Ko
+  props.setProperty("MONITOR", JSON.stringify(state)); // les fiches attendues survivent à une interruption
+
+  const problems = [];
+  const silence = checkSilence(props, sender, isTrusted);
+  if (silence) problems.push(silence);
+
+  if (props.getProperty("SYNC_SECRET")) {
+    const site = checkSite(state.waiting);
+    state.failures = site.unavailable ? state.failures + 1 : 0;
+    // Une seule heure d'indisponibilité ne justifie pas une alerte.
+    if (site.unavailable && state.failures >= 2) problems.push(site.unavailable);
+    problems.push(...site.problems);
+    if (site.online.length) {
+      notify(sender, `${site.online.length} fiche(s) vérifiée(s) en ligne`, site.online.map((u) => `  - ${u.title}\n    ${u.url}`).join("\n"));
+    }
+    state.waiting = site.waiting;
+    if (site.unavailable && state.failures < 2) {
+      // État du site inconnu : on ne conclut ni à une panne, ni à un retour à la normale.
+      props.setProperty("MONITOR", JSON.stringify(state));
+      return;
+    }
+  }
+
+  const digest = problems.length
+    ? Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, problems.slice().sort().join("\n"), Utilities.Charset.UTF_8))
+    : "";
+  const due = digest && Date.now() - state.alertAt >= REMINDER_DAYS * DAY_MS;
+  if (digest !== state.alert || due) {
+    if (digest) {
+      const shown = problems.slice(0, 30).map((p) => `  - ${p}`);
+      if (problems.length > 30) shown.push(`  - et ${problems.length - 30} autre(s)`);
+      notify(sender, `Surveillance : ${problems.length} problème(s)`, shown.concat(["", `Détail : ${siteBase()}/admin`]).join("\n"));
+    } else notify(sender, "Surveillance : retour à la normale", "La veille arrive et le site correspond au classeur.");
+    state.alert = digest;
+    state.alertAt = Date.now();
+  }
+  props.setProperty("MONITOR", JSON.stringify(state));
+}
+
+/** 14 jours au plus : au-delà, les messages sortent de la recherche. */
+function maxSilenceDays(props) {
+  return Math.min(Number(props.getProperty("MAX_SILENCE_DAYS")) || 8, 14);
+}
+
+/** Message d'alerte si aucun message de veille vérifié n'est arrivé récemment, sinon null. */
+function checkSilence(props, sender, isTrusted) {
+  const days = maxSilenceDays(props);
+  let last = 0;
+  GmailApp.search(`subject:"${SUBJECT_TAG}" from:${sender} newer_than:14d`).forEach((t) =>
+    t.getMessages().forEach((m) => {
+      if (m.getSubject().indexOf(SUBJECT_TAG) !== -1 && isTrusted(m)) last = Math.max(last, m.getDate().getTime());
+    }),
+  );
+  if (last && Date.now() - last <= days * DAY_MS) return null;
+  const spam = GmailApp.search(`in:spam subject:"${SUBJECT_TAG}" newer_than:14d`).length;
+  return (
+    `La veille n'arrive plus : ${last ? `dernier message le ${formatDate(new Date(last))}` : "aucun message depuis au moins 14 jours"}. ` +
+    (spam ? "Un message correspondant se trouve dans les spams." : "Vérifier la tâche planifiée ChatGPT.")
+  );
+}
+
+/** Compare le classeur au site ; synchronise puis recontrôle en cas d'écart. */
+function checkSite(waiting) {
+  const path = `/api/pipeline?ids=${encodeURIComponent(waiting.slice(0, 100).join(","))}`;
+  const result = { unavailable: null, problems: [], online: [], waiting };
+  let res = callSite("get", path);
+  if (res.code === 200 && res.body.issues.some((i) => i.fix === "sync")) {
+    const sync = callSite("post", "/api/sync");
+    if (sync.code !== 200) result.problems.push(`Synchronisation non effectuée. ${siteError(sync)}`);
+    Utilities.sleep(5000);
+    res = callSite("get", path);
+  }
+  if (res.code !== 200) {
+    result.unavailable = `Contrôle du site impossible. ${siteError(res)}`;
+    return result;
+  }
+  res.body.issues.forEach((i) => result.problems.push(i.message));
+  const items = {};
+  res.body.items.forEach((i) => {
+    items[i.id] = i;
+  });
+  result.waiting = waiting.filter((id) => {
+    const item = items[id];
+    if (!item || item.stage === "archived") return false; // supprimée ou retirée depuis
+    if (item.stage !== "online" || !item.page_checked) return true;
+    result.online.push(item);
+    return false;
+  });
+  return result;
+}
+
+function callSite(method, path) {
+  const secret = PropertiesService.getScriptProperties().getProperty("SYNC_SECRET");
+  try {
+    const res = UrlFetchApp.fetch(siteBase() + path, {
+      method,
+      headers: { Authorization: "Bearer " + secret },
+      muteHttpExceptions: true,
+      followRedirects: false,
+    });
+    const code = res.getResponseCode();
+    const text = res.getContentText();
+    return validJson(text) ? { code, body: JSON.parse(text) } : { code: code === 200 ? 0 : code, body: {} };
+  } catch (e) {
+    return { code: 0, body: {} };
+  }
+}
+
+function siteError(res) {
+  if (res.code === 401) return "Secret refusé : SYNC_SECRET du script différent de celui de Vercel.";
+  if (!res.code) return "Le site ne répond pas correctement.";
+  return `HTTP ${res.code} : ${res.body.reason || res.body.message || res.body.error || "erreur"}`;
+}
+
+function describeSiteCheck() {
+  const res = callSite("get", "/api/pipeline");
+  return res.code === 200 ? `actif, ${res.body.counts.served} fiche(s) en ligne, ${res.body.issues.length} écart(s)` : `EN ÉCHEC. ${siteError(res)}`;
 }
 
 // ---------------------------------------------------------------------------------------------------------

@@ -46,6 +46,16 @@ test("synchronisation : protégée, puis exécutée", async ({ request }) => {
   else expect(body.published).toBe(28);
 });
 
+test("contrôle de publication : protégé, compare le classeur au site servi", async ({ request }) => {
+  expect((await request.get("/api/pipeline")).status()).toBe(401);
+  const r = await request.get("/api/pipeline", { headers: { authorization: `Bearer ${E2E.sync}` } });
+  expect(r.status()).toBe(200);
+  const body = await r.json();
+  expect(body.counts.served).toBe(body.counts.expected_online);
+  expect(body.counts.pages_checked).toBeGreaterThan(0);
+  expect(body.issues.filter((i: { fix: string }) => i.fix === "sync")).toEqual([]);
+});
+
 test("en-têtes de sécurité et absence de secret dans le bundle client", async ({ request, page }) => {
   const res = await request.get("/login");
   const csp = res.headers()["content-security-policy"];

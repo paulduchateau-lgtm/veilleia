@@ -4,9 +4,9 @@ import { SESSION_COOKIE, verifySessionValue } from "./lib/auth/session";
 
 /**
  * Contrôle d'accès à la consultation (mode « password »).
- * Les endpoints machine (/api/ingest, /api/sync) ont leur propre secret Bearer et sont exclus ici.
+ * Les endpoints machine (/api/ingest, /api/sync, /api/pipeline) ont leur propre secret Bearer et sont exclus ici.
  */
-const PUBLIC_PATHS = ["/login", "/api/auth/login", "/api/auth/logout", "/api/ingest", "/api/sync", "/api/health"];
+const PUBLIC_PATHS = ["/login", "/api/auth/login", "/api/auth/logout", "/api/ingest", "/api/sync", "/api/pipeline", "/api/health"];
 
 export function proxy(req: NextRequest) {
   if (env.accessMode === "open") return NextResponse.next();

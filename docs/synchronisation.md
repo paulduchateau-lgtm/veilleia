@@ -19,6 +19,7 @@ Si Google Sheets est indisponible, l'instance continue de servir le dernier cata
 |---|---|---|
 | Vercel Cron → `GET /api/sync` | quotidien, 6 h UTC (`vercel.json`) | `CRON_SECRET` (envoyé par Vercel) |
 | Manuel → `POST /api/sync` | à la demande | `Authorization: Bearer $SYNC_SECRET` |
+| Script Gmail → `POST /api/sync` | si le site diffère du classeur (contrôle horaire) | `SYNC_SECRET` |
 | Action GitHub *Index sémantique* | lundi 13 h UTC, ou manuel | secrets GitHub |
 
 `/api/sync` relit le classeur, valide, compare avec la version précédente (lignes modifiées), adopte la nouvelle

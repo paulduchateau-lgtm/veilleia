@@ -25,6 +25,7 @@ Contrôles qui matérialisent ce périmètre :
 |---|---|---|
 | Veille → `/api/ingest` | JSON de références publiques, secret Bearer | données client, références internes |
 | `/api/ingest` → Google Sheets | nouvelles fiches, publiées après contrôles | publication d'une fiche de preuve D |
+| `/api/pipeline` → script Gmail | état et titres des fiches, y compris non publiées, secret Bearer (`SYNC_SECRET`) | accès sans secret, modification du classeur |
 | Google Sheets → serveur | lecture par compte de service | accès depuis le navigateur |
 | Serveur → navigateur | pages, index des fiches publiées | brouillons, fiches à vérifier, secrets |
 | Hôte du modèle → navigateur | fichiers du modèle (≈135 Mo, une fois, mis en cache) | la requête |

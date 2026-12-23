@@ -42,8 +42,10 @@ Avec le compte Google qui possède le classeur et reçoit la veille :
    | `INGEST_URL` | `https://ai-use-case-library.vercel.app/api/ingest` |
    | `INGEST_SECRET` | la valeur de `INGEST_SECRET` configurée dans Vercel |
    | `ALLOWED_SENDER` | l'adresse Gmail qui envoie la veille |
+   | `SYNC_SECRET` | la valeur de `SYNC_SECRET` configurée dans Vercel : active le contrôle du site |
+   | `MAX_SILENCE_DAYS` | facultatif : jours sans veille avant alerte (8 par défaut, 14 au plus) |
 
-   Le secret n'existe que dans Vercel et dans ces propriétés, jamais dans le code ni dans GitHub.
+   Les secrets n'existent que dans Vercel et dans ces propriétés, jamais dans le code ni dans GitHub.
 3. Exécuter `installTrigger` et accepter les autorisations demandées par Google (Gmail, classeur, réseau). La
    fonction supprime tout déclencheur existant avant d'en créer un : il n'y en a jamais deux.
 4. Exécuter `checkSetup` : le journal affiche le compte qui exécute le script, le propriétaire du classeur, la
@@ -62,6 +64,24 @@ Chaque message est vérifié avant tout envoi à l'API :
 - pour un autre expéditeur, l'en-tête Authentication-Results doit indiquer `dmarc=pass` pour son domaine.
 
 Un message refusé n'est pas transmis : le fil passe en `aucl-erreur` et une alerte est envoyée.
+
+## Surveillance
+
+À la fin de chaque relève horaire, le script contrôle la suite de la chaîne :
+
+1. **La veille arrive** : alerte si aucun message vérifié n'est arrivé depuis `MAX_SILENCE_DAYS` jours, en signalant
+   un éventuel message dans les spams.
+2. **Les fiches sont en ligne** : `GET /api/pipeline` relit le classeur et consulte le site par son URL publique
+   (catalogue servi, 20 pages ouvertes au plus par contrôle). Un e-mail confirme les nouvelles fiches une fois leur
+   page ouverte avec le bon titre. Les lignes rejetées et les fiches publiées de preuve D sont signalées.
+3. **Le site suit le classeur** : si une fiche manque, reste en ligne après sa suppression ou affiche un ancien titre,
+   le script appelle `/api/sync`, contrôle à nouveau et n'alerte que si l'écart persiste.
+
+Une alerte part quand la situation change, puis tous les 3 jours tant qu'elle dure ; un e-mail signale le retour à la
+normale. Sans `SYNC_SECRET`, seul le premier contrôle est actif. Un échec de la surveillance n'affecte pas l'ingestion.
+
+Mettre à jour un script déjà installé : remplacer son contenu, ajouter `SYNC_SECRET`, puis exécuter `checkSetup`. Le
+déclencheur existant reste valable.
 
 ## Rapport et comportement en cas d'échec
 
